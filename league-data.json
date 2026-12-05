@@ -1,0 +1,1537 @@
+{
+  "fetched": "2026-12-06T00:47:00.089519+01:00",
+  "sources": [
+    "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/tabellespielplan/tabelle.xhtml",
+    "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/tabellespielplan/spielplan.xhtml?playingScheduleMode=full"
+  ],
+  "standings": [
+    {
+      "rank": 1,
+      "name": "TV SUSPA Altdorf Altdorf",
+      "played": 9,
+      "wins": 7,
+      "sets": "23:11",
+      "points": 20
+    },
+    {
+      "rank": 2,
+      "name": "TV Dingolfing Dingolfing",
+      "played": 9,
+      "wins": 7,
+      "sets": "21:11",
+      "points": 20
+    },
+    {
+      "rank": 3,
+      "name": "Pink Crew München München",
+      "played": 8,
+      "wins": 5,
+      "sets": "20:11",
+      "points": 17
+    },
+    {
+      "rank": 4,
+      "name": "TSV Unterhaching Unterhaching",
+      "played": 10,
+      "wins": 5,
+      "sets": "23:21",
+      "points": 17
+    },
+    {
+      "rank": 5,
+      "name": "VC Wiesbaden II Wiesbaden II",
+      "played": 8,
+      "wins": 6,
+      "sets": "19:11",
+      "points": 16
+    },
+    {
+      "rank": 6,
+      "name": "TG Bad Soden Bad Soden",
+      "played": 9,
+      "wins": 6,
+      "sets": "21:16",
+      "points": 16
+    },
+    {
+      "rank": 7,
+      "name": "Black Forest Volleys Offenburg Offenburg",
+      "played": 9,
+      "wins": 6,
+      "sets": "18:14",
+      "points": 16
+    },
+    {
+      "rank": 8,
+      "name": "Rote Raben Vilsbiburg II Vilsbiburg II",
+      "played": 9,
+      "wins": 5,
+      "sets": "20:16",
+      "points": 16
+    },
+    {
+      "rank": 9,
+      "name": "SG Erfurt electronic Erfurt",
+      "played": 9,
+      "wins": 4,
+      "sets": "19:16",
+      "points": 14
+    },
+    {
+      "rank": 10,
+      "name": "SV Karlsruhe-Beiertheim Karlsruhe-Beiertheim",
+      "played": 9,
+      "wins": 3,
+      "sets": "13:22",
+      "points": 8
+    },
+    {
+      "rank": 11,
+      "name": "proWIN Volleys TV Holz Holz",
+      "played": 9,
+      "wins": 2,
+      "sets": "14:25",
+      "points": 7
+    },
+    {
+      "rank": 12,
+      "name": "Sparda BSP Stuttgart Stuttgart",
+      "played": 10,
+      "wins": 1,
+      "sets": "8:29",
+      "points": 4
+    },
+    {
+      "rank": 13,
+      "name": "SSC Freisen Freisen",
+      "played": 8,
+      "wins": 1,
+      "sets": "6:22",
+      "points": 3
+    }
+  ],
+  "games": [
+    {
+      "number": "4501",
+      "date": "2026-09-19T18:00",
+      "home": "Altdorf",
+      "away": "Vilsbiburg II",
+      "result": [
+        2,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4502",
+      "date": "2026-09-19T18:00",
+      "home": "Wiesbaden II",
+      "away": "Dingolfing",
+      "result": [
+        3,
+        0
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4505",
+      "date": "2026-09-19T19:30",
+      "home": "Karlsruhe-Beiertheim",
+      "away": "Erfurt",
+      "result": [
+        0,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4634",
+      "date": "2026-09-20T16:00",
+      "home": "Stuttgart",
+      "away": "Erfurt",
+      "result": [
+        0,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4503",
+      "date": "2026-09-20T16:00",
+      "home": "Holz",
+      "away": "Freisen",
+      "result": [
+        1,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4512",
+      "date": "2026-10-03T15:00",
+      "home": "Vilsbiburg II",
+      "away": "Karlsruhe-Beiertheim",
+      "result": [
+        3,
+        1
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4652",
+      "date": "2026-10-03T18:00",
+      "home": "Dingolfing",
+      "away": "Stuttgart",
+      "result": [
+        3,
+        0
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4509",
+      "date": "2026-10-03T18:30",
+      "home": "Freisen",
+      "away": "Wiesbaden II",
+      "result": [
+        0,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4507",
+      "date": "2026-10-03T19:30",
+      "home": "Erfurt",
+      "away": "Offenburg",
+      "result": [
+        3,
+        0
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4655",
+      "date": "2026-10-04T15:00",
+      "home": "Vilsbiburg II",
+      "away": "Stuttgart",
+      "result": [
+        3,
+        0
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4510",
+      "date": "2026-10-04T15:00",
+      "home": "Dingolfing",
+      "away": "Bad Soden",
+      "result": [
+        3,
+        0
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4511",
+      "date": "2026-10-04T16:00",
+      "home": "Unterhaching",
+      "away": "Altdorf",
+      "result": [
+        0,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4521",
+      "date": "2026-10-10T18:00",
+      "home": "Freisen",
+      "away": "Unterhaching",
+      "result": [
+        0,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4645",
+      "date": "2026-10-10T18:00",
+      "home": "Altdorf",
+      "away": "Stuttgart",
+      "result": [
+        3,
+        0
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4504",
+      "date": "2026-10-10T19:00",
+      "home": "Offenburg",
+      "away": "München",
+      "result": [
+        0,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4557",
+      "date": "2026-10-11T14:00",
+      "home": "Holz",
+      "away": "Unterhaching",
+      "result": [
+        2,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4517",
+      "date": "2026-10-17T18:00",
+      "home": "Unterhaching",
+      "away": "Dingolfing",
+      "result": [
+        2,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4515",
+      "date": "2026-10-17T18:00",
+      "home": "Holz",
+      "away": "Erfurt",
+      "result": [
+        3,
+        2
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4516",
+      "date": "2026-10-17T19:00",
+      "home": "Offenburg",
+      "away": "Vilsbiburg II",
+      "result": [
+        3,
+        0
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4514",
+      "date": "2026-10-17T20:15",
+      "home": "Wiesbaden II",
+      "away": "München",
+      "result": [
+        3,
+        2
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4574",
+      "date": "2026-10-18T14:00",
+      "home": "Holz",
+      "away": "München",
+      "result": [
+        1,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4518",
+      "date": "2026-10-18T16:00",
+      "home": "Bad Soden",
+      "away": "Freisen",
+      "result": [
+        3,
+        0
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4513",
+      "date": "2026-10-18T16:00",
+      "home": "Altdorf",
+      "away": "Karlsruhe-Beiertheim",
+      "result": [
+        3,
+        2
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4524",
+      "date": "2026-10-31T15:00",
+      "home": "Vilsbiburg II",
+      "away": "Holz",
+      "result": [
+        3,
+        0
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4520",
+      "date": "2026-10-31T19:00",
+      "home": "München",
+      "away": "Bad Soden",
+      "result": [
+        3,
+        1
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4522",
+      "date": "2026-10-31T19:00",
+      "home": "Dingolfing",
+      "away": "Altdorf",
+      "result": [
+        3,
+        0
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4519",
+      "date": "2026-10-31T19:30",
+      "home": "Erfurt",
+      "away": "Wiesbaden II",
+      "result": [
+        2,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4523",
+      "date": "2026-10-31T19:30",
+      "home": "Karlsruhe-Beiertheim",
+      "away": "Offenburg",
+      "result": [
+        1,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4653",
+      "date": "2026-11-07T19:30",
+      "home": "Karlsruhe-Beiertheim",
+      "away": "Stuttgart",
+      "result": [
+        3,
+        0
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4651",
+      "date": "2026-11-08T16:00",
+      "home": "Offenburg",
+      "away": "Stuttgart",
+      "result": [
+        3,
+        0
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4506",
+      "date": "2026-11-08T16:00",
+      "home": "Bad Soden",
+      "away": "Unterhaching",
+      "result": [
+        3,
+        2
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4592",
+      "date": "2026-11-14T15:00",
+      "home": "Vilsbiburg II",
+      "away": "Wiesbaden II",
+      "result": [
+        3,
+        1
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4529",
+      "date": "2026-11-14T18:00",
+      "home": "Unterhaching",
+      "away": "München",
+      "result": [
+        3,
+        1
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4527",
+      "date": "2026-11-14T19:00",
+      "home": "Holz",
+      "away": "Karlsruhe-Beiertheim",
+      "result": [
+        2,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4528",
+      "date": "2026-11-15T15:00",
+      "home": "Dingolfing",
+      "away": "Freisen",
+      "result": [
+        3,
+        1
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4642",
+      "date": "2026-11-15T16:00",
+      "home": "Stuttgart",
+      "away": "Unterhaching",
+      "result": [
+        3,
+        2
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4530",
+      "date": "2026-11-15T16:00",
+      "home": "Bad Soden",
+      "away": "Erfurt",
+      "result": [
+        3,
+        1
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4525",
+      "date": "2026-11-15T16:00",
+      "home": "Altdorf",
+      "away": "Offenburg",
+      "result": [
+        3,
+        0
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4635",
+      "date": "2026-11-21T16:45",
+      "home": "Stuttgart",
+      "away": "Wiesbaden II",
+      "result": [
+        1,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4536",
+      "date": "2026-11-21T18:00",
+      "home": "Vilsbiburg II",
+      "away": "Bad Soden",
+      "result": [
+        2,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4533",
+      "date": "2026-11-21T18:30",
+      "home": "Freisen",
+      "away": "Altdorf",
+      "result": [
+        1,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4534",
+      "date": "2026-11-21T19:00",
+      "home": "Offenburg",
+      "away": "Holz",
+      "result": [
+        3,
+        2
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4532",
+      "date": "2026-11-21T19:00",
+      "home": "München",
+      "away": "Dingolfing",
+      "result": [
+        3,
+        0
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4531",
+      "date": "2026-11-21T19:30",
+      "home": "Erfurt",
+      "away": "Unterhaching",
+      "result": [
+        1,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4535",
+      "date": "2026-11-22T15:00",
+      "home": "Karlsruhe-Beiertheim",
+      "away": "Wiesbaden II",
+      "result": [
+        0,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4637",
+      "date": "2026-11-22T16:00",
+      "home": "Stuttgart",
+      "away": "Holz",
+      "result": [
+        2,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4541",
+      "date": "2026-11-28T17:00",
+      "home": "Unterhaching",
+      "away": "Vilsbiburg II",
+      "result": [
+        3,
+        2
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4537",
+      "date": "2026-11-28T18:00",
+      "home": "Altdorf",
+      "away": "Holz",
+      "result": [
+        3,
+        0
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4538",
+      "date": "2026-11-28T18:00",
+      "home": "Wiesbaden II",
+      "away": "Offenburg",
+      "result": [
+        0,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4539",
+      "date": "2026-11-28T18:30",
+      "home": "Freisen",
+      "away": "München",
+      "result": [
+        0,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4540",
+      "date": "2026-11-28T19:30",
+      "home": "Dingolfing",
+      "away": "Erfurt",
+      "result": [
+        3,
+        1
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4542",
+      "date": "2026-11-28T20:00",
+      "home": "Bad Soden",
+      "away": "Karlsruhe-Beiertheim",
+      "result": [
+        3,
+        0
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4656",
+      "date": "2026-11-29T16:00",
+      "home": "Bad Soden",
+      "away": "Stuttgart",
+      "result": [
+        3,
+        2
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4548",
+      "date": "2026-12-05T15:00",
+      "home": "Vilsbiburg II",
+      "away": "Dingolfing",
+      "result": [
+        1,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4546",
+      "date": "2026-12-05T19:00",
+      "home": "Offenburg",
+      "away": "Bad Soden",
+      "result": [
+        3,
+        2
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4544",
+      "date": "2026-12-05T19:00",
+      "home": "München",
+      "away": "Altdorf",
+      "result": [
+        2,
+        3
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4543",
+      "date": "2026-12-05T19:30",
+      "home": "Erfurt",
+      "away": "Freisen",
+      "result": [
+        3,
+        1
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4547",
+      "date": "2026-12-05T19:30",
+      "home": "Karlsruhe-Beiertheim",
+      "away": "Unterhaching",
+      "result": [
+        3,
+        2
+      ],
+      "venue": ""
+    },
+    {
+      "number": "4646",
+      "date": "2026-12-06T15:00",
+      "home": "Erfurt",
+      "away": "Stuttgart",
+      "result": null,
+      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt"
+    },
+    {
+      "number": "4545",
+      "date": "2026-12-06T16:00",
+      "home": "Holz",
+      "away": "Wiesbaden II",
+      "result": null,
+      "venue": "Multifunktionssporthalle MFSH Saarbrücken"
+    },
+    {
+      "number": "4553",
+      "date": "2026-12-12T18:00",
+      "home": "Unterhaching",
+      "away": "Offenburg",
+      "result": null,
+      "venue": "Geothermie Arena Geothermie Arena"
+    },
+    {
+      "number": "4549",
+      "date": "2026-12-12T18:00",
+      "home": "Altdorf",
+      "away": "Wiesbaden II",
+      "result": null,
+      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS"
+    },
+    {
+      "number": "4551",
+      "date": "2026-12-12T18:30",
+      "home": "Freisen",
+      "away": "Vilsbiburg II",
+      "result": null,
+      "venue": "Bruchwaldhalle Bruchwaldhalle"
+    },
+    {
+      "number": "4550",
+      "date": "2026-12-12T19:00",
+      "home": "München",
+      "away": "Erfurt",
+      "result": null,
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+    },
+    {
+      "number": "4554",
+      "date": "2026-12-12T20:00",
+      "home": "Bad Soden",
+      "away": "Holz",
+      "result": null,
+      "venue": "Otfried Preussler Schule Otfried Preussler"
+    },
+    {
+      "number": "4650",
+      "date": "2026-12-13T15:00",
+      "home": "Freisen",
+      "away": "Stuttgart",
+      "result": null,
+      "venue": "Bruchwaldhalle Bruchwaldhalle"
+    },
+    {
+      "number": "4552",
+      "date": "2026-12-13T15:00",
+      "home": "Dingolfing",
+      "away": "Karlsruhe-Beiertheim",
+      "result": null,
+      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost"
+    },
+    {
+      "number": "4555",
+      "date": "2026-12-19T18:00",
+      "home": "Altdorf",
+      "away": "Erfurt",
+      "result": null,
+      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS"
+    },
+    {
+      "number": "4558",
+      "date": "2026-12-19T19:00",
+      "home": "Offenburg",
+      "away": "Dingolfing",
+      "result": null,
+      "venue": "Sporthalle Nord-West SH Nord-West Offenbu"
+    },
+    {
+      "number": "4559",
+      "date": "2026-12-19T19:30",
+      "home": "Karlsruhe-Beiertheim",
+      "away": "Freisen",
+      "result": null,
+      "venue": "Sporthalle Oberreut Sporthalle Oberreut"
+    },
+    {
+      "number": "4560",
+      "date": "2026-12-20T13:00",
+      "home": "Vilsbiburg II",
+      "away": "München",
+      "result": null,
+      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb"
+    },
+    {
+      "number": "4556",
+      "date": "2026-12-20T18:00",
+      "home": "Wiesbaden II",
+      "away": "Bad Soden",
+      "result": null,
+      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit"
+    },
+    {
+      "number": "4564",
+      "date": "2027-01-09T15:30",
+      "home": "Dingolfing",
+      "away": "Holz",
+      "result": null,
+      "venue": "Clermont-Ferrrand-Turnhalle Clermont-Ferrrand-SH"
+    },
+    {
+      "number": "4565",
+      "date": "2027-01-09T18:00",
+      "home": "Unterhaching",
+      "away": "Wiesbaden II",
+      "result": null,
+      "venue": "Geothermie Arena Geothermie Arena"
+    },
+    {
+      "number": "4563",
+      "date": "2027-01-09T18:30",
+      "home": "Freisen",
+      "away": "Offenburg",
+      "result": null,
+      "venue": "Bruchwaldhalle Bruchwaldhalle"
+    },
+    {
+      "number": "4648",
+      "date": "2027-01-09T19:00",
+      "home": "München",
+      "away": "Stuttgart",
+      "result": null,
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+    },
+    {
+      "number": "4561",
+      "date": "2027-01-09T19:30",
+      "home": "Erfurt",
+      "away": "Vilsbiburg II",
+      "result": null,
+      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt"
+    },
+    {
+      "number": "4562",
+      "date": "2027-01-10T15:00",
+      "home": "München",
+      "away": "Karlsruhe-Beiertheim",
+      "result": null,
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+    },
+    {
+      "number": "4566",
+      "date": "2027-01-10T16:00",
+      "home": "Bad Soden",
+      "away": "Altdorf",
+      "result": null,
+      "venue": "Otfried Preussler Schule Otfried Preussler"
+    },
+    {
+      "number": "4654",
+      "date": "2027-01-10T18:00",
+      "home": "Unterhaching",
+      "away": "Stuttgart",
+      "result": null,
+      "venue": "Geothermie Arena Geothermie Arena"
+    },
+    {
+      "number": "4567",
+      "date": "2027-01-16T15:00",
+      "home": "Vilsbiburg II",
+      "away": "Altdorf",
+      "result": null,
+      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb"
+    },
+    {
+      "number": "4572",
+      "date": "2027-01-16T18:00",
+      "home": "Unterhaching",
+      "away": "Bad Soden",
+      "result": null,
+      "venue": "Geothermie Arena Geothermie Arena"
+    },
+    {
+      "number": "4569",
+      "date": "2027-01-16T18:30",
+      "home": "Freisen",
+      "away": "Holz",
+      "result": null,
+      "venue": "Bruchwaldhalle Bruchwaldhalle"
+    },
+    {
+      "number": "4571",
+      "date": "2027-01-16T19:30",
+      "home": "Erfurt",
+      "away": "Karlsruhe-Beiertheim",
+      "result": null,
+      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt"
+    },
+    {
+      "number": "4568",
+      "date": "2027-01-17T15:00",
+      "home": "Dingolfing",
+      "away": "Wiesbaden II",
+      "result": null,
+      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost"
+    },
+    {
+      "number": "4577",
+      "date": "2027-01-23T18:00",
+      "home": "Altdorf",
+      "away": "Unterhaching",
+      "result": null,
+      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS"
+    },
+    {
+      "number": "4575",
+      "date": "2027-01-23T18:00",
+      "home": "Wiesbaden II",
+      "away": "Freisen",
+      "result": null,
+      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit"
+    },
+    {
+      "number": "4573",
+      "date": "2027-01-23T19:00",
+      "home": "Offenburg",
+      "away": "Erfurt",
+      "result": null,
+      "venue": "Sporthalle Nord-West SH Nord-West Offenbu"
+    },
+    {
+      "number": "4578",
+      "date": "2027-01-23T19:30",
+      "home": "Karlsruhe-Beiertheim",
+      "away": "Vilsbiburg II",
+      "result": null,
+      "venue": "Sporthalle Oberreut Sporthalle Oberreut"
+    },
+    {
+      "number": "4576",
+      "date": "2027-01-24T16:00",
+      "home": "Bad Soden",
+      "away": "Dingolfing",
+      "result": null,
+      "venue": "Otfried Preussler Schule Otfried Preussler"
+    },
+    {
+      "number": "4582",
+      "date": "2027-01-30T18:00",
+      "home": "Vilsbiburg II",
+      "away": "Offenburg",
+      "result": null,
+      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb"
+    },
+    {
+      "number": "4584",
+      "date": "2027-01-30T18:30",
+      "home": "Freisen",
+      "away": "Bad Soden",
+      "result": null,
+      "venue": "Bruchwaldhalle Bruchwaldhalle"
+    },
+    {
+      "number": "4580",
+      "date": "2027-01-30T19:00",
+      "home": "München",
+      "away": "Wiesbaden II",
+      "result": null,
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+    },
+    {
+      "number": "4581",
+      "date": "2027-01-30T19:30",
+      "home": "Erfurt",
+      "away": "Holz",
+      "result": null,
+      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt"
+    },
+    {
+      "number": "4579",
+      "date": "2027-01-30T19:30",
+      "home": "Karlsruhe-Beiertheim",
+      "away": "Altdorf",
+      "result": null,
+      "venue": "Sporthalle Oberreut Sporthalle Oberreut"
+    },
+    {
+      "number": "4570",
+      "date": "2027-01-31T15:00",
+      "home": "München",
+      "away": "Offenburg",
+      "result": null,
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+    },
+    {
+      "number": "4583",
+      "date": "2027-01-31T15:00",
+      "home": "Dingolfing",
+      "away": "Unterhaching",
+      "result": null,
+      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost"
+    },
+    {
+      "number": "4633",
+      "date": "2027-01-31T16:00",
+      "home": "Stuttgart",
+      "away": "Altdorf",
+      "result": null,
+      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV"
+    },
+    {
+      "number": "4636",
+      "date": "2027-02-06T18:00",
+      "home": "Stuttgart",
+      "away": "München",
+      "result": null,
+      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV"
+    },
+    {
+      "number": "4587",
+      "date": "2027-02-06T18:00",
+      "home": "Unterhaching",
+      "away": "Freisen",
+      "result": null,
+      "venue": "Geothermie Arena Geothermie Arena"
+    },
+    {
+      "number": "4585",
+      "date": "2027-02-06T18:00",
+      "home": "Wiesbaden II",
+      "away": "Erfurt",
+      "result": null,
+      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit"
+    },
+    {
+      "number": "4590",
+      "date": "2027-02-06T18:00",
+      "home": "Holz",
+      "away": "Vilsbiburg II",
+      "result": null,
+      "venue": "Multifunktionssporthalle MFSH Saarbrücken"
+    },
+    {
+      "number": "4638",
+      "date": "2027-02-07T15:00",
+      "home": "Stuttgart",
+      "away": "Freisen",
+      "result": null,
+      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV"
+    },
+    {
+      "number": "4586",
+      "date": "2027-02-07T16:00",
+      "home": "Bad Soden",
+      "away": "München",
+      "result": null,
+      "venue": "Otfried Preussler Schule Otfried Preussler"
+    },
+    {
+      "number": "4588",
+      "date": "2027-02-07T16:00",
+      "home": "Altdorf",
+      "away": "Dingolfing",
+      "result": null,
+      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS"
+    },
+    {
+      "number": "4594",
+      "date": "2027-02-13T18:30",
+      "home": "Freisen",
+      "away": "Dingolfing",
+      "result": null,
+      "venue": "Bruchwaldhalle Bruchwaldhalle"
+    },
+    {
+      "number": "4591",
+      "date": "2027-02-13T19:00",
+      "home": "Offenburg",
+      "away": "Altdorf",
+      "result": null,
+      "venue": "Sporthalle Nord-West SH Nord-West Offenbu"
+    },
+    {
+      "number": "4595",
+      "date": "2027-02-13T19:00",
+      "home": "München",
+      "away": "Unterhaching",
+      "result": null,
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+    },
+    {
+      "number": "4596",
+      "date": "2027-02-13T19:30",
+      "home": "Erfurt",
+      "away": "Bad Soden",
+      "result": null,
+      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt"
+    },
+    {
+      "number": "4593",
+      "date": "2027-02-13T19:30",
+      "home": "Karlsruhe-Beiertheim",
+      "away": "Holz",
+      "result": null,
+      "venue": "Sporthalle Oberreut Sporthalle Oberreut"
+    },
+    {
+      "number": "4526",
+      "date": "2027-02-13T20:15",
+      "home": "Wiesbaden II",
+      "away": "Vilsbiburg II",
+      "result": null,
+      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit"
+    },
+    {
+      "number": "4649",
+      "date": "2027-02-20T15:00",
+      "home": "Holz",
+      "away": "Stuttgart",
+      "result": null,
+      "venue": "Multifunktionssporthalle MFSH Saarbrücken"
+    },
+    {
+      "number": "4597",
+      "date": "2027-02-20T18:00",
+      "home": "Unterhaching",
+      "away": "Erfurt",
+      "result": null,
+      "venue": "Geothermie Arena Geothermie Arena"
+    },
+    {
+      "number": "4598",
+      "date": "2027-02-21T15:00",
+      "home": "Dingolfing",
+      "away": "München",
+      "result": null,
+      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost"
+    },
+    {
+      "number": "4602",
+      "date": "2027-02-21T16:00",
+      "home": "Bad Soden",
+      "away": "Vilsbiburg II",
+      "result": null,
+      "venue": "Otfried Preussler Schule Otfried Preussler"
+    },
+    {
+      "number": "4601",
+      "date": "2027-02-21T16:00",
+      "home": "Wiesbaden II",
+      "away": "Karlsruhe-Beiertheim",
+      "result": null,
+      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit"
+    },
+    {
+      "number": "4600",
+      "date": "2027-02-21T16:00",
+      "home": "Holz",
+      "away": "Offenburg",
+      "result": null,
+      "venue": "Multifunktionssporthalle MFSH Saarbrücken"
+    },
+    {
+      "number": "4607",
+      "date": "2027-03-06T15:00",
+      "home": "Vilsbiburg II",
+      "away": "Unterhaching",
+      "result": null,
+      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb"
+    },
+    {
+      "number": "4644",
+      "date": "2027-03-06T16:00",
+      "home": "Stuttgart",
+      "away": "Bad Soden",
+      "result": null,
+      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV"
+    },
+    {
+      "number": "4604",
+      "date": "2027-03-06T19:00",
+      "home": "Offenburg",
+      "away": "Wiesbaden II",
+      "result": null,
+      "venue": "Sporthalle Nord-West SH Nord-West Offenbu"
+    },
+    {
+      "number": "4605",
+      "date": "2027-03-06T19:00",
+      "home": "München",
+      "away": "Freisen",
+      "result": null,
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+    },
+    {
+      "number": "4603",
+      "date": "2027-03-06T19:00",
+      "home": "Holz",
+      "away": "Altdorf",
+      "result": null,
+      "venue": "Multifunktionssporthalle MFSH Saarbrücken"
+    },
+    {
+      "number": "4606",
+      "date": "2027-03-06T19:30",
+      "home": "Erfurt",
+      "away": "Dingolfing",
+      "result": null,
+      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt"
+    },
+    {
+      "number": "4608",
+      "date": "2027-03-07T15:00",
+      "home": "Karlsruhe-Beiertheim",
+      "away": "Bad Soden",
+      "result": null,
+      "venue": "Sporthalle Oberreut Sporthalle Oberreut"
+    },
+    {
+      "number": "4641",
+      "date": "2027-03-13T18:00",
+      "home": "Stuttgart",
+      "away": "Karlsruhe-Beiertheim",
+      "result": null,
+      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV"
+    },
+    {
+      "number": "4639",
+      "date": "2027-03-14T16:00",
+      "home": "Stuttgart",
+      "away": "Offenburg",
+      "result": null,
+      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV"
+    },
+    {
+      "number": "4613",
+      "date": "2027-03-20T15:00",
+      "home": "Unterhaching",
+      "away": "Karlsruhe-Beiertheim",
+      "result": null,
+      "venue": "Geothermie Arena Geothermie Arena"
+    },
+    {
+      "number": "4643",
+      "date": "2027-03-20T16:00",
+      "home": "Stuttgart",
+      "away": "Vilsbiburg II",
+      "result": null,
+      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV"
+    },
+    {
+      "number": "4610",
+      "date": "2027-03-20T18:00",
+      "home": "Altdorf",
+      "away": "München",
+      "result": null,
+      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS"
+    },
+    {
+      "number": "4611",
+      "date": "2027-03-20T18:00",
+      "home": "Wiesbaden II",
+      "away": "Holz",
+      "result": null,
+      "venue": "Sporthalle Am 2. Ring SH am 2. Ring"
+    },
+    {
+      "number": "4609",
+      "date": "2027-03-20T18:30",
+      "home": "Freisen",
+      "away": "Erfurt",
+      "result": null,
+      "venue": "Bruchwaldhalle Bruchwaldhalle"
+    },
+    {
+      "number": "4612",
+      "date": "2027-03-20T19:00",
+      "home": "Bad Soden",
+      "away": "Offenburg",
+      "result": null,
+      "venue": "Otfried Preussler Schule Otfried Preussler"
+    },
+    {
+      "number": "4614",
+      "date": "2027-03-21T15:00",
+      "home": "Dingolfing",
+      "away": "Vilsbiburg II",
+      "result": null,
+      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost"
+    },
+    {
+      "number": "4647",
+      "date": "2027-03-21T16:00",
+      "home": "Wiesbaden II",
+      "away": "Stuttgart",
+      "result": null,
+      "venue": "Sporthalle Am 2. Ring SH am 2. Ring"
+    },
+    {
+      "number": "4617",
+      "date": "2027-03-27T15:00",
+      "home": "Vilsbiburg II",
+      "away": "Freisen",
+      "result": null,
+      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb"
+    },
+    {
+      "number": "4620",
+      "date": "2027-03-27T18:00",
+      "home": "Holz",
+      "away": "Bad Soden",
+      "result": null,
+      "venue": "Multifunktionssporthalle MFSH Saarbrücken"
+    },
+    {
+      "number": "4619",
+      "date": "2027-03-27T19:00",
+      "home": "Offenburg",
+      "away": "Unterhaching",
+      "result": null,
+      "venue": "Sporthalle Nord-West SH Nord-West Offenbu"
+    },
+    {
+      "number": "4616",
+      "date": "2027-03-27T19:30",
+      "home": "Erfurt",
+      "away": "München",
+      "result": null,
+      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt"
+    },
+    {
+      "number": "4618",
+      "date": "2027-04-03T19:30",
+      "home": "Karlsruhe-Beiertheim",
+      "away": "Dingolfing",
+      "result": null,
+      "venue": "Sporthalle Oberreut Sporthalle Oberreut"
+    },
+    {
+      "number": "4615",
+      "date": "2027-04-04T15:00",
+      "home": "Wiesbaden II",
+      "away": "Altdorf",
+      "result": null,
+      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit"
+    },
+    {
+      "number": "4640",
+      "date": "2027-04-10T15:00",
+      "home": "Stuttgart",
+      "away": "Dingolfing",
+      "result": null,
+      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV"
+    },
+    {
+      "number": "4623",
+      "date": "2027-04-10T18:00",
+      "home": "Unterhaching",
+      "away": "Holz",
+      "result": null,
+      "venue": "Geothermie Arena Geothermie Arena"
+    },
+    {
+      "number": "4625",
+      "date": "2027-04-10T18:30",
+      "home": "Freisen",
+      "away": "Karlsruhe-Beiertheim",
+      "result": null,
+      "venue": "Bruchwaldhalle Bruchwaldhalle"
+    },
+    {
+      "number": "4626",
+      "date": "2027-04-10T19:00",
+      "home": "München",
+      "away": "Vilsbiburg II",
+      "result": null,
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+    },
+    {
+      "number": "4622",
+      "date": "2027-04-10T19:00",
+      "home": "Bad Soden",
+      "away": "Wiesbaden II",
+      "result": null,
+      "venue": "Otfried Preussler Schule Otfried Preussler"
+    },
+    {
+      "number": "4621",
+      "date": "2027-04-10T19:30",
+      "home": "Erfurt",
+      "away": "Altdorf",
+      "result": null,
+      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt"
+    },
+    {
+      "number": "4508",
+      "date": "2027-04-11T15:00",
+      "home": "München",
+      "away": "Holz",
+      "result": null,
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+    },
+    {
+      "number": "4624",
+      "date": "2027-04-11T15:00",
+      "home": "Dingolfing",
+      "away": "Offenburg",
+      "result": null,
+      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost"
+    },
+    {
+      "number": "4599",
+      "date": "2027-04-17T18:00",
+      "home": "Altdorf",
+      "away": "Freisen",
+      "result": null,
+      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS"
+    },
+    {
+      "number": "4589",
+      "date": "2027-04-18T16:00",
+      "home": "Offenburg",
+      "away": "Karlsruhe-Beiertheim",
+      "result": null,
+      "venue": "Sporthalle Nord-West SH Nord-West Offenbu"
+    },
+    {
+      "number": "4629",
+      "date": "2027-04-24T19:00",
+      "home": "Offenburg",
+      "away": "Freisen",
+      "result": null,
+      "venue": "Sporthalle Nord-West SH Nord-West Offenbu"
+    },
+    {
+      "number": "4627",
+      "date": "2027-04-24T19:00",
+      "home": "Vilsbiburg II",
+      "away": "Erfurt",
+      "result": null,
+      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb"
+    },
+    {
+      "number": "4628",
+      "date": "2027-04-24T19:00",
+      "home": "Karlsruhe-Beiertheim",
+      "away": "München",
+      "result": null,
+      "venue": "Sporthalle Oberreut Sporthalle Oberreut"
+    },
+    {
+      "number": "4632",
+      "date": "2027-04-24T19:00",
+      "home": "Altdorf",
+      "away": "Bad Soden",
+      "result": null,
+      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS"
+    },
+    {
+      "number": "4631",
+      "date": "2027-04-24T19:00",
+      "home": "Wiesbaden II",
+      "away": "Unterhaching",
+      "result": null,
+      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit"
+    },
+    {
+      "number": "4630",
+      "date": "2027-04-24T19:00",
+      "home": "Holz",
+      "away": "Dingolfing",
+      "result": null,
+      "venue": "Multifunktionssporthalle MFSH Saarbrücken"
+    }
+  ]
+}
