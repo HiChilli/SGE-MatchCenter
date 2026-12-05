@@ -1,8 +1,9 @@
 {
-  "fetched": "2026-12-06T00:47:00.089519+01:00",
+  "fetched": "2026-12-06T00:52:17.345768+01:00",
   "sources": [
     "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/tabellespielplan/tabelle.xhtml",
-    "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/tabellespielplan/spielplan.xhtml?playingScheduleMode=full"
+    "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/tabellespielplan/spielplan.xhtml?playingScheduleMode=full",
+    "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/mannschaften.xhtml"
   ],
   "standings": [
     {
@@ -1533,5 +1534,199 @@
       "result": null,
       "venue": "Multifunktionssporthalle MFSH Saarbrücken"
     }
-  ]
+  ],
+  "teams": {
+    "Altdorf": {
+      "name": "TV SUSPA Altdorf",
+      "city": "Altdorf bei Nürnberg",
+      "point": [
+        49.387,
+        11.358
+      ],
+      "coaches": [
+        "Christy Swagerty",
+        "Annemarie Böhm",
+        "Thomas Kotlar"
+      ],
+      "checked": "2026-12-06T00:52:17.345768+01:00",
+      "source": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/mannschaften.xhtml?c.teamId=781345761&c.view=teamMain"
+    },
+    "Bad Soden": {
+      "name": "TG Bad Soden",
+      "city": "Bad Soden am Taunus",
+      "point": [
+        50.144,
+        8.503
+      ],
+      "coaches": [
+        "Lorenzo Vettorazzi",
+        "Roger Tschenett"
+      ],
+      "checked": "2026-12-06T00:52:17.345768+01:00",
+      "source": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/mannschaften.xhtml?c.teamId=781345586&c.view=teamMain"
+    },
+    "Dingolfing": {
+      "name": "TV Dingolfing",
+      "city": "Dingolfing",
+      "point": [
+        48.629,
+        12.498
+      ],
+      "coaches": [
+        "Andreas Urmann",
+        "Maximilian Hinkel"
+      ],
+      "checked": "2026-12-06T00:52:17.345768+01:00",
+      "source": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/mannschaften.xhtml?c.teamId=781345439&c.view=teamMain"
+    },
+    "Erfurt": {
+      "name": "SG Erfurt electronic",
+      "city": "Erfurt",
+      "point": [
+        50.979,
+        11.03
+      ],
+      "coaches": [
+        "Daniel Scholz",
+        "Matthias Nemitz"
+      ],
+      "checked": "2026-12-06T00:52:17.345768+01:00",
+      "source": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/mannschaften.xhtml?c.teamId=781346192&c.view=teamMain"
+    },
+    "Freisen": {
+      "name": "SSC Freisen",
+      "city": "Freisen (Saarland)",
+      "point": [
+        49.55,
+        7.25
+      ],
+      "coaches": [
+        "Brigitte Schumacher",
+        "Doreen Werth"
+      ],
+      "checked": "2026-12-06T00:52:17.345768+01:00",
+      "source": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/mannschaften.xhtml?c.teamId=781345746&c.view=teamMain"
+    },
+    "Holz": {
+      "name": "proWIN Volleys TV Holz",
+      "city": "Heusweiler-Holz",
+      "point": [
+        49.33,
+        6.977
+      ],
+      "coaches": [
+        "Hans-Jörg Dr. Kersten",
+        "Tim Steil",
+        "Natalie Dier"
+      ],
+      "checked": "2026-12-06T00:52:17.345768+01:00",
+      "source": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/mannschaften.xhtml?c.teamId=781345732&c.view=teamMain"
+    },
+    "Karlsruhe-Beiertheim": {
+      "name": "SV Karlsruhe-Beiertheim",
+      "city": "Karlsruhe",
+      "point": [
+        49.006,
+        8.404
+      ],
+      "coaches": [
+        "Sebastian Kaschub",
+        "Maik Wippel"
+      ],
+      "checked": "2026-12-06T00:52:17.345768+01:00",
+      "source": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/mannschaften.xhtml?c.teamId=781345690&c.view=teamMain"
+    },
+    "München": {
+      "name": "Pink Crew München",
+      "city": "München",
+      "point": [
+        48.137,
+        11.576
+      ],
+      "coaches": [
+        "Alexander Hezareh",
+        "Elena Dr. Kiesling",
+        "Paul Hermanowski",
+        "Sophia Kilger",
+        "Matthias Lutz"
+      ],
+      "checked": "2026-12-06T00:52:17.345768+01:00",
+      "source": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/mannschaften.xhtml?c.teamId=781345638&c.view=teamMain"
+    },
+    "Offenburg": {
+      "name": "Black Forest Volleys Offenburg",
+      "city": "Offenburg",
+      "point": [
+        48.472,
+        7.944
+      ],
+      "coaches": [
+        "Artur Sojka",
+        "Richarda Roth",
+        "Tim Stein"
+      ],
+      "checked": "2026-12-06T00:52:17.345768+01:00",
+      "source": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/mannschaften.xhtml?c.teamId=781345658&c.view=teamMain"
+    },
+    "Stuttgart": {
+      "name": "Sparda BSP Stuttgart",
+      "city": "Stuttgart",
+      "point": [
+        48.778,
+        9.18
+      ],
+      "coaches": [
+        "Saskia van Hintum",
+        "Selina Paul",
+        "Jonna Wasserfaller"
+      ],
+      "checked": "2026-12-06T00:52:17.345768+01:00",
+      "source": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/mannschaften.xhtml?c.teamId=781345875&c.view=teamMain"
+    },
+    "Unterhaching": {
+      "name": "TSV Unterhaching",
+      "city": "Unterhaching",
+      "point": [
+        48.067,
+        11.618
+      ],
+      "coaches": [
+        "Tobias Adamek",
+        "Stefan Arndt",
+        "Christoph Mayser"
+      ],
+      "checked": "2026-12-06T00:52:17.345768+01:00",
+      "source": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/mannschaften.xhtml?c.teamId=781345608&c.view=teamMain"
+    },
+    "Vilsbiburg II": {
+      "name": "Rote Raben Vilsbiburg II",
+      "city": "Vilsbiburg",
+      "point": [
+        48.449,
+        12.351
+      ],
+      "coaches": [
+        "Xavier Gaston Perales Coluccio",
+        "Olena Elkina",
+        "Kilian Häußler",
+        "Simon Häußler"
+      ],
+      "checked": "2026-12-06T00:52:17.345768+01:00",
+      "source": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/mannschaften.xhtml?c.teamId=781346195&c.view=teamMain"
+    },
+    "Wiesbaden II": {
+      "name": "VC Wiesbaden II",
+      "city": "Wiesbaden",
+      "point": [
+        50.083,
+        8.241
+      ],
+      "coaches": [
+        "Michala Frank",
+        "Dennis Kula"
+      ],
+      "checked": "2026-12-06T00:52:17.345768+01:00",
+      "source": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/mannschaften.xhtml?c.teamId=781345711&c.view=teamMain"
+    }
+  }
 }

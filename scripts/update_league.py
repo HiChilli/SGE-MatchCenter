@@ -1,4 +1,6 @@
 import json,re,datetime,urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from team_profiles import TEAM_PAGE, TEAMS, staff
 from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -19,7 +21,7 @@ class Rows(HTMLParser):
   if tag=='tr' and self.row is not None:
    self.rows.append(self.row); self.row=None
 def load(url):
- req=urllib.request.Request(url,headers={'User-Agent':'SGE-MatchCenter/0.18 (public league data; scheduled read only)','Accept-Language':'en-US,en;q=0.9'})
+ req=urllib.request.Request(url,headers={'User-Agent':'SGE-MatchCenter/0.20 (public league data; scheduled read only)','Accept-Language':'en-US,en;q=0.9'})
  with urllib.request.urlopen(req,timeout=30) as r: html=r.read().decode('utf-8','replace')
  p=Rows();p.feed(html);return p.rows
 def date(s):
@@ -48,7 +50,32 @@ def parse_games(rows):
  return list(games.values())
 if __name__=='__main__':
  standings=parse_table(load(TABLE));games=parse_games(load(SCHEDULE))
- if len(standings)!=13 or len(games)<100:raise RuntimeError(f'Unexpected source structure: {len(standings)} teams, {len(games)} matches; keep previous file')
- data=dict(fetched=datetime.datetime.now(ZoneInfo('Europe/Berlin')).isoformat(),sources=[TABLE,SCHEDULE],standings=standings,games=games)
+ if (len(standings)!=len(TEAMS) or len(games)<100 or
+     {g[k] for g in games for k in ('home','away')} != set(TEAMS)):raise RuntimeError(f'Unexpected source structure: {len(standings)} teams, {len(games)} matches; keep previous file')
+ path=Path('league-data.json')
+ previous=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+ # Preserve recorded venues when the VBL replaces the venue cell with a score.
+ old={g['number']:g for g in previous.get('games',[])}
+ for g in games:
+  o=old.get(g['number'],{})
+  if not g['venue'] and all(g[k]==o.get(k) for k in ('date','home','away')):
+   g['venue']=o.get('venue','')
+ stamp=datetime.datetime.now(ZoneInfo('Europe/Berlin')).isoformat()
+ def profile(item):
+  alias,(team_id,name,city,lat,lng)=item
+  url=f'{TEAM_PAGE}?c.teamId={team_id}&c.view=teamMain'
+  last=previous.get('teams',{}).get(alias,{})
+  coaches=last.get('coaches',[]) if last.get('source')==url else []
+  checked=last.get('checked') if coaches else None
+  if not checked or datetime.datetime.fromisoformat(stamp)-datetime.datetime.fromisoformat(checked)>datetime.timedelta(days=1):
+   try:
+    names=staff(load(url))
+    if names: coaches,checked=names,stamp
+   except Exception as e:
+    print(f'{alias}: keep last confirmed coaching staff ({type(e).__name__})')
+  return alias,dict(name=name,city=city,point=[lat,lng],coaches=coaches,checked=checked,source=url)
+ with ThreadPoolExecutor(max_workers=3) as pool:
+  teams=dict(pool.map(profile,TEAMS.items()))
+ data=dict(fetched=stamp,sources=[TABLE,SCHEDULE,TEAM_PAGE],standings=standings,games=games,teams=teams)
  Path('league-data.json').write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
  print(f'Validated {len(standings)} teams and {len(games)} matches')
