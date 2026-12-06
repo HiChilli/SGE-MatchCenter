@@ -37,38 +37,58 @@ function refreshSnapshot() {
   request = Promise.allSettled(urls.map(url => download(`${url}?ts=${Date.now()}`))).then(results => {
     snapshot = newestSnapshots([...results.map(result => result.value), snapshot, read(stored)]);
     save(stored, snapshot);
-    updateFixtureList();
+    updateLeagueOptions();
     if (selection) render();
   }).finally(() => { request = null; });
   return request;
 }
 
+function updateLeagueOptions() {
+  const select = el('league');
+  const previous = select.value;
+  select.replaceChildren(new Option(Object.keys(snapshot.leagues).length
+    ? 'Liga wählen' : 'Keine Ligen verfügbar', ''));
+  for (const [label, men] of [['Frauen', false], ['Männer', true]]) {
+    const group = document.createElement('optgroup');
+    group.label = label;
+    const entries = Object.entries(snapshot.leagues)
+      .filter(([id]) => id.startsWith('maenner-') === men)
+      .sort(([a], [b]) => Number(!a.endsWith('-1')) - Number(!b.endsWith('-1')) || a.localeCompare(b));
+    for (const [id, league] of entries) group.append(new Option(league.name, id));
+    if (group.children.length) select.append(group);
+  }
+  select.value = Object.hasOwn(snapshot.leagues, previous) ? previous : '';
+  updateFixtureList();
+}
+
 function updateFixtureList() {
   const select = el('fixture');
   const previous = select.value;
-  select.replaceChildren(new Option('Offizielle Begegnung wählen', ''));
+  const league = snapshot.leagues[el('league').value];
+  select.disabled = !league;
+  select.replaceChildren(new Option(league ? 'Offizielle Begegnung wählen' : 'Bitte zuerst eine Liga wählen', ''));
   const now = new Date();
   const today = berlinDay.format(now);
   const label = el('todayDate');
   label.dateTime = today;
   label.textContent = headerDate.format(now);
   label.hidden = false;
-  const fixtures = Object.values(snapshot.leagues).flatMap(league => league.games.map(game => ({ league, game })));
-  const byDate = (a, b) => a.game.date.localeCompare(b.game.date);
+  const fixtures = league?.games || [];
+  const byDate = (a, b) => a.date.localeCompare(b.date);
   const groups = [
-    ['Heute', fixtures.filter(({ game }) => game.date?.startsWith(today)).sort(byDate)],
-    ['Vergangene Termine', fixtures.filter(({ game }) => game.date && game.date.slice(0, 10) < today)
+    ['Heute', fixtures.filter(game => game.date?.startsWith(today)).sort(byDate)],
+    ['Vergangene Termine', fixtures.filter(game => game.date && game.date.slice(0, 10) < today)
       .sort((a, b) => byDate(b, a))],
-    ['Künftige Termine', fixtures.filter(({ game }) => game.date && game.date.slice(0, 10) > today).sort(byDate)],
-    ['Termin offen', fixtures.filter(({ game }) => !game.date)],
+    ['Künftige Termine', fixtures.filter(game => game.date && game.date.slice(0, 10) > today).sort(byDate)],
+    ['Termin offen', fixtures.filter(game => !game.date)],
   ];
   for (const [label, entries] of groups) {
     if (!entries.length) continue;
     const group = document.createElement('optgroup');
     group.label = label;
-    for (const { league, game } of entries) {
+    for (const game of entries) {
       const teams = `${league.teams[game.home].name} – ${league.teams[game.away].name}`;
-      group.append(new Option(`${dateLabel(game.date)} · ${teams} · ${league.name}`, game.id));
+      group.append(new Option(`${dateLabel(game.date)} · ${teams}`, game.id));
     }
     select.append(group);
   }
@@ -284,6 +304,7 @@ el('startForm').onsubmit = event => {
     el('startError').textContent = error.message;
   }
 };
+el('league').onchange = updateFixtureList;
 el('fixture').onchange = () => { el('openFixture').disabled = !el('fixture').value; };
 el('openFixture').onclick = () => open({ fixture: el('fixture').value });
 el('changeGame').onclick = () => {
@@ -292,7 +313,7 @@ el('changeGame').onclick = () => {
   el('dashboard').hidden = true;
   el('changeGame').hidden = true;
   el('start').hidden = false;
-  el('startInput').focus();
+  el('league').focus();
 };
 el('notes').oninput = () => {
   if (!notesKey) return;

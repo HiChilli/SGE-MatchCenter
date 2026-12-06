@@ -28,6 +28,8 @@ class TestServerHandler(http.server.SimpleHTTPRequestHandler):
 def open_match(page, uuid):
     if page.locator('#changeGame').is_visible():
         page.locator('#changeGame').click()
+    if not page.locator('#startInput').is_visible():
+        page.locator('#start details summary').click()
     page.locator('#startInput').fill(f'https://www.vbl-ticker.de/detail/{uuid}')
     page.locator('#startForm button').click()
 
@@ -73,10 +75,23 @@ def check(browser, url, snapshot):
     context.route('https://**/*', lambda route: route.abort())
     page = context.new_page()
     page.goto(url)
+    expect(page.locator('#fixture')).to_be_disabled()
+    expect(page.locator('#league option')).to_have_count(len(snapshot['leagues']) + 1)
+    for key, league in snapshot['leagues'].items():
+        page.locator('#league').select_option(key)
+        game = next(game for game in league['games'] if game['result'])
+        assert page.locator('#fixture option').count() == len(league['games']) + 1
+        page.locator('#fixture').select_option(game['id'])
+        page.locator('#openFixture').click()
+        expect(page.locator('#matchInfo')).to_contain_text(league['name'])
+        expect(page.locator('#matchInfo')).to_contain_text(f"Spiel {game['number']}")
+        expect(page.locator('#compareTable tbody tr')).to_have_count(14)
+        page.locator('#changeGame').click()
+    page.locator('#league').select_option('sued')
     groups = page.locator('#fixture optgroup')
     expect(groups.first).to_be_attached()
     today = page.evaluate("new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeZone: 'Europe/Berlin' }).format(new Date())")
-    dates = {game['id']: game['date'] for league in snapshot['leagues'].values() for game in league['games']}
+    dates = {game['id']: game['date'] for game in snapshot['leagues']['sued']['games']}
     expected = [
         ('Heute', sorted(date for date in dates.values() if date and date[:10] == today)),
         ('Vergangene Termine', sorted((date for date in dates.values() if date and date[:10] < today), reverse=True)),

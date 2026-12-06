@@ -16,17 +16,19 @@
   <div id="start" class="start">
     <section>
       <h2>Begegnung öffnen</h2>
-      <form id="startForm">
-        <label for="startInput">Offizieller Ticker-Spiellink</label>
-        <input id="startInput" type="url" required placeholder="https://www.vbl-ticker.de/detail/…" spellcheck="false" autocapitalize="off">
-        <button>Match Center öffnen</button>
-      </form>
-      <p id="startError" role="status"></p>
+      <label for="league">Liga</label>
+      <select id="league"><option value="">Ligen werden geladen …</option></select>
+      <label for="fixture">Begegnung</label>
+      <select id="fixture" disabled><option value="">Bitte zuerst eine Liga wählen</option></select>
+      <button id="openFixture" disabled>Begegnung öffnen</button>
       <details>
-        <summary>Begegnung im offiziellen Spielplan wählen</summary>
-        <label for="fixture">Begegnung</label>
-        <select id="fixture"><option value="">Spielplan wird geladen …</option></select>
-        <button id="openFixture" disabled>Begegnung öffnen</button>
+        <summary>Mit einem offiziellen Ticker-Spiellink öffnen</summary>
+        <form id="startForm">
+          <label for="startInput">Offizieller Ticker-Spiellink</label>
+          <input id="startInput" type="url" required placeholder="https://www.vbl-ticker.de/detail/…" spellcheck="false" autocapitalize="off">
+          <button>Match Center öffnen</button>
+        </form>
+        <p id="startError" role="status"></p>
       </details>
     </section>
   </div>

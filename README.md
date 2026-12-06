@@ -1,6 +1,6 @@
 # SGE MatchCenter
 
-Das statische MatchCenter läuft auf GitHub Pages. Es unterstützt die Spielpläne der 2. Bundesliga Frauen Süd und Nord sowie der Sparda 2. Liga Pro für die jeweils im offiziellen VBL-Spielplan veröffentlichte Saison.
+Das statische MatchCenter läuft auf GitHub Pages. Auf der Startseite lassen sich Liga und Begegnung auswählen. Unterstützt werden die Hauptrunden der 1. Bundesliga Frauen und Männer, die Sparda 2. Liga Pro sowie die 2. Bundesliga Nord und Süd bei Frauen und Männern. Die Daten stammen aus der jeweils im offiziellen VBL-Spielplan veröffentlichten Saison.
 
 Ein offizieller VBL-Spiellink reicht aus, sobald seine UUID zugeordnet werden konnte. Für archivierte Begegnungen enthält der offizielle Spielplan die Zuordnung im SAMS-Spielbericht-Link. Bei weiteren Begegnungen nutzt die Datenerfassung die im öffentlichen VBL-Ticker veröffentlichte UUID und gleicht beide offiziellen Team-IDs sowie den Spieltermin ab. Solange eine eindeutige Zuordnung fehlt, lässt sich die Begegnung im offiziellen Spielplan öffnen.
 

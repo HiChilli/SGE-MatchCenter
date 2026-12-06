@@ -14,8 +14,18 @@ from urllib.request import Request, urlopen
 from lxml import html
 
 ORIGIN = 'https://www.volleyball-bundesliga.de/'
-ROOT = urljoin(ORIGIN, 'cms/home/2_bundesliga_frauen/')
-DIVISIONS = ('sued', 'nord', 'pro')
+ROOT = urljoin(ORIGIN, 'cms/home/')
+DIVISIONS = {
+    'frauen-1': ('1_bundesliga_frauen/statistik/hauptrunde/', 'spielplan', 'tabelle_hauptrunde',
+                 '1_bundesliga_frauen/teams_spielerinnen/'),
+    **{region: (f'2_bundesliga_frauen/2_bundesliga_frauen_{region}/tabellespielplan/', 'spielplan', 'tabelle',
+                f'2_bundesliga_frauen/2_bundesliga_frauen_{region}/') for region in ('pro', 'nord', 'sued')},
+    'maenner-1': ('1_bundesliga_maenner/statistik/tabelle/', 'hauptrunde', 'tabelle_hauptrunde',
+                  '1_bundesliga_maenner/teamsspieler/'),
+    **{f'maenner-{region}': (f'2_bundesliga_maenner/2_bundesliga_maenner_{region}/tabellespielplan/',
+                            'spielplan', 'tabelle', f'2_bundesliga_maenner/2_bundesliga_maenner_{region}/')
+       for region in ('nord', 'sued')},
+}
 UUID = r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}'
 
 
@@ -166,14 +176,16 @@ def location(url):
 
 
 def collect(division, old, stamp):
-    base = f'{ROOT}2_bundesliga_frauen_{division}/'
-    schedule = base + 'tabellespielplan/spielplan.xhtml?playingScheduleMode=full'
-    table = base + 'tabellespielplan/tabelle.xhtml'
+    route, schedule_page, table_page, profile_route = DIVISIONS[division]
+    base = urljoin(ROOT, profile_route)
+    schedule = urljoin(ROOT, f'{route}{schedule_page}.xhtml?playingScheduleMode=full')
+    table = urljoin(ROOT, f'{route}{table_page}.xhtml')
     page = tree(schedule)
-    title = texts(page, '//h1')[0].split('|', 1)[1].strip()
     csv_url = urljoin(ORIGIN, page.xpath('//a[contains(@href,"PlayingScheduleCsvExport")]/@href')[0])
     table_source = load(table)
-    teams = parse_table(html.fromstring(table_source.encode('utf-8'), parser=html.HTMLParser(encoding='utf-8')))
+    table_doc = html.fromstring(table_source.encode('utf-8'), parser=html.HTMLParser(encoding='utf-8'))
+    title = texts(table_doc, '//h1')[0].split('|', 1)[1].strip()
+    teams = parse_table(table_doc)
     for row in re.findall(r'data_scoreHistory_\d+\.push\((\{[^\n]*\})\);', table_source):
         team = json.loads(row)
         if str(team['id']) in teams and team['name'] == teams[str(team['id'])]['name']:
