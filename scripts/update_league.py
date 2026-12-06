@@ -115,7 +115,9 @@ def parse_schedule(page, csv_text):
         set_scores = [[int(a), int(b)] for n in range(1, 6)
                       if (a := (data.get(f'Satz {n} - Ballpunkte 1') or '')).isdigit()
                       and (b := (data.get(f'Satz {n} - Ballpunkte 2') or '')).isdigit()]
-        games.append(dict(setScores=set_scores if result and len(set_scores) == sum(result) else [], id=param(details, 'matchId'), number=number, date=date, home=team_ids[0], away=team_ids[1],
+        audience = (data.get('Zuschauerzahl') or '').strip()
+        games.append(dict(attendance=int(audience) if audience.isdecimal() else None,
+                          setScores=set_scores if result and len(set_scores) == sum(result) else [], id=param(details, 'matchId'), number=number, date=date, home=team_ids[0], away=team_ids[1],
                           result=result, venue=venue, venueSource=venue_url, source=details,
                           tickerIds=sorted({report_id(link, number) for link in reports}),
                           report=reports[0] if reports else None, season=data['Saison']))
@@ -253,8 +255,14 @@ def collect(division, old, stamp):
             game['report'] = previous['report']
         if game['date'] == previous.get('date') or game['report']:
             game['tickerIds'] = sorted(set(game['tickerIds'] + previous.get('tickerIds', [])))
+            if game['attendance'] is None and previous.get('attendance') is not None:
+                game['attendance'] = previous['attendance']
+                game['attendanceChecked'] = previous.get('attendanceChecked', old.get('fetched'))
             if previous.get('lineup'):
                 game['lineup'] = previous['lineup']
+    for game in games:
+        if game['attendance'] is not None:
+            game.setdefault('attendanceChecked', stamp)
     for team_id, team in teams.items():
         finished = [g for g in games if g['result'] and team_id in (g['home'], g['away'])]
         wins = sum(g['result'][int(g['away'] == team_id)] == 3 for g in finished)

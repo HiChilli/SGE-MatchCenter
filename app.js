@@ -266,6 +266,7 @@ function render() {
   el('facts').replaceChildren();
   el('sources').replaceChildren();
   el('venue').textContent = '';
+  el('audience').hidden = !found;
   el('dataStatus').textContent = '';
   el('notesSection').hidden = !found;
   notesKey = null;
@@ -288,6 +289,20 @@ function render() {
   el('matchTitle').textContent = teams.map(team => team.name).join(' – ');
   el('matchInfo').textContent = [league.name, league.season, `Spiel ${game.number}`, dateLabel(game.date), status].join(' · ');
   el('venue').textContent = game.venue || 'Spielstätte offiziell nicht bestätigt';
+  const attendance = Number.isSafeInteger(game.attendance) && game.attendance >= 0;
+  el('venueAttendance').textContent = attendance ? game.attendance.toLocaleString('de-DE') : 'Noch nicht gemeldet';
+  const audienceSource = el('audienceSource');
+  audienceSource.hidden = !attendance;
+  audienceSource.replaceChildren();
+  if (attendance) {
+    const source = document.createElement('a');
+    source.href = league.sources[2];
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    source.textContent = 'VBL-Spielplan (CSV)';
+    audienceSource.append('Offizielle Hallenmeldung · ', source,
+      ` · abgerufen ${formatter.format(new Date(game.attendanceChecked || league.fetched))} Uhr`);
+  }
   const age = Date.now() - Date.parse(league.fetched);
   const freshness = !navigator.onLine || age > 8 * 3600000 ? 'Gesicherter Stand vom ' : 'Offizieller Datenabruf ';
   el('dataStatus').textContent = `${freshness}${formatter.format(new Date(league.fetched))} Uhr. Tabelle und Bilanzen beziehen sich auf diesen Saisonstand. Die letzten und nächsten Spiele beziehen sich auf den gewählten Spieltermin.`;

@@ -53,3 +53,9 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .formLoss { color: #ffb6b6; }
 .fieldHeading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
 .fieldHeading a { color: #174b81; font-size: 12px; }
+.audience { margin: 14px 0; padding: 10px 12px; border: 1px solid #3b5068; border-radius: 8px; }
+.audience h3 { margin: 0 0 8px; }
+.audience dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px 12px; margin: 0; }
+.audience dt { font-size: 13px; }
+.audience dd { margin: 2px 0 0; font-weight: 600; }
+.audience p { margin: 8px 0 0; }

@@ -111,6 +111,9 @@ def check(browser, url, snapshot):
     open_match(page, FREISEN)
     expect(page.locator('#matchTitle')).to_have_text('SG Erfurt electronic – SSC Freisen')
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4543')
+    report = next(game for game in snapshot['leagues']['sued']['games'] if game['number'] == '4543')
+    expect(page.locator('#venueAttendance')).to_have_text(str(report['attendance']))
+    expect(page.locator('#audienceSource')).to_contain_text('VBL-Spielplan')
     expect(page.locator('#matchInfo')).to_contain_text('3:1')
     verify_briefing(page, snapshot['leagues']['sued'], '4543')
     expect(page.locator('#homeCourt .player')).to_have_count(6)
@@ -144,6 +147,8 @@ def check(browser, url, snapshot):
     page.locator('#notes').fill('Bonn-Notiz')
     open_match(page, STUTTGART)
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4646')
+    if not any(game.get('attendance') is not None for game in snapshot['leagues']['sued']['games'] if game['number'] == '4646'):
+        expect(page.locator('#venueAttendance')).to_have_text('Noch nicht gemeldet')
     for text in ['Erster Zweitliga-Aufstieg oder Einstieg', '2026/27 · Erster Aufstieg',
                  '2023/24 · Erste Zweitligasaison', 'Mia Anna Stauß', 'Zoe Neboh']:
         expect(page.locator('#facts')).to_contain_text(text)
