@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-06T05:20:12.778967+01:00",
+  "fetched": "2026-12-06T08:05:00.925283+01:00",
   "sources": [
     "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/tabellespielplan/tabelle.xhtml",
     "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/tabellespielplan/spielplan.xhtml?playingScheduleMode=full",
@@ -121,7 +121,10 @@
         2,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "e388c65a-ce1d-4d0f-92ef-a388428c3c24"
+      ]
     },
     {
       "number": "4502",
@@ -132,7 +135,10 @@
         3,
         0
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "52808015-8659-4051-b76c-c3b884656083"
+      ]
     },
     {
       "number": "4505",
@@ -143,7 +149,10 @@
         0,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "c64db07c-7407-4ecb-bc13-d6dee78763e9"
+      ]
     },
     {
       "number": "4634",
@@ -154,7 +163,10 @@
         0,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "82d344d3-678c-4674-a877-4ad5796e3b60"
+      ]
     },
     {
       "number": "4503",
@@ -165,7 +177,10 @@
         1,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "7d8da2b6-24ed-41d7-858e-3abed8ac83ce"
+      ]
     },
     {
       "number": "4512",
@@ -176,7 +191,10 @@
         3,
         1
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "e439a623-1d94-4abe-8e8b-55cecde7a7a2"
+      ]
     },
     {
       "number": "4652",
@@ -187,7 +205,10 @@
         3,
         0
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "d7e298a5-5734-4574-adf0-8f931bc53908"
+      ]
     },
     {
       "number": "4509",
@@ -198,7 +219,10 @@
         0,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "9f0983df-cec2-40b3-bd0c-9d05a2040333"
+      ]
     },
     {
       "number": "4507",
@@ -209,7 +233,10 @@
         3,
         0
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "fe2ed5fb-702f-4e84-ae0a-04f72c6211fa"
+      ]
     },
     {
       "number": "4655",
@@ -220,7 +247,10 @@
         3,
         0
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "421bc634-244c-4b64-b591-36e781b4c5fe"
+      ]
     },
     {
       "number": "4510",
@@ -231,7 +261,10 @@
         3,
         0
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "8d0fe445-aea3-492d-abae-2bff768f20ca"
+      ]
     },
     {
       "number": "4511",
@@ -242,7 +275,10 @@
         0,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "897a5d4b-4cad-49aa-8ab7-7a45b72b7385"
+      ]
     },
     {
       "number": "4521",
@@ -253,7 +289,10 @@
         0,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "8895ef03-3605-49bf-b456-286261b60735"
+      ]
     },
     {
       "number": "4645",
@@ -264,7 +303,10 @@
         3,
         0
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "1c079743-2236-4e41-96d9-6a996562606f"
+      ]
     },
     {
       "number": "4504",
@@ -275,7 +317,10 @@
         0,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "4e1f1022-17ae-448d-ba61-a88d04673efc"
+      ]
     },
     {
       "number": "4557",
@@ -286,7 +331,10 @@
         2,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "9ed5fcd2-5a87-4649-8c42-369df98aecb1"
+      ]
     },
     {
       "number": "4517",
@@ -297,7 +345,10 @@
         2,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "65736baf-5ac3-4735-a814-91e3ffe9f6ee"
+      ]
     },
     {
       "number": "4515",
@@ -308,7 +359,10 @@
         3,
         2
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "a3db5718-a3ac-41a4-9153-eb3cdb267057"
+      ]
     },
     {
       "number": "4516",
@@ -319,7 +373,10 @@
         3,
         0
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "0b07bac9-0ceb-4921-afda-71bb2c3e5b0c"
+      ]
     },
     {
       "number": "4514",
@@ -330,7 +387,10 @@
         3,
         2
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "9b733b57-358d-4367-82b2-9129836b7757"
+      ]
     },
     {
       "number": "4574",
@@ -341,7 +401,10 @@
         1,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "22221175-7f46-4971-afbd-52a73b7d65f8"
+      ]
     },
     {
       "number": "4518",
@@ -352,7 +415,10 @@
         3,
         0
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "5e7fdc3f-568c-4ea2-a2a6-9c4c0792a3c2"
+      ]
     },
     {
       "number": "4513",
@@ -363,7 +429,10 @@
         3,
         2
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "08c5a8c9-f06b-4584-8ba2-03f5dfabd8b8"
+      ]
     },
     {
       "number": "4524",
@@ -374,7 +443,10 @@
         3,
         0
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "14ec74bc-b164-484f-bec1-ed54dd963ef8"
+      ]
     },
     {
       "number": "4520",
@@ -385,7 +457,10 @@
         3,
         1
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "38300741-6d90-4ff9-a958-b6240e7034f0"
+      ]
     },
     {
       "number": "4522",
@@ -396,7 +471,10 @@
         3,
         0
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "dc11bd7f-4b28-4f5f-b99e-dfdbfcfef448"
+      ]
     },
     {
       "number": "4519",
@@ -407,7 +485,10 @@
         2,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "ad03f69a-813a-4804-b3c7-dd42519b7754"
+      ]
     },
     {
       "number": "4523",
@@ -418,7 +499,10 @@
         1,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "71831cc7-cab1-47b2-af7f-5779469398f9"
+      ]
     },
     {
       "number": "4653",
@@ -429,7 +513,10 @@
         3,
         0
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "e38eeced-a7fa-4ac9-b813-291ac6e2c435"
+      ]
     },
     {
       "number": "4651",
@@ -440,7 +527,10 @@
         3,
         0
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "76264e21-8a73-4c6f-803c-1fe737833413"
+      ]
     },
     {
       "number": "4506",
@@ -451,7 +541,10 @@
         3,
         2
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "684826d6-4eb7-47d8-aaa9-35f5a5443ea4"
+      ]
     },
     {
       "number": "4592",
@@ -462,7 +555,10 @@
         3,
         1
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "e4b62165-e3f3-4c91-98bf-4b1acee01249"
+      ]
     },
     {
       "number": "4529",
@@ -473,7 +569,10 @@
         3,
         1
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "cea2f456-9f93-4bd0-be92-17c00718a965"
+      ]
     },
     {
       "number": "4527",
@@ -484,7 +583,10 @@
         2,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "1c71d8e8-7f92-4fb5-b77d-f708f34e7115"
+      ]
     },
     {
       "number": "4528",
@@ -495,7 +597,10 @@
         3,
         1
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "44a48855-6a6a-4411-b15e-b86d2cef2ba0"
+      ]
     },
     {
       "number": "4642",
@@ -506,7 +611,10 @@
         3,
         2
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "fd26e2c5-aeba-4959-a05a-b41826a016f7"
+      ]
     },
     {
       "number": "4530",
@@ -517,7 +625,10 @@
         3,
         1
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "72751aa6-95ac-4d2c-9eec-3701b048bc86"
+      ]
     },
     {
       "number": "4525",
@@ -528,7 +639,10 @@
         3,
         0
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "45d16cf5-ae4c-4c15-96ad-37989bd3ee6c"
+      ]
     },
     {
       "number": "4635",
@@ -539,7 +653,10 @@
         1,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "4b36c66b-81ba-4bbe-9b7f-2c70794df3f5"
+      ]
     },
     {
       "number": "4536",
@@ -550,7 +667,10 @@
         2,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "de6d6af6-8b25-4d1c-8238-cf2eb6988a6c"
+      ]
     },
     {
       "number": "4533",
@@ -561,7 +681,10 @@
         1,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "68f009e4-286b-470a-a92c-0660dac75da6"
+      ]
     },
     {
       "number": "4534",
@@ -572,7 +695,10 @@
         3,
         2
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "cd53721e-1f86-46af-a7f8-454d743312ff"
+      ]
     },
     {
       "number": "4532",
@@ -583,7 +709,10 @@
         3,
         0
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "5e886fbb-22d1-4032-ab5e-761c36bf6ed3"
+      ]
     },
     {
       "number": "4531",
@@ -594,7 +723,10 @@
         1,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "f001a7d6-25a2-4647-be2b-cd11ed812a57"
+      ]
     },
     {
       "number": "4535",
@@ -605,7 +737,10 @@
         0,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "89f76b95-3b82-4d63-ab90-549a899fc971"
+      ]
     },
     {
       "number": "4637",
@@ -616,7 +751,10 @@
         2,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "a223f495-afa3-4100-8dfa-72842235931a"
+      ]
     },
     {
       "number": "4541",
@@ -627,7 +765,8 @@
         3,
         2
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": []
     },
     {
       "number": "4537",
@@ -638,7 +777,10 @@
         3,
         0
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "fb45d15d-2176-4524-976c-2df227fc286d"
+      ]
     },
     {
       "number": "4538",
@@ -649,7 +791,10 @@
         0,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "7ff93b5d-12a2-48de-ba1b-a1164afc45d2"
+      ]
     },
     {
       "number": "4539",
@@ -660,7 +805,10 @@
         0,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "86a5afc9-8acd-4175-be78-52f5cf57da54"
+      ]
     },
     {
       "number": "4540",
@@ -671,7 +819,10 @@
         3,
         1
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "fb7215c7-7c70-44f0-ba5a-26dda6483a47"
+      ]
     },
     {
       "number": "4542",
@@ -682,7 +833,10 @@
         3,
         0
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "89162df6-dbf0-401b-bfd9-3da95f37ddd2"
+      ]
     },
     {
       "number": "4656",
@@ -693,7 +847,10 @@
         3,
         2
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "0408d0d4-9699-4bce-9d0e-1d73fcc34ed5"
+      ]
     },
     {
       "number": "4548",
@@ -704,7 +861,10 @@
         1,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "ff3d0639-b314-460c-a32d-512607df6cd7"
+      ]
     },
     {
       "number": "4546",
@@ -715,7 +875,10 @@
         3,
         2
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "9ce13010-23bb-4533-9b30-efa225d7de40"
+      ]
     },
     {
       "number": "4544",
@@ -726,7 +889,10 @@
         2,
         3
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "2809c0c2-3f08-4a1b-abea-8ead48981fcc"
+      ]
     },
     {
       "number": "4543",
@@ -737,7 +903,10 @@
         3,
         1
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "620ad730-62b1-4037-a777-732874ef9023"
+      ]
     },
     {
       "number": "4547",
@@ -748,7 +917,10 @@
         3,
         2
       ],
-      "venue": ""
+      "venue": "",
+      "ticker_ids": [
+        "2a495262-6f77-4225-8559-b6f8b3ee6b19"
+      ]
     },
     {
       "number": "4646",
@@ -756,7 +928,8 @@
       "home": "Erfurt",
       "away": "Stuttgart",
       "result": null,
-      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt"
+      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt",
+      "ticker_ids": []
     },
     {
       "number": "4545",
@@ -764,7 +937,8 @@
       "home": "Holz",
       "away": "Wiesbaden II",
       "result": null,
-      "venue": "Multifunktionssporthalle MFSH Saarbrücken"
+      "venue": "Multifunktionssporthalle MFSH Saarbrücken",
+      "ticker_ids": []
     },
     {
       "number": "4553",
@@ -772,7 +946,8 @@
       "home": "Unterhaching",
       "away": "Offenburg",
       "result": null,
-      "venue": "Geothermie Arena Geothermie Arena"
+      "venue": "Geothermie Arena Geothermie Arena",
+      "ticker_ids": []
     },
     {
       "number": "4549",
@@ -780,7 +955,8 @@
       "home": "Altdorf",
       "away": "Wiesbaden II",
       "result": null,
-      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS"
+      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS",
+      "ticker_ids": []
     },
     {
       "number": "4551",
@@ -788,7 +964,8 @@
       "home": "Freisen",
       "away": "Vilsbiburg II",
       "result": null,
-      "venue": "Bruchwaldhalle Bruchwaldhalle"
+      "venue": "Bruchwaldhalle Bruchwaldhalle",
+      "ticker_ids": []
     },
     {
       "number": "4550",
@@ -796,7 +973,8 @@
       "home": "München",
       "away": "Erfurt",
       "result": null,
-      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße",
+      "ticker_ids": []
     },
     {
       "number": "4554",
@@ -804,7 +982,8 @@
       "home": "Bad Soden",
       "away": "Holz",
       "result": null,
-      "venue": "Otfried Preussler Schule Otfried Preussler"
+      "venue": "Otfried Preussler Schule Otfried Preussler",
+      "ticker_ids": []
     },
     {
       "number": "4650",
@@ -812,7 +991,8 @@
       "home": "Freisen",
       "away": "Stuttgart",
       "result": null,
-      "venue": "Bruchwaldhalle Bruchwaldhalle"
+      "venue": "Bruchwaldhalle Bruchwaldhalle",
+      "ticker_ids": []
     },
     {
       "number": "4552",
@@ -820,7 +1000,8 @@
       "home": "Dingolfing",
       "away": "Karlsruhe-Beiertheim",
       "result": null,
-      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost"
+      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost",
+      "ticker_ids": []
     },
     {
       "number": "4555",
@@ -828,7 +1009,8 @@
       "home": "Altdorf",
       "away": "Erfurt",
       "result": null,
-      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS"
+      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS",
+      "ticker_ids": []
     },
     {
       "number": "4558",
@@ -836,7 +1018,8 @@
       "home": "Offenburg",
       "away": "Dingolfing",
       "result": null,
-      "venue": "Sporthalle Nord-West SH Nord-West Offenbu"
+      "venue": "Sporthalle Nord-West SH Nord-West Offenbu",
+      "ticker_ids": []
     },
     {
       "number": "4559",
@@ -844,7 +1027,8 @@
       "home": "Karlsruhe-Beiertheim",
       "away": "Freisen",
       "result": null,
-      "venue": "Sporthalle Oberreut Sporthalle Oberreut"
+      "venue": "Sporthalle Oberreut Sporthalle Oberreut",
+      "ticker_ids": []
     },
     {
       "number": "4560",
@@ -852,7 +1036,8 @@
       "home": "Vilsbiburg II",
       "away": "München",
       "result": null,
-      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb"
+      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb",
+      "ticker_ids": []
     },
     {
       "number": "4556",
@@ -860,7 +1045,8 @@
       "home": "Wiesbaden II",
       "away": "Bad Soden",
       "result": null,
-      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit"
+      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit",
+      "ticker_ids": []
     },
     {
       "number": "4564",
@@ -868,7 +1054,8 @@
       "home": "Dingolfing",
       "away": "Holz",
       "result": null,
-      "venue": "Clermont-Ferrrand-Turnhalle Clermont-Ferrrand-SH"
+      "venue": "Clermont-Ferrrand-Turnhalle Clermont-Ferrrand-SH",
+      "ticker_ids": []
     },
     {
       "number": "4565",
@@ -876,7 +1063,8 @@
       "home": "Unterhaching",
       "away": "Wiesbaden II",
       "result": null,
-      "venue": "Geothermie Arena Geothermie Arena"
+      "venue": "Geothermie Arena Geothermie Arena",
+      "ticker_ids": []
     },
     {
       "number": "4563",
@@ -884,7 +1072,8 @@
       "home": "Freisen",
       "away": "Offenburg",
       "result": null,
-      "venue": "Bruchwaldhalle Bruchwaldhalle"
+      "venue": "Bruchwaldhalle Bruchwaldhalle",
+      "ticker_ids": []
     },
     {
       "number": "4648",
@@ -892,7 +1081,8 @@
       "home": "München",
       "away": "Stuttgart",
       "result": null,
-      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße",
+      "ticker_ids": []
     },
     {
       "number": "4561",
@@ -900,7 +1090,8 @@
       "home": "Erfurt",
       "away": "Vilsbiburg II",
       "result": null,
-      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt"
+      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt",
+      "ticker_ids": []
     },
     {
       "number": "4562",
@@ -908,7 +1099,8 @@
       "home": "München",
       "away": "Karlsruhe-Beiertheim",
       "result": null,
-      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße",
+      "ticker_ids": []
     },
     {
       "number": "4566",
@@ -916,7 +1108,8 @@
       "home": "Bad Soden",
       "away": "Altdorf",
       "result": null,
-      "venue": "Otfried Preussler Schule Otfried Preussler"
+      "venue": "Otfried Preussler Schule Otfried Preussler",
+      "ticker_ids": []
     },
     {
       "number": "4654",
@@ -924,7 +1117,8 @@
       "home": "Unterhaching",
       "away": "Stuttgart",
       "result": null,
-      "venue": "Geothermie Arena Geothermie Arena"
+      "venue": "Geothermie Arena Geothermie Arena",
+      "ticker_ids": []
     },
     {
       "number": "4567",
@@ -932,7 +1126,8 @@
       "home": "Vilsbiburg II",
       "away": "Altdorf",
       "result": null,
-      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb"
+      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb",
+      "ticker_ids": []
     },
     {
       "number": "4572",
@@ -940,7 +1135,8 @@
       "home": "Unterhaching",
       "away": "Bad Soden",
       "result": null,
-      "venue": "Geothermie Arena Geothermie Arena"
+      "venue": "Geothermie Arena Geothermie Arena",
+      "ticker_ids": []
     },
     {
       "number": "4569",
@@ -948,7 +1144,8 @@
       "home": "Freisen",
       "away": "Holz",
       "result": null,
-      "venue": "Bruchwaldhalle Bruchwaldhalle"
+      "venue": "Bruchwaldhalle Bruchwaldhalle",
+      "ticker_ids": []
     },
     {
       "number": "4571",
@@ -956,7 +1153,8 @@
       "home": "Erfurt",
       "away": "Karlsruhe-Beiertheim",
       "result": null,
-      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt"
+      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt",
+      "ticker_ids": []
     },
     {
       "number": "4568",
@@ -964,7 +1162,8 @@
       "home": "Dingolfing",
       "away": "Wiesbaden II",
       "result": null,
-      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost"
+      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost",
+      "ticker_ids": []
     },
     {
       "number": "4577",
@@ -972,7 +1171,8 @@
       "home": "Altdorf",
       "away": "Unterhaching",
       "result": null,
-      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS"
+      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS",
+      "ticker_ids": []
     },
     {
       "number": "4575",
@@ -980,7 +1180,8 @@
       "home": "Wiesbaden II",
       "away": "Freisen",
       "result": null,
-      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit"
+      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit",
+      "ticker_ids": []
     },
     {
       "number": "4573",
@@ -988,7 +1189,8 @@
       "home": "Offenburg",
       "away": "Erfurt",
       "result": null,
-      "venue": "Sporthalle Nord-West SH Nord-West Offenbu"
+      "venue": "Sporthalle Nord-West SH Nord-West Offenbu",
+      "ticker_ids": []
     },
     {
       "number": "4578",
@@ -996,7 +1198,8 @@
       "home": "Karlsruhe-Beiertheim",
       "away": "Vilsbiburg II",
       "result": null,
-      "venue": "Sporthalle Oberreut Sporthalle Oberreut"
+      "venue": "Sporthalle Oberreut Sporthalle Oberreut",
+      "ticker_ids": []
     },
     {
       "number": "4576",
@@ -1004,7 +1207,8 @@
       "home": "Bad Soden",
       "away": "Dingolfing",
       "result": null,
-      "venue": "Otfried Preussler Schule Otfried Preussler"
+      "venue": "Otfried Preussler Schule Otfried Preussler",
+      "ticker_ids": []
     },
     {
       "number": "4582",
@@ -1012,7 +1216,8 @@
       "home": "Vilsbiburg II",
       "away": "Offenburg",
       "result": null,
-      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb"
+      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb",
+      "ticker_ids": []
     },
     {
       "number": "4584",
@@ -1020,7 +1225,8 @@
       "home": "Freisen",
       "away": "Bad Soden",
       "result": null,
-      "venue": "Bruchwaldhalle Bruchwaldhalle"
+      "venue": "Bruchwaldhalle Bruchwaldhalle",
+      "ticker_ids": []
     },
     {
       "number": "4580",
@@ -1028,7 +1234,8 @@
       "home": "München",
       "away": "Wiesbaden II",
       "result": null,
-      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße",
+      "ticker_ids": []
     },
     {
       "number": "4581",
@@ -1036,7 +1243,8 @@
       "home": "Erfurt",
       "away": "Holz",
       "result": null,
-      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt"
+      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt",
+      "ticker_ids": []
     },
     {
       "number": "4579",
@@ -1044,7 +1252,8 @@
       "home": "Karlsruhe-Beiertheim",
       "away": "Altdorf",
       "result": null,
-      "venue": "Sporthalle Oberreut Sporthalle Oberreut"
+      "venue": "Sporthalle Oberreut Sporthalle Oberreut",
+      "ticker_ids": []
     },
     {
       "number": "4570",
@@ -1052,7 +1261,8 @@
       "home": "München",
       "away": "Offenburg",
       "result": null,
-      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße",
+      "ticker_ids": []
     },
     {
       "number": "4583",
@@ -1060,7 +1270,8 @@
       "home": "Dingolfing",
       "away": "Unterhaching",
       "result": null,
-      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost"
+      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost",
+      "ticker_ids": []
     },
     {
       "number": "4633",
@@ -1068,7 +1279,8 @@
       "home": "Stuttgart",
       "away": "Altdorf",
       "result": null,
-      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV"
+      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV",
+      "ticker_ids": []
     },
     {
       "number": "4636",
@@ -1076,7 +1288,8 @@
       "home": "Stuttgart",
       "away": "München",
       "result": null,
-      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV"
+      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV",
+      "ticker_ids": []
     },
     {
       "number": "4587",
@@ -1084,7 +1297,8 @@
       "home": "Unterhaching",
       "away": "Freisen",
       "result": null,
-      "venue": "Geothermie Arena Geothermie Arena"
+      "venue": "Geothermie Arena Geothermie Arena",
+      "ticker_ids": []
     },
     {
       "number": "4585",
@@ -1092,7 +1306,8 @@
       "home": "Wiesbaden II",
       "away": "Erfurt",
       "result": null,
-      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit"
+      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit",
+      "ticker_ids": []
     },
     {
       "number": "4590",
@@ -1100,7 +1315,8 @@
       "home": "Holz",
       "away": "Vilsbiburg II",
       "result": null,
-      "venue": "Multifunktionssporthalle MFSH Saarbrücken"
+      "venue": "Multifunktionssporthalle MFSH Saarbrücken",
+      "ticker_ids": []
     },
     {
       "number": "4638",
@@ -1108,7 +1324,8 @@
       "home": "Stuttgart",
       "away": "Freisen",
       "result": null,
-      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV"
+      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV",
+      "ticker_ids": []
     },
     {
       "number": "4586",
@@ -1116,7 +1333,8 @@
       "home": "Bad Soden",
       "away": "München",
       "result": null,
-      "venue": "Otfried Preussler Schule Otfried Preussler"
+      "venue": "Otfried Preussler Schule Otfried Preussler",
+      "ticker_ids": []
     },
     {
       "number": "4588",
@@ -1124,7 +1342,8 @@
       "home": "Altdorf",
       "away": "Dingolfing",
       "result": null,
-      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS"
+      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS",
+      "ticker_ids": []
     },
     {
       "number": "4594",
@@ -1132,7 +1351,8 @@
       "home": "Freisen",
       "away": "Dingolfing",
       "result": null,
-      "venue": "Bruchwaldhalle Bruchwaldhalle"
+      "venue": "Bruchwaldhalle Bruchwaldhalle",
+      "ticker_ids": []
     },
     {
       "number": "4591",
@@ -1140,7 +1360,8 @@
       "home": "Offenburg",
       "away": "Altdorf",
       "result": null,
-      "venue": "Sporthalle Nord-West SH Nord-West Offenbu"
+      "venue": "Sporthalle Nord-West SH Nord-West Offenbu",
+      "ticker_ids": []
     },
     {
       "number": "4595",
@@ -1148,7 +1369,8 @@
       "home": "München",
       "away": "Unterhaching",
       "result": null,
-      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße",
+      "ticker_ids": []
     },
     {
       "number": "4596",
@@ -1156,7 +1378,8 @@
       "home": "Erfurt",
       "away": "Bad Soden",
       "result": null,
-      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt"
+      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt",
+      "ticker_ids": []
     },
     {
       "number": "4593",
@@ -1164,7 +1387,8 @@
       "home": "Karlsruhe-Beiertheim",
       "away": "Holz",
       "result": null,
-      "venue": "Sporthalle Oberreut Sporthalle Oberreut"
+      "venue": "Sporthalle Oberreut Sporthalle Oberreut",
+      "ticker_ids": []
     },
     {
       "number": "4526",
@@ -1172,7 +1396,8 @@
       "home": "Wiesbaden II",
       "away": "Vilsbiburg II",
       "result": null,
-      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit"
+      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit",
+      "ticker_ids": []
     },
     {
       "number": "4649",
@@ -1180,7 +1405,8 @@
       "home": "Holz",
       "away": "Stuttgart",
       "result": null,
-      "venue": "Multifunktionssporthalle MFSH Saarbrücken"
+      "venue": "Multifunktionssporthalle MFSH Saarbrücken",
+      "ticker_ids": []
     },
     {
       "number": "4597",
@@ -1188,7 +1414,8 @@
       "home": "Unterhaching",
       "away": "Erfurt",
       "result": null,
-      "venue": "Geothermie Arena Geothermie Arena"
+      "venue": "Geothermie Arena Geothermie Arena",
+      "ticker_ids": []
     },
     {
       "number": "4598",
@@ -1196,7 +1423,8 @@
       "home": "Dingolfing",
       "away": "München",
       "result": null,
-      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost"
+      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost",
+      "ticker_ids": []
     },
     {
       "number": "4602",
@@ -1204,7 +1432,8 @@
       "home": "Bad Soden",
       "away": "Vilsbiburg II",
       "result": null,
-      "venue": "Otfried Preussler Schule Otfried Preussler"
+      "venue": "Otfried Preussler Schule Otfried Preussler",
+      "ticker_ids": []
     },
     {
       "number": "4601",
@@ -1212,7 +1441,8 @@
       "home": "Wiesbaden II",
       "away": "Karlsruhe-Beiertheim",
       "result": null,
-      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit"
+      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit",
+      "ticker_ids": []
     },
     {
       "number": "4600",
@@ -1220,7 +1450,8 @@
       "home": "Holz",
       "away": "Offenburg",
       "result": null,
-      "venue": "Multifunktionssporthalle MFSH Saarbrücken"
+      "venue": "Multifunktionssporthalle MFSH Saarbrücken",
+      "ticker_ids": []
     },
     {
       "number": "4607",
@@ -1228,7 +1459,8 @@
       "home": "Vilsbiburg II",
       "away": "Unterhaching",
       "result": null,
-      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb"
+      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb",
+      "ticker_ids": []
     },
     {
       "number": "4644",
@@ -1236,7 +1468,8 @@
       "home": "Stuttgart",
       "away": "Bad Soden",
       "result": null,
-      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV"
+      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV",
+      "ticker_ids": []
     },
     {
       "number": "4604",
@@ -1244,7 +1477,8 @@
       "home": "Offenburg",
       "away": "Wiesbaden II",
       "result": null,
-      "venue": "Sporthalle Nord-West SH Nord-West Offenbu"
+      "venue": "Sporthalle Nord-West SH Nord-West Offenbu",
+      "ticker_ids": []
     },
     {
       "number": "4605",
@@ -1252,7 +1486,8 @@
       "home": "München",
       "away": "Freisen",
       "result": null,
-      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße",
+      "ticker_ids": []
     },
     {
       "number": "4603",
@@ -1260,7 +1495,8 @@
       "home": "Holz",
       "away": "Altdorf",
       "result": null,
-      "venue": "Multifunktionssporthalle MFSH Saarbrücken"
+      "venue": "Multifunktionssporthalle MFSH Saarbrücken",
+      "ticker_ids": []
     },
     {
       "number": "4606",
@@ -1268,7 +1504,8 @@
       "home": "Erfurt",
       "away": "Dingolfing",
       "result": null,
-      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt"
+      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt",
+      "ticker_ids": []
     },
     {
       "number": "4608",
@@ -1276,7 +1513,8 @@
       "home": "Karlsruhe-Beiertheim",
       "away": "Bad Soden",
       "result": null,
-      "venue": "Sporthalle Oberreut Sporthalle Oberreut"
+      "venue": "Sporthalle Oberreut Sporthalle Oberreut",
+      "ticker_ids": []
     },
     {
       "number": "4641",
@@ -1284,7 +1522,8 @@
       "home": "Stuttgart",
       "away": "Karlsruhe-Beiertheim",
       "result": null,
-      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV"
+      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV",
+      "ticker_ids": []
     },
     {
       "number": "4639",
@@ -1292,7 +1531,8 @@
       "home": "Stuttgart",
       "away": "Offenburg",
       "result": null,
-      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV"
+      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV",
+      "ticker_ids": []
     },
     {
       "number": "4613",
@@ -1300,7 +1540,8 @@
       "home": "Unterhaching",
       "away": "Karlsruhe-Beiertheim",
       "result": null,
-      "venue": "Geothermie Arena Geothermie Arena"
+      "venue": "Geothermie Arena Geothermie Arena",
+      "ticker_ids": []
     },
     {
       "number": "4643",
@@ -1308,7 +1549,8 @@
       "home": "Stuttgart",
       "away": "Vilsbiburg II",
       "result": null,
-      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV"
+      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV",
+      "ticker_ids": []
     },
     {
       "number": "4610",
@@ -1316,7 +1558,8 @@
       "home": "Altdorf",
       "away": "München",
       "result": null,
-      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS"
+      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS",
+      "ticker_ids": []
     },
     {
       "number": "4611",
@@ -1324,7 +1567,8 @@
       "home": "Wiesbaden II",
       "away": "Holz",
       "result": null,
-      "venue": "Sporthalle Am 2. Ring SH am 2. Ring"
+      "venue": "Sporthalle Am 2. Ring SH am 2. Ring",
+      "ticker_ids": []
     },
     {
       "number": "4609",
@@ -1332,7 +1576,8 @@
       "home": "Freisen",
       "away": "Erfurt",
       "result": null,
-      "venue": "Bruchwaldhalle Bruchwaldhalle"
+      "venue": "Bruchwaldhalle Bruchwaldhalle",
+      "ticker_ids": []
     },
     {
       "number": "4612",
@@ -1340,7 +1585,8 @@
       "home": "Bad Soden",
       "away": "Offenburg",
       "result": null,
-      "venue": "Otfried Preussler Schule Otfried Preussler"
+      "venue": "Otfried Preussler Schule Otfried Preussler",
+      "ticker_ids": []
     },
     {
       "number": "4614",
@@ -1348,7 +1594,8 @@
       "home": "Dingolfing",
       "away": "Vilsbiburg II",
       "result": null,
-      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost"
+      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost",
+      "ticker_ids": []
     },
     {
       "number": "4647",
@@ -1356,7 +1603,8 @@
       "home": "Wiesbaden II",
       "away": "Stuttgart",
       "result": null,
-      "venue": "Sporthalle Am 2. Ring SH am 2. Ring"
+      "venue": "Sporthalle Am 2. Ring SH am 2. Ring",
+      "ticker_ids": []
     },
     {
       "number": "4617",
@@ -1364,7 +1612,8 @@
       "home": "Vilsbiburg II",
       "away": "Freisen",
       "result": null,
-      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb"
+      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb",
+      "ticker_ids": []
     },
     {
       "number": "4620",
@@ -1372,7 +1621,8 @@
       "home": "Holz",
       "away": "Bad Soden",
       "result": null,
-      "venue": "Multifunktionssporthalle MFSH Saarbrücken"
+      "venue": "Multifunktionssporthalle MFSH Saarbrücken",
+      "ticker_ids": []
     },
     {
       "number": "4619",
@@ -1380,7 +1630,8 @@
       "home": "Offenburg",
       "away": "Unterhaching",
       "result": null,
-      "venue": "Sporthalle Nord-West SH Nord-West Offenbu"
+      "venue": "Sporthalle Nord-West SH Nord-West Offenbu",
+      "ticker_ids": []
     },
     {
       "number": "4616",
@@ -1388,7 +1639,8 @@
       "home": "Erfurt",
       "away": "München",
       "result": null,
-      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt"
+      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt",
+      "ticker_ids": []
     },
     {
       "number": "4618",
@@ -1396,7 +1648,8 @@
       "home": "Karlsruhe-Beiertheim",
       "away": "Dingolfing",
       "result": null,
-      "venue": "Sporthalle Oberreut Sporthalle Oberreut"
+      "venue": "Sporthalle Oberreut Sporthalle Oberreut",
+      "ticker_ids": []
     },
     {
       "number": "4615",
@@ -1404,7 +1657,8 @@
       "home": "Wiesbaden II",
       "away": "Altdorf",
       "result": null,
-      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit"
+      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit",
+      "ticker_ids": []
     },
     {
       "number": "4640",
@@ -1412,7 +1666,8 @@
       "home": "Stuttgart",
       "away": "Dingolfing",
       "result": null,
-      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV"
+      "venue": "MTV-Halle MoTiV Feuerbacher Tal MTV-Halle MoTiV",
+      "ticker_ids": []
     },
     {
       "number": "4623",
@@ -1420,7 +1675,8 @@
       "home": "Unterhaching",
       "away": "Holz",
       "result": null,
-      "venue": "Geothermie Arena Geothermie Arena"
+      "venue": "Geothermie Arena Geothermie Arena",
+      "ticker_ids": []
     },
     {
       "number": "4625",
@@ -1428,7 +1684,8 @@
       "home": "Freisen",
       "away": "Karlsruhe-Beiertheim",
       "result": null,
-      "venue": "Bruchwaldhalle Bruchwaldhalle"
+      "venue": "Bruchwaldhalle Bruchwaldhalle",
+      "ticker_ids": []
     },
     {
       "number": "4626",
@@ -1436,7 +1693,8 @@
       "home": "München",
       "away": "Vilsbiburg II",
       "result": null,
-      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße",
+      "ticker_ids": []
     },
     {
       "number": "4622",
@@ -1444,7 +1702,8 @@
       "home": "Bad Soden",
       "away": "Wiesbaden II",
       "result": null,
-      "venue": "Otfried Preussler Schule Otfried Preussler"
+      "venue": "Otfried Preussler Schule Otfried Preussler",
+      "ticker_ids": []
     },
     {
       "number": "4621",
@@ -1452,7 +1711,8 @@
       "home": "Erfurt",
       "away": "Altdorf",
       "result": null,
-      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt"
+      "venue": "Sporthalle Pierre de Coubertin-Gymnasium Sportgym. Erfurt",
+      "ticker_ids": []
     },
     {
       "number": "4508",
@@ -1460,7 +1720,8 @@
       "home": "München",
       "away": "Holz",
       "result": null,
-      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße"
+      "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße SSH Führichstraße",
+      "ticker_ids": []
     },
     {
       "number": "4624",
@@ -1468,7 +1729,8 @@
       "home": "Dingolfing",
       "away": "Offenburg",
       "result": null,
-      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost"
+      "venue": "Sporthalle Höll-Ost Sporthalle Hoell-Ost",
+      "ticker_ids": []
     },
     {
       "number": "4599",
@@ -1476,7 +1738,8 @@
       "home": "Altdorf",
       "away": "Freisen",
       "result": null,
-      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS"
+      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS",
+      "ticker_ids": []
     },
     {
       "number": "4589",
@@ -1484,7 +1747,8 @@
       "home": "Offenburg",
       "away": "Karlsruhe-Beiertheim",
       "result": null,
-      "venue": "Sporthalle Nord-West SH Nord-West Offenbu"
+      "venue": "Sporthalle Nord-West SH Nord-West Offenbu",
+      "ticker_ids": []
     },
     {
       "number": "4629",
@@ -1492,7 +1756,8 @@
       "home": "Offenburg",
       "away": "Freisen",
       "result": null,
-      "venue": "Sporthalle Nord-West SH Nord-West Offenbu"
+      "venue": "Sporthalle Nord-West SH Nord-West Offenbu",
+      "ticker_ids": []
     },
     {
       "number": "4627",
@@ -1500,7 +1765,8 @@
       "home": "Vilsbiburg II",
       "away": "Erfurt",
       "result": null,
-      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb"
+      "venue": "Ballsporthalle Vilsbiburg Ballsporthalle Vilsb",
+      "ticker_ids": []
     },
     {
       "number": "4628",
@@ -1508,7 +1774,8 @@
       "home": "Karlsruhe-Beiertheim",
       "away": "München",
       "result": null,
-      "venue": "Sporthalle Oberreut Sporthalle Oberreut"
+      "venue": "Sporthalle Oberreut Sporthalle Oberreut",
+      "ticker_ids": []
     },
     {
       "number": "4632",
@@ -1516,7 +1783,8 @@
       "home": "Altdorf",
       "away": "Bad Soden",
       "result": null,
-      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS"
+      "venue": "3-fach Halle an der Mittelschule 3-fach Halle a.d. MS",
+      "ticker_ids": []
     },
     {
       "number": "4631",
@@ -1524,7 +1792,8 @@
       "home": "Wiesbaden II",
       "away": "Unterhaching",
       "result": null,
-      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit"
+      "venue": "Sporthalle am Platz der Deutschen Einheit Platz d.Deut.Einheit",
+      "ticker_ids": []
     },
     {
       "number": "4630",
@@ -1532,7 +1801,8 @@
       "home": "Holz",
       "away": "Dingolfing",
       "result": null,
-      "venue": "Multifunktionssporthalle MFSH Saarbrücken"
+      "venue": "Multifunktionssporthalle MFSH Saarbrücken",
+      "ticker_ids": []
     }
   ],
   "teams": {
