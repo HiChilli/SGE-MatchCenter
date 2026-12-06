@@ -9,7 +9,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/tabellespielplan/tabelle.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781345538"
       ],
-      "fetched": "2026-12-06T08:01:51+00:00",
+      "fetched": "2026-12-06T08:08:06+00:00",
       "teams": {
         "781345761": {
           "name": "TV SUSPA Altdorf",
@@ -430,25 +430,6 @@
           "season": "2026/27"
         },
         {
-          "id": "781912988",
-          "number": "4503",
-          "date": "2026-09-20T16:00",
-          "home": "781345732",
-          "away": "781345746",
-          "result": [
-            1,
-            3
-          ],
-          "venue": "Multifunktionssporthalle (66123 Saarbrücken)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10395079&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781912988&hideHistoryBackButton=true",
-          "tickerIds": [
-            "7d8da2b6-24ed-41d7-858e-3abed8ac83ce"
-          ],
-          "report": "https://distributor.sams-score.de/scoresheet/pdf/7d8da2b6-24ed-41d7-858e-3abed8ac83ce/4503",
-          "season": "2026/27"
-        },
-        {
           "id": "781913802",
           "number": "4634",
           "date": "2026-09-20T16:00",
@@ -465,6 +446,25 @@
             "82d344d3-678c-4674-a877-4ad5796e3b60"
           ],
           "report": "https://distributor.sams-score.de/scoresheet/pdf/82d344d3-678c-4674-a877-4ad5796e3b60/4634",
+          "season": "2026/27"
+        },
+        {
+          "id": "781912988",
+          "number": "4503",
+          "date": "2026-09-20T16:00",
+          "home": "781345732",
+          "away": "781345746",
+          "result": [
+            1,
+            3
+          ],
+          "venue": "Multifunktionssporthalle (66123 Saarbrücken)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10395079&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781912988&hideHistoryBackButton=true",
+          "tickerIds": [
+            "7d8da2b6-24ed-41d7-858e-3abed8ac83ce"
+          ],
+          "report": "https://distributor.sams-score.de/scoresheet/pdf/7d8da2b6-24ed-41d7-858e-3abed8ac83ce/4503",
           "season": "2026/27"
         },
         {
@@ -544,25 +544,6 @@
           "season": "2026/27"
         },
         {
-          "id": "781913037",
-          "number": "4510",
-          "date": "2026-10-04T15:00",
-          "home": "781345439",
-          "away": "781345586",
-          "result": [
-            3,
-            0
-          ],
-          "venue": "Sporthalle Höll-Ost (84130 Dingolfing)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10682&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913037&hideHistoryBackButton=true",
-          "tickerIds": [
-            "8d0fe445-aea3-492d-abae-2bff768f20ca"
-          ],
-          "report": "https://distributor.sams-score.de/scoresheet/pdf/8d0fe445-aea3-492d-abae-2bff768f20ca/4510",
-          "season": "2026/27"
-        },
-        {
           "id": "781913922",
           "number": "4655",
           "date": "2026-10-04T15:00",
@@ -579,6 +560,25 @@
             "421bc634-244c-4b64-b591-36e781b4c5fe"
           ],
           "report": "https://distributor.sams-score.de/scoresheet/pdf/421bc634-244c-4b64-b591-36e781b4c5fe/4655",
+          "season": "2026/27"
+        },
+        {
+          "id": "781913037",
+          "number": "4510",
+          "date": "2026-10-04T15:00",
+          "home": "781345439",
+          "away": "781345586",
+          "result": [
+            3,
+            0
+          ],
+          "venue": "Sporthalle Höll-Ost (84130 Dingolfing)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10682&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913037&hideHistoryBackButton=true",
+          "tickerIds": [
+            "8d0fe445-aea3-492d-abae-2bff768f20ca"
+          ],
+          "report": "https://distributor.sams-score.de/scoresheet/pdf/8d0fe445-aea3-492d-abae-2bff768f20ca/4510",
           "season": "2026/27"
         },
         {
@@ -677,25 +677,6 @@
           "season": "2026/27"
         },
         {
-          "id": "781913062",
-          "number": "4515",
-          "date": "2026-10-17T18:00",
-          "home": "781345732",
-          "away": "781346192",
-          "result": [
-            3,
-            2
-          ],
-          "venue": "Multifunktionssporthalle (66123 Saarbrücken)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10395079&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913062&hideHistoryBackButton=true",
-          "tickerIds": [
-            "a3db5718-a3ac-41a4-9153-eb3cdb267057"
-          ],
-          "report": "https://distributor.sams-score.de/scoresheet/pdf/a3db5718-a3ac-41a4-9153-eb3cdb267057/4515",
-          "season": "2026/27"
-        },
-        {
           "id": "781913074",
           "number": "4517",
           "date": "2026-10-17T18:00",
@@ -712,6 +693,25 @@
             "65736baf-5ac3-4735-a814-91e3ffe9f6ee"
           ],
           "report": "https://distributor.sams-score.de/scoresheet/pdf/65736baf-5ac3-4735-a814-91e3ffe9f6ee/4517",
+          "season": "2026/27"
+        },
+        {
+          "id": "781913062",
+          "number": "4515",
+          "date": "2026-10-17T18:00",
+          "home": "781345732",
+          "away": "781346192",
+          "result": [
+            3,
+            2
+          ],
+          "venue": "Multifunktionssporthalle (66123 Saarbrücken)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10395079&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913062&hideHistoryBackButton=true",
+          "tickerIds": [
+            "a3db5718-a3ac-41a4-9153-eb3cdb267057"
+          ],
+          "report": "https://distributor.sams-score.de/scoresheet/pdf/a3db5718-a3ac-41a4-9153-eb3cdb267057/4515",
           "season": "2026/27"
         },
         {
@@ -772,25 +772,6 @@
           "season": "2026/27"
         },
         {
-          "id": "781913086",
-          "number": "4513",
-          "date": "2026-10-18T16:00",
-          "home": "781345761",
-          "away": "781345690",
-          "result": [
-            3,
-            2
-          ],
-          "venue": "3-fach Halle an der Mittelschule (90518 Altdorf)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=742146803&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913086&hideHistoryBackButton=true",
-          "tickerIds": [
-            "08c5a8c9-f06b-4584-8ba2-03f5dfabd8b8"
-          ],
-          "report": "https://distributor.sams-score.de/scoresheet/pdf/08c5a8c9-f06b-4584-8ba2-03f5dfabd8b8/4513",
-          "season": "2026/27"
-        },
-        {
           "id": "781913080",
           "number": "4518",
           "date": "2026-10-18T16:00",
@@ -807,6 +788,25 @@
             "5e7fdc3f-568c-4ea2-a2a6-9c4c0792a3c2"
           ],
           "report": "https://distributor.sams-score.de/scoresheet/pdf/5e7fdc3f-568c-4ea2-a2a6-9c4c0792a3c2/4518",
+          "season": "2026/27"
+        },
+        {
+          "id": "781913086",
+          "number": "4513",
+          "date": "2026-10-18T16:00",
+          "home": "781345761",
+          "away": "781345690",
+          "result": [
+            3,
+            2
+          ],
+          "venue": "3-fach Halle an der Mittelschule (90518 Altdorf)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=742146803&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913086&hideHistoryBackButton=true",
+          "tickerIds": [
+            "08c5a8c9-f06b-4584-8ba2-03f5dfabd8b8"
+          ],
+          "report": "https://distributor.sams-score.de/scoresheet/pdf/08c5a8c9-f06b-4584-8ba2-03f5dfabd8b8/4513",
           "season": "2026/27"
         },
         {
@@ -924,25 +924,6 @@
           "season": "2026/27"
         },
         {
-          "id": "781913006",
-          "number": "4506",
-          "date": "2026-11-08T16:00",
-          "home": "781345586",
-          "away": "781345608",
-          "result": [
-            3,
-            2
-          ],
-          "venue": "Otfried Preussler Schule (65812 Bad Soden)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=23336639&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913006&hideHistoryBackButton=true",
-          "tickerIds": [
-            "684826d6-4eb7-47d8-aaa9-35f5a5443ea4"
-          ],
-          "report": "https://distributor.sams-score.de/scoresheet/pdf/684826d6-4eb7-47d8-aaa9-35f5a5443ea4/4506",
-          "season": "2026/27"
-        },
-        {
           "id": "781913898",
           "number": "4651",
           "date": "2026-11-08T16:00",
@@ -959,6 +940,25 @@
             "76264e21-8a73-4c6f-803c-1fe737833413"
           ],
           "report": "https://distributor.sams-score.de/scoresheet/pdf/76264e21-8a73-4c6f-803c-1fe737833413/4651",
+          "season": "2026/27"
+        },
+        {
+          "id": "781913006",
+          "number": "4506",
+          "date": "2026-11-08T16:00",
+          "home": "781345586",
+          "away": "781345608",
+          "result": [
+            3,
+            2
+          ],
+          "venue": "Otfried Preussler Schule (65812 Bad Soden)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=23336639&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913006&hideHistoryBackButton=true",
+          "tickerIds": [
+            "684826d6-4eb7-47d8-aaa9-35f5a5443ea4"
+          ],
+          "report": "https://distributor.sams-score.de/scoresheet/pdf/684826d6-4eb7-47d8-aaa9-35f5a5443ea4/4506",
           "season": "2026/27"
         },
         {
@@ -1038,22 +1038,22 @@
           "season": "2026/27"
         },
         {
-          "id": "781913160",
-          "number": "4525",
+          "id": "781913850",
+          "number": "4642",
           "date": "2026-11-15T16:00",
-          "home": "781345761",
-          "away": "781345658",
+          "home": "781345875",
+          "away": "781345608",
           "result": [
             3,
-            0
+            2
           ],
-          "venue": "3-fach Halle an der Mittelschule (90518 Altdorf)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=742146803&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913160&hideHistoryBackButton=true",
+          "venue": "MTV-Halle MoTiV Feuerbacher Tal (70195 Stuttgart)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=11403&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913850&hideHistoryBackButton=true",
           "tickerIds": [
-            "45d16cf5-ae4c-4c15-96ad-37989bd3ee6c"
+            "fd26e2c5-aeba-4959-a05a-b41826a016f7"
           ],
-          "report": "https://distributor.sams-score.de/scoresheet/pdf/45d16cf5-ae4c-4c15-96ad-37989bd3ee6c/4525",
+          "report": "https://distributor.sams-score.de/scoresheet/pdf/fd26e2c5-aeba-4959-a05a-b41826a016f7/4642",
           "season": "2026/27"
         },
         {
@@ -1076,22 +1076,22 @@
           "season": "2026/27"
         },
         {
-          "id": "781913850",
-          "number": "4642",
+          "id": "781913160",
+          "number": "4525",
           "date": "2026-11-15T16:00",
-          "home": "781345875",
-          "away": "781345608",
+          "home": "781345761",
+          "away": "781345658",
           "result": [
             3,
-            2
+            0
           ],
-          "venue": "MTV-Halle MoTiV Feuerbacher Tal (70195 Stuttgart)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=11403&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913850&hideHistoryBackButton=true",
+          "venue": "3-fach Halle an der Mittelschule (90518 Altdorf)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=742146803&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913160&hideHistoryBackButton=true",
           "tickerIds": [
-            "fd26e2c5-aeba-4959-a05a-b41826a016f7"
+            "45d16cf5-ae4c-4c15-96ad-37989bd3ee6c"
           ],
-          "report": "https://distributor.sams-score.de/scoresheet/pdf/fd26e2c5-aeba-4959-a05a-b41826a016f7/4642",
+          "report": "https://distributor.sams-score.de/scoresheet/pdf/45d16cf5-ae4c-4c15-96ad-37989bd3ee6c/4525",
           "season": "2026/27"
         },
         {
@@ -1152,25 +1152,6 @@
           "season": "2026/27"
         },
         {
-          "id": "781913173",
-          "number": "4532",
-          "date": "2026-11-21T19:00",
-          "home": "781345638",
-          "away": "781345439",
-          "result": [
-            3,
-            0
-          ],
-          "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße (81671 München)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=43659357&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913173&hideHistoryBackButton=true",
-          "tickerIds": [
-            "5e886fbb-22d1-4032-ab5e-761c36bf6ed3"
-          ],
-          "report": "https://distributor.sams-score.de/scoresheet/pdf/5e886fbb-22d1-4032-ab5e-761c36bf6ed3/4532",
-          "season": "2026/27"
-        },
-        {
           "id": "781913185",
           "number": "4534",
           "date": "2026-11-21T19:00",
@@ -1187,6 +1168,25 @@
             "cd53721e-1f86-46af-a7f8-454d743312ff"
           ],
           "report": "https://distributor.sams-score.de/scoresheet/pdf/cd53721e-1f86-46af-a7f8-454d743312ff/4534",
+          "season": "2026/27"
+        },
+        {
+          "id": "781913173",
+          "number": "4532",
+          "date": "2026-11-21T19:00",
+          "home": "781345638",
+          "away": "781345439",
+          "result": [
+            3,
+            0
+          ],
+          "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße (81671 München)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=43659357&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913173&hideHistoryBackButton=true",
+          "tickerIds": [
+            "5e886fbb-22d1-4032-ab5e-761c36bf6ed3"
+          ],
+          "report": "https://distributor.sams-score.de/scoresheet/pdf/5e886fbb-22d1-4032-ab5e-761c36bf6ed3/4532",
           "season": "2026/27"
         },
         {
@@ -1578,6 +1578,207 @@
           }
         },
         {
+          "id": "781913259",
+          "number": "4546",
+          "date": "2026-12-05T19:00",
+          "home": "781345658",
+          "away": "781345586",
+          "result": [
+            3,
+            2
+          ],
+          "venue": "Sporthalle Nord-West (77654 Offenburg)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10204&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913259&hideHistoryBackButton=true",
+          "tickerIds": [
+            "9ce13010-23bb-4533-9b30-efa225d7de40"
+          ],
+          "report": "https://distributor.sams-score.de/scoresheet/pdf/9ce13010-23bb-4533-9b30-efa225d7de40/4546",
+          "season": "2026/27",
+          "lineup": {
+            "teams": [
+              {
+                "court": [
+                  {
+                    "name": "Pia Konprecht",
+                    "number": "7",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Lia Bondar",
+                    "number": "12",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Annika Vix",
+                    "number": "8",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Louisa Seib",
+                    "number": "18",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Lana Beker",
+                    "number": "10",
+                    "libero": true,
+                    "server": false
+                  },
+                  {
+                    "name": "Maja Wanner",
+                    "number": "11",
+                    "libero": false,
+                    "server": false
+                  }
+                ],
+                "bench": [
+                  {
+                    "name": "Ekaterina Baimler",
+                    "number": "1",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Mariella Bouagaa",
+                    "number": "6",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Lisa Grünwald",
+                    "number": "19",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Hannah Haas",
+                    "number": "5",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Lara Meier",
+                    "number": "3",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Svenja Rodenbüsch",
+                    "number": "14",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Jessica Roth",
+                    "number": "2",
+                    "libero": false,
+                    "server": false
+                  }
+                ],
+                "swaps": [
+                  "Lia Bondar für Lisa Grünwald",
+                  "Lisa Grünwald für Lia Bondar",
+                  "Annika Vix für Mariella Bouagaa"
+                ],
+                "staff": [
+                  "Artur Sojka",
+                  "Richarda Roth",
+                  "Tim Stein"
+                ]
+              },
+              {
+                "court": [
+                  {
+                    "name": "Nina Hemberger",
+                    "number": "12",
+                    "libero": true,
+                    "server": false
+                  },
+                  {
+                    "name": "Lia-Tabea Mertens",
+                    "number": "14",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Lilly Alice Hamann",
+                    "number": "22",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Johanna Harbig",
+                    "number": "11",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Emma Guhr",
+                    "number": "13",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Adriana Klewinghaus",
+                    "number": "9",
+                    "libero": false,
+                    "server": false
+                  }
+                ],
+                "bench": [
+                  {
+                    "name": "Lea Beerboom",
+                    "number": "4",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Pamela Blazek",
+                    "number": "6",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Giulia Bonafini",
+                    "number": "3",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Olga Muchina",
+                    "number": "1",
+                    "libero": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Hannah Schulze",
+                    "number": "8",
+                    "libero": false,
+                    "server": false
+                  }
+                ],
+                "swaps": [
+                  "Adriana Klewinghaus für Giulia Bonafini",
+                  "Lea Beerboom für Adriana Klewinghaus",
+                  "Emma Guhr für Lia-Tabea Mertens"
+                ],
+                "staff": [
+                  "Lorenzo Vettorazzi",
+                  "Roger Tschenett",
+                  "Tillmann Raith"
+                ]
+              }
+            ],
+            "at": "2026-12-05T20:03:58.912000+00:00",
+            "finished": true
+          }
+        },
+        {
           "id": "781913247",
           "number": "4544",
           "date": "2026-12-05T19:00",
@@ -1780,207 +1981,6 @@
               }
             ],
             "at": "2026-12-05T20:01:07.951000+00:00",
-            "finished": true
-          }
-        },
-        {
-          "id": "781913259",
-          "number": "4546",
-          "date": "2026-12-05T19:00",
-          "home": "781345658",
-          "away": "781345586",
-          "result": [
-            3,
-            2
-          ],
-          "venue": "Sporthalle Nord-West (77654 Offenburg)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10204&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913259&hideHistoryBackButton=true",
-          "tickerIds": [
-            "9ce13010-23bb-4533-9b30-efa225d7de40"
-          ],
-          "report": "https://distributor.sams-score.de/scoresheet/pdf/9ce13010-23bb-4533-9b30-efa225d7de40/4546",
-          "season": "2026/27",
-          "lineup": {
-            "teams": [
-              {
-                "court": [
-                  {
-                    "name": "Pia Konprecht",
-                    "number": "7",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Lia Bondar",
-                    "number": "12",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Annika Vix",
-                    "number": "8",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Louisa Seib",
-                    "number": "18",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Lana Beker",
-                    "number": "10",
-                    "libero": true,
-                    "server": false
-                  },
-                  {
-                    "name": "Maja Wanner",
-                    "number": "11",
-                    "libero": false,
-                    "server": false
-                  }
-                ],
-                "bench": [
-                  {
-                    "name": "Ekaterina Baimler",
-                    "number": "1",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Mariella Bouagaa",
-                    "number": "6",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Lisa Grünwald",
-                    "number": "19",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Hannah Haas",
-                    "number": "5",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Lara Meier",
-                    "number": "3",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Svenja Rodenbüsch",
-                    "number": "14",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Jessica Roth",
-                    "number": "2",
-                    "libero": false,
-                    "server": false
-                  }
-                ],
-                "swaps": [
-                  "Lia Bondar für Lisa Grünwald",
-                  "Lisa Grünwald für Lia Bondar",
-                  "Annika Vix für Mariella Bouagaa"
-                ],
-                "staff": [
-                  "Artur Sojka",
-                  "Richarda Roth",
-                  "Tim Stein"
-                ]
-              },
-              {
-                "court": [
-                  {
-                    "name": "Nina Hemberger",
-                    "number": "12",
-                    "libero": true,
-                    "server": false
-                  },
-                  {
-                    "name": "Lia-Tabea Mertens",
-                    "number": "14",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Lilly Alice Hamann",
-                    "number": "22",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Johanna Harbig",
-                    "number": "11",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Emma Guhr",
-                    "number": "13",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Adriana Klewinghaus",
-                    "number": "9",
-                    "libero": false,
-                    "server": false
-                  }
-                ],
-                "bench": [
-                  {
-                    "name": "Lea Beerboom",
-                    "number": "4",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Pamela Blazek",
-                    "number": "6",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Giulia Bonafini",
-                    "number": "3",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Olga Muchina",
-                    "number": "1",
-                    "libero": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Hannah Schulze",
-                    "number": "8",
-                    "libero": false,
-                    "server": false
-                  }
-                ],
-                "swaps": [
-                  "Adriana Klewinghaus für Giulia Bonafini",
-                  "Lea Beerboom für Adriana Klewinghaus",
-                  "Emma Guhr für Lia-Tabea Mertens"
-                ],
-                "staff": [
-                  "Lorenzo Vettorazzi",
-                  "Roger Tschenett",
-                  "Tillmann Raith"
-                ]
-              }
-            ],
-            "at": "2026-12-05T20:03:58.912000+00:00",
             "finished": true
           }
         },
@@ -2422,22 +2422,6 @@
           "season": "2026/27"
         },
         {
-          "id": "781913308",
-          "number": "4549",
-          "date": "2026-12-12T18:00",
-          "home": "781345761",
-          "away": "781345711",
-          "result": null,
-          "venue": "3-fach Halle an der Mittelschule (90518 Altdorf)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=742146803&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913308&hideHistoryBackButton=true",
-          "tickerIds": [
-            "541a0c2d-dba9-4405-bad4-6dc55f8a04c6"
-          ],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
           "id": "781913296",
           "number": "4553",
           "date": "2026-12-12T18:00",
@@ -2449,6 +2433,22 @@
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913296&hideHistoryBackButton=true",
           "tickerIds": [
             "73441524-2a3c-4095-a65e-7158b9d7d6e1"
+          ],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "id": "781913308",
+          "number": "4549",
+          "date": "2026-12-12T18:00",
+          "home": "781345761",
+          "away": "781345711",
+          "result": null,
+          "venue": "3-fach Halle an der Mittelschule (90518 Altdorf)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=742146803&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913308&hideHistoryBackButton=true",
+          "tickerIds": [
+            "541a0c2d-dba9-4405-bad4-6dc55f8a04c6"
           ],
           "report": null,
           "season": "2026/27"
@@ -2502,22 +2502,6 @@
           "season": "2026/27"
         },
         {
-          "id": "781913290",
-          "number": "4552",
-          "date": "2026-12-13T15:00",
-          "home": "781345439",
-          "away": "781345690",
-          "result": null,
-          "venue": "Sporthalle Höll-Ost (84130 Dingolfing)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10682&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913290&hideHistoryBackButton=true",
-          "tickerIds": [
-            "719d7dda-5dac-4136-a631-534368747966"
-          ],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
           "id": "781913892",
           "number": "4650",
           "date": "2026-12-13T15:00",
@@ -2529,6 +2513,22 @@
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913892&hideHistoryBackButton=true",
           "tickerIds": [
             "b4f1b01c-f015-4d2e-8a20-2eaaa0f06ec3"
+          ],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "id": "781913290",
+          "number": "4552",
+          "date": "2026-12-13T15:00",
+          "home": "781345439",
+          "away": "781345690",
+          "result": null,
+          "venue": "Sporthalle Höll-Ost (84130 Dingolfing)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10682&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913290&hideHistoryBackButton=true",
+          "tickerIds": [
+            "719d7dda-5dac-4136-a631-534368747966"
           ],
           "report": null,
           "season": "2026/27"
@@ -2786,20 +2786,6 @@
           "season": "2026/27"
         },
         {
-          "id": "781913438",
-          "number": "4575",
-          "date": "2027-01-23T18:00",
-          "home": "781345711",
-          "away": "781345746",
-          "result": null,
-          "venue": "Sporthalle am Platz der Deutschen Einheit (65185 Wiesbaden)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=8842378&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913438&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
           "id": "781913456",
           "number": "4577",
           "date": "2027-01-23T18:00",
@@ -2809,6 +2795,20 @@
           "venue": "3-fach Halle an der Mittelschule (90518 Altdorf)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=742146803&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913456&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "id": "781913438",
+          "number": "4575",
+          "date": "2027-01-23T18:00",
+          "home": "781345711",
+          "away": "781345746",
+          "result": null,
+          "venue": "Sporthalle am Platz der Deutschen Einheit (65185 Wiesbaden)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=8842378&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913438&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -2898,20 +2898,6 @@
           "season": "2026/27"
         },
         {
-          "id": "781913463",
-          "number": "4579",
-          "date": "2027-01-30T19:30",
-          "home": "781345690",
-          "away": "781345761",
-          "result": null,
-          "venue": "Sporthalle Oberreut (76189 Karlsruhe)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=781523937&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913463&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
           "id": "781913475",
           "number": "4581",
           "date": "2027-01-30T19:30",
@@ -2921,6 +2907,20 @@
           "venue": "Sporthalle Pierre de Coubertin-Gymnasium (99096 Erfurt)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10404&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913475&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "id": "781913463",
+          "number": "4579",
+          "date": "2027-01-30T19:30",
+          "home": "781345690",
+          "away": "781345761",
+          "result": null,
+          "venue": "Sporthalle Oberreut (76189 Karlsruhe)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=781523937&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913463&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -2968,15 +2968,15 @@
           "season": "2026/27"
         },
         {
-          "id": "781913500",
-          "number": "4585",
+          "id": "781913814",
+          "number": "4636",
           "date": "2027-02-06T18:00",
-          "home": "781345711",
-          "away": "781346192",
+          "home": "781345875",
+          "away": "781345638",
           "result": null,
-          "venue": "Sporthalle am Platz der Deutschen Einheit (65185 Wiesbaden)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=8842378&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913500&hideHistoryBackButton=true",
+          "venue": "MTV-Halle MoTiV Feuerbacher Tal (70195 Stuttgart)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=11403&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913814&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -2996,6 +2996,20 @@
           "season": "2026/27"
         },
         {
+          "id": "781913500",
+          "number": "4585",
+          "date": "2027-02-06T18:00",
+          "home": "781345711",
+          "away": "781346192",
+          "result": null,
+          "venue": "Sporthalle am Platz der Deutschen Einheit (65185 Wiesbaden)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=8842378&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913500&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
           "id": "781913524",
           "number": "4590",
           "date": "2027-02-06T18:00",
@@ -3005,20 +3019,6 @@
           "venue": "Multifunktionssporthalle (66123 Saarbrücken)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10395079&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913524&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
-          "id": "781913814",
-          "number": "4636",
-          "date": "2027-02-06T18:00",
-          "home": "781345875",
-          "away": "781345638",
-          "result": null,
-          "venue": "MTV-Halle MoTiV Feuerbacher Tal (70195 Stuttgart)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=11403&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913814&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -3108,20 +3108,6 @@
           "season": "2026/27"
         },
         {
-          "id": "781913549",
-          "number": "4593",
-          "date": "2027-02-13T19:30",
-          "home": "781345690",
-          "away": "781345732",
-          "result": null,
-          "venue": "Sporthalle Oberreut (76189 Karlsruhe)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=781523937&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913549&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
           "id": "781913567",
           "number": "4596",
           "date": "2027-02-13T19:30",
@@ -3131,6 +3117,20 @@
           "venue": "Sporthalle Pierre de Coubertin-Gymnasium (99096 Erfurt)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10404&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913567&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "id": "781913549",
+          "number": "4593",
+          "date": "2027-02-13T19:30",
+          "home": "781345690",
+          "away": "781345732",
+          "result": null,
+          "venue": "Sporthalle Oberreut (76189 Karlsruhe)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=781523937&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913549&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -3192,15 +3192,15 @@
           "season": "2026/27"
         },
         {
-          "id": "781913586",
-          "number": "4600",
+          "id": "781913598",
+          "number": "4602",
           "date": "2027-02-21T16:00",
-          "home": "781345732",
-          "away": "781345658",
+          "home": "781345586",
+          "away": "781346195",
           "result": null,
-          "venue": "Multifunktionssporthalle (66123 Saarbrücken)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10395079&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913586&hideHistoryBackButton=true",
+          "venue": "Otfried Preussler Schule (65812 Bad Soden)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=23336639&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913598&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -3220,15 +3220,15 @@
           "season": "2026/27"
         },
         {
-          "id": "781913598",
-          "number": "4602",
+          "id": "781913586",
+          "number": "4600",
           "date": "2027-02-21T16:00",
-          "home": "781345586",
-          "away": "781346195",
+          "home": "781345732",
+          "away": "781345658",
           "result": null,
-          "venue": "Otfried Preussler Schule (65812 Bad Soden)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=23336639&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913598&hideHistoryBackButton=true",
+          "venue": "Multifunktionssporthalle (66123 Saarbrücken)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10395079&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913586&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -3262,20 +3262,6 @@
           "season": "2026/27"
         },
         {
-          "id": "781913611",
-          "number": "4603",
-          "date": "2027-03-06T19:00",
-          "home": "781345732",
-          "away": "781345761",
-          "result": null,
-          "venue": "Multifunktionssporthalle (66123 Saarbrücken)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10395079&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913611&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
           "id": "781913617",
           "number": "4604",
           "date": "2027-03-06T19:00",
@@ -3299,6 +3285,20 @@
           "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße (81671 München)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=43659357&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913623&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "id": "781913611",
+          "number": "4603",
+          "date": "2027-03-06T19:00",
+          "home": "781345732",
+          "away": "781345761",
+          "result": null,
+          "venue": "Multifunktionssporthalle (66123 Saarbrücken)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10395079&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913611&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -3598,20 +3598,6 @@
           "season": "2026/27"
         },
         {
-          "id": "781913728",
-          "number": "4622",
-          "date": "2027-04-10T19:00",
-          "home": "781345586",
-          "away": "781345711",
-          "result": null,
-          "venue": "Otfried Preussler Schule (65812 Bad Soden)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=23336639&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913728&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
           "id": "781913752",
           "number": "4626",
           "date": "2027-04-10T19:00",
@@ -3621,6 +3607,20 @@
           "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße (81671 München)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=43659357&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913752&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "id": "781913728",
+          "number": "4622",
+          "date": "2027-04-10T19:00",
+          "home": "781345586",
+          "away": "781345711",
+          "result": null,
+          "venue": "Otfried Preussler Schule (65812 Bad Soden)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=23336639&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913728&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -3696,6 +3696,20 @@
           "season": "2026/27"
         },
         {
+          "id": "781913771",
+          "number": "4629",
+          "date": "2027-04-24T19:00",
+          "home": "781345658",
+          "away": "781345746",
+          "result": null,
+          "venue": "Sporthalle Nord-West (77654 Offenburg)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10204&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913771&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
           "id": "781913759",
           "number": "4627",
           "date": "2027-04-24T19:00",
@@ -3724,29 +3738,15 @@
           "season": "2026/27"
         },
         {
-          "id": "781913771",
-          "number": "4629",
+          "id": "781913789",
+          "number": "4632",
           "date": "2027-04-24T19:00",
-          "home": "781345658",
-          "away": "781345746",
+          "home": "781345761",
+          "away": "781345586",
           "result": null,
-          "venue": "Sporthalle Nord-West (77654 Offenburg)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10204&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913771&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
-          "id": "781913777",
-          "number": "4630",
-          "date": "2027-04-24T19:00",
-          "home": "781345732",
-          "away": "781345439",
-          "result": null,
-          "venue": "Multifunktionssporthalle (66123 Saarbrücken)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10395079&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913777&hideHistoryBackButton=true",
+          "venue": "3-fach Halle an der Mittelschule (90518 Altdorf)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=742146803&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913789&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -3766,15 +3766,15 @@
           "season": "2026/27"
         },
         {
-          "id": "781913789",
-          "number": "4632",
+          "id": "781913777",
+          "number": "4630",
           "date": "2027-04-24T19:00",
-          "home": "781345761",
-          "away": "781345586",
+          "home": "781345732",
+          "away": "781345439",
           "result": null,
-          "venue": "3-fach Halle an der Mittelschule (90518 Altdorf)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=742146803&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913789&hideHistoryBackButton=true",
+          "venue": "Multifunktionssporthalle (66123 Saarbrücken)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10395079&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913777&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -3896,7 +3896,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_nord/tabellespielplan/tabelle.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781344722"
       ],
-      "fetched": "2026-12-06T08:01:51+00:00",
+      "fetched": "2026-12-06T08:08:06+00:00",
       "teams": {
         "781344772": {
           "name": "USC Münster II",
@@ -8294,7 +8294,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_pro/tabellespielplan/tabelle.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781345076"
       ],
-      "fetched": "2026-12-06T08:01:51+00:00",
+      "fetched": "2026-12-06T08:08:06+00:00",
       "teams": {
         "781345272": {
           "name": "NawaRo Straubing",
