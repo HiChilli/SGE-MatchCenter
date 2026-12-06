@@ -8,6 +8,7 @@ const save = (key, value) => {
   try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
 };
 const formatter = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin' });
+const berlinDay = new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeZone: 'Europe/Berlin' });
 const dateLabel = value => value ? `${value.slice(8, 10)}.${value.slice(5, 7)}.${value.slice(0, 4)} · ${value.slice(11)} Uhr` : 'Termin offen';
 const stored = 'sge-league-v2';
 let snapshot = newestSnapshots([read(stored)]);
@@ -45,11 +46,23 @@ function updateFixtureList() {
   const select = el('fixture');
   const previous = select.value;
   select.replaceChildren(new Option('Offizielle Begegnung wählen', ''));
-  for (const league of Object.values(snapshot.leagues)) {
+  const today = berlinDay.format(new Date());
+  const fixtures = Object.values(snapshot.leagues).flatMap(league => league.games.map(game => ({ league, game })));
+  const byDate = (a, b) => a.game.date.localeCompare(b.game.date);
+  const groups = [
+    ['Heute', fixtures.filter(({ game }) => game.date?.startsWith(today)).sort(byDate)],
+    ['Vergangene Termine', fixtures.filter(({ game }) => game.date && game.date.slice(0, 10) < today)
+      .sort((a, b) => byDate(b, a))],
+    ['Künftige Termine', fixtures.filter(({ game }) => game.date && game.date.slice(0, 10) > today).sort(byDate)],
+    ['Termin offen', fixtures.filter(({ game }) => !game.date)],
+  ];
+  for (const [label, entries] of groups) {
+    if (!entries.length) continue;
     const group = document.createElement('optgroup');
-    group.label = league.name;
-    for (const game of [...league.games].sort((a, b) => (a.date || '').localeCompare(b.date || ''))) {
-      group.append(new Option(`${dateLabel(game.date)} · ${league.teams[game.home].name} – ${league.teams[game.away].name}`, game.id));
+    group.label = label;
+    for (const { league, game } of entries) {
+      const teams = `${league.teams[game.home].name} – ${league.teams[game.away].name}`;
+      group.append(new Option(`${dateLabel(game.date)} · ${teams} · ${league.name}`, game.id));
     }
     select.append(group);
   }

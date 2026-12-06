@@ -73,7 +73,22 @@ def check(browser, url, snapshot):
     context.route('https://**/*', lambda route: route.abort())
     page = context.new_page()
     page.goto(url)
-    expect(page.locator('#fixture optgroup')).to_have_count(3)
+    groups = page.locator('#fixture optgroup')
+    expect(groups.first).to_be_attached()
+    today = page.evaluate("new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeZone: 'Europe/Berlin' }).format(new Date())")
+    dates = {game['id']: game['date'] for league in snapshot['leagues'].values() for game in league['games']}
+    expected = [
+        ('Heute', sorted(date for date in dates.values() if date and date[:10] == today)),
+        ('Vergangene Termine', sorted((date for date in dates.values() if date and date[:10] < today), reverse=True)),
+        ('Künftige Termine', sorted(date for date in dates.values() if date and date[:10] > today)),
+        ('Termin offen', [None for date in dates.values() if not date]),
+    ]
+    expected = [(label, values) for label, values in expected if values]
+    assert groups.count() == len(expected)
+    for index, (label, values) in enumerate(expected):
+        group = groups.nth(index)
+        assert group.get_attribute('label') == label
+        assert [dates[value] for value in group.locator('option').evaluate_all('(options) => options.map(o => o.value)')] == values
     open_match(page, FREISEN)
     expect(page.locator('#matchTitle')).to_have_text('SG Erfurt electronic – SSC Freisen')
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4543')

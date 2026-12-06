@@ -1,8 +1,8 @@
-const cacheName = 'sge-shell-v3';
+const cacheName = 'sge-shell-v4';
 const shell = ['./', './index.html', './style.css', './app.js', './match-data.js'];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell)));
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell.map(path => new Request(path, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', event => {
