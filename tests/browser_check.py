@@ -110,9 +110,9 @@ def check(browser, url, snapshot):
         assert group.get_attribute('label') == label
         assert [dates[value] for value in group.locator('option').evaluate_all('(options) => options.map(o => o.value)')] == values
     page.locator('#start details summary').click()
-    for url, number in [('https://youtu.be/TWeuNpsaL7s', '4175'),
-                        ('https://www.youtube.com/live/_5rl0EwCoak', '4646')]:
-        page.locator('#startInput').fill(url)
+    for stream_url, number in [('https://youtu.be/TWeuNpsaL7s', '4175'),
+                               ('https://www.youtube.com/live/_5rl0EwCoak', '4646')]:
+        page.locator('#startInput').fill(stream_url)
         page.locator('#startForm button').click()
         expect(page.locator('#matchInfo')).to_contain_text(f'Spiel {number}')
         expect(page.locator('#fieldTicker')).to_have_attribute('href', re.compile(r'^https://www\.vbl-ticker\.de/detail/'))
