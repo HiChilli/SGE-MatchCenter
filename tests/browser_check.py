@@ -118,6 +118,12 @@ def check(browser, url, snapshot):
     verify_briefing(page, snapshot['leagues']['sued'], '4543')
     expect(page.locator('#homeCourt .player')).to_have_count(6)
     expect(page.locator('#fieldSource')).to_contain_text('Historische Aufstellung')
+    expect(page.locator('#embeddedTicker')).to_be_hidden()
+    page.locator('#liveToggle').click()
+    expect(page.locator('#embeddedTicker')).to_have_attribute('src', f'https://www.vbl-ticker.de/detail/{FREISEN}')
+    expect(page.locator('#compareTable tbody tr')).to_have_count(13)
+    page.locator('#liveToggle').click()
+    expect(page.locator('#savedField')).to_be_visible()
     expect(page.locator('#matchScore')).to_contain_text('Sätze 3:1')
     expect(page.locator('#matchScore')).to_contain_text('25:17')
     expect(page.locator('.field').get_by_text('7 (K)', exact=True)).to_be_visible()
@@ -147,6 +153,8 @@ def check(browser, url, snapshot):
     page.locator('#notes').fill('Bonn-Notiz')
     open_match(page, STUTTGART)
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4646')
+    if page.locator('#embeddedTicker').is_visible():
+        page.locator('#liveToggle').click()
     expect(page.locator('#youtubeAudience a')).to_have_attribute('href', 'https://www.youtube.com/watch?v=_5rl0EwCoak')
     if not any(game.get('attendance') is not None for game in snapshot['leagues']['sued']['games'] if game['number'] == '4646'):
         expect(page.locator('#venueAttendance')).to_have_text('Noch nicht gemeldet')

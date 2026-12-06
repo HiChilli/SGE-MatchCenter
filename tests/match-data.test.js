@@ -60,7 +60,7 @@ test('previous starting lineups belong to each team and precede the selected fix
   const { previousTeamLineups } = await import('../match-data.js');
   const league = snapshot.leagues.sued;
   const game = league.games.find(game => game.number === '4646');
-  const earlier = previousTeamLineups(league, game);
+  const earlier = previousTeamLineups(league, { ...game, result: null });
   assert.equal(earlier[0].opponent, 'SSC Freisen');
   assert.equal(earlier[0].squad.court.length, 6);
   assert.ok(earlier[0].date < game.date);

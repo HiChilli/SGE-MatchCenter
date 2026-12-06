@@ -190,12 +190,47 @@ let shownChanges = { id: null, keys: new Set() };
 let changeTimer;
 const playerLabel = player => [player.number ? 'Nr. ' + player.number : '', player.name].filter(Boolean).join(' ');
 
+let tickerSelection;
+let tickerAddress;
+let showTicker = false;
+let tickerViewChosen = false;
+const berlinTime = new Intl.DateTimeFormat('sv-SE', {
+  dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Berlin',
+});
+const localKickoff = time => berlinTime.format(new Date(time)).replace(' ', 'T');
+
+function updateTickerView() {
+  const iframe = el('embeddedTicker');
+  const toggle = el('liveToggle');
+  const visible = Boolean(tickerAddress && showTicker);
+  toggle.hidden = !tickerAddress;
+  toggle.textContent = visible ? 'Gesicherte Aufstellung' : 'Live-Ticker anzeigen';
+  toggle.setAttribute('aria-pressed', String(visible));
+  iframe.hidden = !visible;
+  el('savedField').hidden = visible;
+  if (visible && iframe.getAttribute('src') !== tickerAddress) iframe.src = tickerAddress;
+  if (!visible) iframe.removeAttribute('src');
+}
+
 function renderField(teams = [], field, previous = [], game) {
   const ticker = el('fieldTicker');
-  const tickerUrl = game && (selection?.url || (game.tickerIds.length === 1
-    ? `https://www.vbl-ticker.de/detail/${game.tickerIds[0]}` : null));
+  const tickerUrl = selection?.url || (game?.tickerIds.length === 1
+    ? `https://www.vbl-ticker.de/detail/${game.tickerIds[0]}` : null);
   ticker.hidden = !tickerUrl;
   if (tickerUrl) ticker.href = tickerUrl;
+  const embedUrl = tickerUrl && new URL(tickerUrl).hostname === 'www.vbl-ticker.de' ? tickerUrl : null;
+  if (tickerSelection !== selection) {
+    tickerSelection = selection;
+    tickerViewChosen = false;
+  }
+  tickerAddress = embedUrl;
+  if (!tickerViewChosen) {
+    const now = Date.now();
+    showTicker = Boolean(embedUrl && game?.date && !game.result && !field?.finished
+      && game.date >= localKickoff(now - 4 * 60 * 60 * 1000)
+      && game.date <= localKickoff(now + 15 * 60 * 1000));
+  }
+  updateTickerView();
   const score = el('matchScore');
   const sets = game?.result || field?.sets;
   const officialPoints = game?.setScores?.at(-1);
@@ -284,7 +319,7 @@ function render() {
   const teams = ids.map(id => league.teams[id]);
   renderField(teams, game.lineup, game.lineup ? [] : previousTeamLineups(league, game), game);
   const status = game.result ? `Beendet · ${game.result.join(':')}` : game.liveStatus ? `${game.liveStatus} (${formatter.format(new Date(game.liveChecked))} Uhr)`
-      : game.date && game.date > new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Berlin' }).format(new Date()).replace(' ', 'T')
+      : game.date && game.date > localKickoff(Date.now())
         ? 'Angesetzt' : 'Kein offizielles Endergebnis';
   el('matchTitle').textContent = teams.map(team => team.name).join(' – ');
   el('matchInfo').textContent = [league.name, league.season, `Spiel ${game.number}`, dateLabel(game.date), status].join(' · ');
@@ -434,7 +469,14 @@ el('startForm').onsubmit = event => {
 el('league').onchange = updateFixtureList;
 el('fixture').onchange = () => { el('openFixture').disabled = !el('fixture').value; };
 el('openFixture').onclick = () => open({ fixture: el('fixture').value });
+el('liveToggle').onclick = () => {
+  tickerViewChosen = true;
+  showTicker = !showTicker;
+  updateTickerView();
+};
 el('changeGame').onclick = () => {
+  tickerAddress = null;
+  updateTickerView();
   selection = null;
   notesKey = null;
   el('dashboard').hidden = true;
