@@ -1,23 +1,18 @@
 # SGE MatchCenter
 
-Das Kommentatorenpult für SG Erfurt electronic (Damen 1). Die rechte Seite nutzt
-die offiziellen VBL-Seiten Tabelle, Saisonspielplan und Mannschaftsprofile, nicht
-den SAMS-Liveticker. Der geplante GitHub-Workflow lädt die Saisonstatistik alle
-drei Stunden und überprüft das Trainerteam täglich. Bei einem Fehler bleiben
-bereits bestätigte Profile oder der vorherige Datensatz erhalten. Die Website
-wählt den neueren gültigen Stand aus Pages und GitHub. Bei einem Ausfall beider
-Dateiquellen dient der letzte im Browser gespeicherte Stand als Reserve. Ein
-neuer Browser ohne Datensatz braucht zunächst eine erreichbare Dateiquelle.
+Das statische MatchCenter läuft auf GitHub Pages. Es unterstützt die Spielpläne der 2. Bundesliga Frauen Süd und Nord sowie der Sparda 2. Liga Pro für die jeweils im offiziellen VBL-Spielplan veröffentlichte Saison.
 
-Begegnungen lassen sich direkt im VBL-Spielplan auswählen. Wenn ein unbekannter
-Ticker-Link ohne verfügbaren SAMS-Feed geöffnet wird, muss man ihn einmal dem
-richtigen Spiel zuordnen. Das MatchCenter rät keine Zuordnung. Ohne Live-Feed
-gibt es keine Live-Punkte oder bestätigte Live-Aufstellungen. Offizielle
-Endergebnisse erscheinen, sobald die VBL sie veröffentlicht und der Datensatz
-aktualisiert wurde. Entfernungen sind gerundete Luftlinien zwischen Ortsmitten,
-keine Straßenentfernungen. Tabelle/Bilanzen beziehen sich auf den Datenstand,
-die letzten und folgenden Begegnungen auf den ausgewählten Spieltermin.
+Ein offizieller VBL-Spiellink reicht aus, sobald seine UUID zugeordnet werden konnte. Für archivierte Begegnungen enthält der offizielle Spielplan die Zuordnung im SAMS-Spielbericht-Link. Bei weiteren Begegnungen nutzt die Datenerfassung die im öffentlichen VBL-Ticker veröffentlichte UUID und gleicht beide offiziellen Team-IDs sowie den Spieltermin ab. Solange eine eindeutige Zuordnung fehlt, lässt sich die Begegnung im offiziellen Spielplan öffnen.
 
-Lokal starten: `python3 -m http.server 8750`.
-Datensatz aktualisieren: `python3 scripts/update_league.py`.
-Die Vereins- und Team-IDs sind an die laufende Saison gebunden.
+Der Workflow lädt alle drei Stunden Spielpläne und Tabellen. Trainerteams und Vereinsanschriften kommen aus den offiziellen Mannschaftsprofilen. Er prüft Siege und Spielzahlen gegen die offiziellen Endergebnisse. Bei Problemen bleibt der zuletzt bestätigte Stand der betroffenen Liga erhalten. Das Briefing wählt pro Liga den neuesten Datenstand aus Pages, GitHub und der lokalen Browser-Kopie. Nach dem ersten erfolgreichen Aufruf sind die Oberfläche und der letzte Datenstand auch offline abrufbar.
+
+Tabellen- und Saisonbilanzen beziehen sich auf den angezeigten Datenabruf. Die letzten und nächsten Spiele beziehen sich auf den gewählten Spieltermin. Die Entfernungen führen vom GeoNames-Referenzpunkt der offiziellen Vereins-PLZ zur offiziellen Hallenkoordinate. Bei verfügbarer OSRM-Straßenroute wird diese bevorzugt, sonst erscheint die gekennzeichnete Luftlinie.
+
+Die linke Spalte zeigt aus dem öffentlichen SAMS-Ticker erfasste Aufstellungen mit Zeitstempel. Sie aktualisiert sich mit dem geplanten Datensatz. Echtzeit über den direkten SAMS-WebSocket war vom Pages-Ursprung aus nicht verfügbar. Spielerinnenfotos fehlen, solange die Nutzungsrechte nicht verifiziert sind. Für DVV-Wettbewerbe und ältere Saisons gibt es derzeit keinen vollständigen Briefing-Datensatz.
+
+## Entwicklung
+
+- Lokal starten mit `python -m http.server 8750`.
+- Abhängigkeiten installieren mit `python -m pip install -r requirements.txt`.
+- Daten abrufen mit `python scripts/update_league.py`. Nach Installation von Chromium mit `python -m playwright install --with-deps chromium webkit` ruft `python scripts/update_league.py --ticker` zusätzlich die öffentliche Ticker-Website im Browser ab.
+- Prüfen mit `npm test`, `python -m unittest discover -s tests` und `python tests/browser_check.py`.

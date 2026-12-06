@@ -1,0 +1,285 @@
+import { airDistance, findFixture, newestSnapshots, parseTickerLink, teamSchedule } from './match-data.js';
+
+const el = id => document.getElementById(id);
+const read = (key, fallback = null) => {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+};
+const save = (key, value) => {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+};
+const formatter = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin' });
+const dateLabel = value => value ? `${value.slice(8, 10)}.${value.slice(5, 7)}.${value.slice(0, 4)} · ${value.slice(11)} Uhr` : 'Termin offen';
+const stored = 'sge-league-v2';
+let snapshot = newestSnapshots([read(stored)]);
+let request;
+let selection;
+let notesKey;
+let routes = Promise.resolve();
+
+async function download(url) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6500);
+  try {
+    const response = await fetch(url, { cache: 'no-store', signal: controller.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json();
+  } finally { clearTimeout(timer); }
+}
+
+function refreshSnapshot() {
+  if (request) return request;
+  const urls = ['./league-data.json'];
+  if (location.origin === 'https://hichilli.github.io') {
+    urls.push('https://raw.githubusercontent.com/HiChilli/SGE-MatchCenter/main/league-data.json');
+  }
+  request = Promise.allSettled(urls.map(url => download(`${url}?ts=${Date.now()}`))).then(results => {
+    snapshot = newestSnapshots([...results.map(result => result.value), snapshot, read(stored)]);
+    save(stored, snapshot);
+    updateFixtureList();
+    if (selection) render();
+  }).finally(() => { request = null; });
+  return request;
+}
+
+function updateFixtureList() {
+  const select = el('fixture');
+  const previous = select.value;
+  select.replaceChildren(new Option('Offizielle Begegnung wählen', ''));
+  for (const league of Object.values(snapshot.leagues)) {
+    const group = document.createElement('optgroup');
+    group.label = league.name;
+    for (const game of [...league.games].sort((a, b) => (a.date || '').localeCompare(b.date || ''))) {
+      group.append(new Option(`${dateLabel(game.date)} · ${league.teams[game.home].name} – ${league.teams[game.away].name}`, game.id));
+    }
+    select.append(group);
+  }
+  select.value = [...select.options].some(option => option.value === previous) ? previous : '';
+  el('openFixture').disabled = !select.value;
+}
+
+function link(label, url) {
+  if (!url) return;
+  const anchor = document.createElement('a');
+  anchor.textContent = label;
+  anchor.href = url;
+  anchor.target = '_blank';
+  anchor.rel = 'noopener noreferrer';
+  el('sources').append(anchor);
+}
+
+function listCell(cell, values) {
+  if (!Array.isArray(values)) {
+    cell.textContent = values ?? 'Offiziell nicht bestätigt';
+    return;
+  }
+  const list = document.createElement('ul');
+  for (const value of values) {
+    const item = document.createElement('li');
+    item.textContent = value;
+    list.append(item);
+  }
+  cell.append(list);
+}
+
+function drawTable(teams, rows) {
+  const table = document.createElement('table');
+  const head = table.createTHead().insertRow();
+  for (const name of ['Merkmal', ...teams.map(team => team.name)]) {
+    const cell = document.createElement('th');
+    cell.scope = 'col';
+    cell.textContent = name;
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  for (const [label, ...values] of rows) {
+    const row = body.insertRow();
+    const cell = document.createElement('th');
+    cell.scope = 'row';
+    cell.textContent = label;
+    row.append(cell);
+    for (const value of values) listCell(row.insertCell(), value);
+  }
+  el('compareTable').replaceChildren(table);
+  return body.rows[1];
+}
+
+function distanceLabel(team, venue, cell, capturedSelection) {
+  if (!team.point || !venue?.point) return;
+  const fallback = `ca. ${airDistance(team.point, venue.point)} km · Luftlinie (Vereins-PLZ → Spielstätte)`;
+  const coordinates = [team.point, venue.point].map(point => [...point].reverse().join(',')).join(';');
+  const key = `sge-route-${coordinates}`;
+  const cached = read(key);
+  const showRoad = km => { cell.textContent = `ca. ${km} km · Straße (Vereins-PLZ → Spielstätte)`; };
+  cell.textContent = fallback;
+  if (cached && Date.now() - cached.at < 30 * 86400000) {
+    showRoad(cached.km);
+    return;
+  }
+  routes = routes.then(async () => {
+    if (selection !== capturedSelection || !cell.isConnected) return;
+    const value = await download(`https://routing.openstreetmap.de/routed-car/route/v1/driving/${coordinates}?overview=false&steps=false`);
+    const meters = value.routes?.[0]?.distance;
+    if (value.code === 'Ok' && Number.isFinite(meters) && meters >= 0) {
+      const km = Math.round(meters / 1000);
+      save(key, { km, at: Date.now() });
+      if (selection === capturedSelection && cell.isConnected) showRoad(km);
+    }
+  }).catch(() => {}).then(() => new Promise(resolve => setTimeout(resolve, 1200)));
+}
+
+function renderField(teams = [], field) {
+  el('fieldSource').textContent = field
+    ? `${field.finished ? 'Historische Aufstellung' : 'Gesicherte Aufstellung'} · SAMS Score · ${formatter.format(new Date(field.at))}`
+    : 'Keine bestätigte Aufstellung verfügbar.';
+  for (const [i, side] of ['home', 'away'].entries()) {
+    const squad = field?.teams?.[i];
+    el(side + 'Name').textContent = [teams[i]?.name || (i ? 'Gast' : 'Heim'), squad?.staff?.join(' / ')].filter(Boolean).join(' · ');
+    for (const [part, players] of [['Court', squad?.court || Array(6).fill(null)], ['Bench', squad?.bench || []]]) {
+      const target = el(side + part);
+      target.replaceChildren();
+      const ordered = part === 'Court' ? (i ? [0, 5, 4, 1, 2, 3] : [3, 2, 1, 4, 5, 0]).map(index => players[index]) : players;
+      for (const player of ordered) {
+        const card = document.createElement('div');
+        card.className = 'player';
+        const number = document.createElement('span');
+        number.className = 'number';
+        number.textContent = player?.number || '–';
+        card.append(number, player ? `${player.name}${player.libero ? ' (L)' : ''}${player.server ? ' · Aufschlag' : ''}` : '');
+        target.append(card);
+      }
+    }
+  }
+  const swaps = field?.teams?.flatMap(team => team.swaps.slice(0, 1)).filter(Boolean);
+  if (swaps?.length) el('fieldSource').textContent += ` · Letzte Wechsel: ${swaps.join(' / ')}`;
+}
+
+function render() {
+  const found = findFixture(snapshot, selection);
+  el('compareTable').replaceChildren();
+  el('facts').replaceChildren();
+  el('sources').replaceChildren();
+  el('venue').textContent = '';
+  el('dataStatus').textContent = '';
+  el('notesSection').hidden = !found;
+  notesKey = null;
+  if (selection.url) link('Offizieller Ticker', selection.url);
+  if (!found) {
+    renderField();
+    el('matchTitle').textContent = 'Kommentatoren-Briefing';
+    el('matchInfo').textContent = Object.keys(snapshot.leagues).length
+      ? 'Für diese Ticker-ID ist keine eindeutige offizielle Zuordnung verfügbar. Der offizielle Spielplan steht unter „Spiel wechseln“ bereit.'
+      : 'Der offizielle Spielplan ist derzeit nicht verfügbar.';
+    return;
+  }
+  const { league, game } = found;
+  const ids = [game.home, game.away];
+  const teams = ids.map(id => league.teams[id]);
+  renderField(teams, game.lineup);
+  const status = game.result ? `Beendet · ${game.result.join(':')}` : game.liveStatus ? `${game.liveStatus} (${formatter.format(new Date(game.liveChecked))} Uhr)`
+      : game.date && game.date > new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Berlin' }).format(new Date()).replace(' ', 'T')
+        ? 'Angesetzt' : 'Kein offizielles Endergebnis';
+  el('matchTitle').textContent = teams.map(team => team.name).join(' – ');
+  el('matchInfo').textContent = [league.name, league.season, `Spiel ${game.number}`, dateLabel(game.date), status].join(' · ');
+  el('venue').textContent = game.venue || 'Spielstätte offiziell nicht bestätigt';
+  const age = Date.now() - Date.parse(league.fetched);
+  const freshness = !navigator.onLine || age > 8 * 3600000 ? 'Gesicherter Stand vom ' : 'Offizieller Datenabruf ';
+  el('dataStatus').textContent = `${freshness}${formatter.format(new Date(league.fetched))} Uhr. Tabelle und Bilanzen beziehen sich auf diesen Saisonstand. Die letzten und nächsten Spiele beziehen sich auf den gewählten Spieltermin.`;
+  const schedules = ids.map(id => teamSchedule(league, game, id));
+  const gameLabels = (fixtures, i, results) => fixtures.length ? fixtures.map(fixture => {
+    const home = fixture.home === ids[i];
+    const other = league.teams[home ? fixture.away : fixture.home].name;
+    const score = results ? ` · ${(home ? fixture.result : [...fixture.result].reverse()).join(':')}` : '';
+    return `${dateLabel(fixture.date)} · ${other} (${home ? 'H' : 'A'})${score}`;
+  }) : ['Keine weiteren Begegnungen im offiziellen Spielplan'];
+  const distance = drawTable(teams, [
+    ['Heimatort', ...teams.map(team => team.city)],
+    ['Entfernung zum Spielort', null, null],
+    ['Tabellenplatz', ...teams.map(team => team.rank)],
+    ['Tabellenpunkte', ...teams.map(team => team.points)],
+    ['Absolvierte Spiele', ...teams.map(team => team.played)],
+    ['Siege', ...teams.map(team => team.wins)],
+    ['Niederlagen', ...teams.map(team => team.played - team.wins)],
+    ['Satzverhältnis', ...teams.map(team => team.sets)],
+    ['Siegquote', ...teams.map(team => team.played ? `${(100 * team.wins / team.played).toLocaleString('de-DE', { maximumFractionDigits: 1 })} %` : 'Noch kein Spiel')],
+    ['Heimbilanz', ...schedules.map(item => item.home)],
+    ['Auswärtsbilanz', ...schedules.map(item => item.away)],
+    ['Letzte fünf Spiele', ...schedules.map((item, i) => gameLabels(item.past, i, true))],
+    ['Nächste drei Begegnungen', ...schedules.map((item, i) => gameLabels(item.next, i, false))],
+    ['Trainerteam', ...teams.map(team => team.coaches?.length
+      ? [...team.coaches, `Profilabruf ${formatter.format(new Date(team.checked))}`] : null)],
+  ]);
+  for (const [i, team] of teams.entries()) {
+    distanceLabel(team, league.locations[game.venueSource], distance.cells[i + 1], selection);
+  }
+  const heading = document.createElement('h3');
+  heading.textContent = 'Gesprächsstoff';
+  const facts = document.createElement('p');
+  facts.textContent = [
+    teams.map(team => team.club).filter(Boolean).join(' · '),
+    `Tabellenabstand zum Datenstand: ${Math.abs(teams[0].points - teams[1].points)} Punkte.`,
+  ].filter(Boolean).join(' ');
+  el('facts').append(heading, facts);
+  if (!selection.url && game.tickerIds.length === 1) link('Offizieller Ticker', `https://www.vbl-ticker.de/detail/${game.tickerIds[0]}`);
+  link('VBL-Spielplan', league.sources[0]);
+  link('VBL-Tabelle', league.sources[1]);
+  link('VBL-Spielplan (CSV)', league.sources[2]);
+  link('Offizielle Spieldetails', game.source);
+  link('Spielstätte', game.venueSource);
+  link('SAMS-Spielbericht', game.report);
+  for (const team of teams) {
+    link(`Teamprofil ${team.name}`, team.source);
+    link(`Vereinsdaten ${team.name}`, team.contact);
+  }
+  if (teams.some(team => team.point)) {
+    link('Ortskoordinaten © GeoNames', 'https://www.geonames.org/');
+    link('Straßendaten © OpenStreetMap', 'https://www.openstreetmap.org/copyright');
+  }
+  const nextNotesKey = `sge-notes-fixture-${league.season}-${game.id}`;
+  const oldKeys = [...game.tickerIds, `vbl-${game.number}`];
+  const previous = oldKeys.map(id => read(`sge-notes-${id}`)).find(value => typeof value === 'string');
+  if (el('notes').dataset.key !== nextNotesKey) {
+    el('notes').value = read(nextNotesKey, previous || '');
+    el('notes').dataset.key = nextNotesKey;
+    el('notesStatus').textContent = 'Notizen werden in diesem Browser gespeichert.';
+  }
+  notesKey = nextNotesKey;
+}
+
+function open(value) {
+  selection = value;
+  el('start').hidden = true;
+  el('changeGame').hidden = false;
+  el('dashboard').hidden = false;
+  document.querySelector('.ticker').scrollTop = 0;
+  render();
+  refreshSnapshot();
+}
+
+el('startForm').onsubmit = event => {
+  event.preventDefault();
+  try {
+    open(parseTickerLink(el('startInput').value));
+    el('startError').textContent = '';
+  } catch (error) {
+    el('startError').textContent = error.message;
+  }
+};
+el('fixture').onchange = () => { el('openFixture').disabled = !el('fixture').value; };
+el('openFixture').onclick = () => open({ fixture: el('fixture').value });
+el('changeGame').onclick = () => {
+  selection = null;
+  notesKey = null;
+  el('dashboard').hidden = true;
+  el('changeGame').hidden = true;
+  el('start').hidden = false;
+  el('startInput').focus();
+};
+el('notes').oninput = () => {
+  if (!notesKey) return;
+  el('notesStatus').textContent = save(notesKey, el('notes').value) ? 'Lokal gespeichert.' : 'Lokale Speicherung ist in diesem Browser nicht verfügbar.';
+};
+el('refresh').onclick = refreshSnapshot;
+updateFixtureList();
+refreshSnapshot();
+setInterval(refreshSnapshot, 5 * 60 * 1000);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
