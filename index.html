@@ -34,8 +34,13 @@
   </div>
   <main id="dashboard" hidden>
     <section class="fieldPanel" aria-label="Spielaufstellung">
-      <h2>Spielaufstellung</h2>
+      <div class="fieldHeading">
+        <h2>Spielaufstellung</h2>
+        <a id="fieldTicker" target="_blank" rel="noopener noreferrer" hidden>Offizieller Live-Ticker ↗</a>
+      </div>
       <p id="fieldSource" role="status"></p>
+      <p id="matchScore" class="courtScore" hidden></p>
+      <div id="substitutionNotice" class="substitutionNotice" role="status" hidden></div>
       <div class="field">
         <div class="teamBand" id="homeName">Heim</div>
         <div class="bench" id="homeBench"></div>

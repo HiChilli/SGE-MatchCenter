@@ -107,7 +107,10 @@ def parse_schedule(page, csv_text):
             venue_urls.setdefault(venue, set()).add(venue_url)
         raw_date = data['Datum und Uhrzeit']
         date = datetime.strptime(raw_date, '%d.%m.%Y, %H:%M:%S').isoformat(timespec='minutes') if raw_date and raw_date != 'Termin folgt' else None
-        games.append(dict(id=param(details, 'matchId'), number=number, date=date, home=team_ids[0], away=team_ids[1],
+        set_scores = [[int(a), int(b)] for n in range(1, 6)
+                      if (a := (data.get(f'Satz {n} - Ballpunkte 1') or '')).isdigit()
+                      and (b := (data.get(f'Satz {n} - Ballpunkte 2') or '')).isdigit()]
+        games.append(dict(setScores=set_scores if result and len(set_scores) == sum(result) else [], id=param(details, 'matchId'), number=number, date=date, home=team_ids[0], away=team_ids[1],
                           result=result, venue=venue, venueSource=venue_url, source=details,
                           tickerIds=sorted({report_id(link, number) for link in reports}),
                           report=reports[0] if reports else None, season=data['Saison']))
@@ -123,13 +126,20 @@ def parse_schedule(page, csv_text):
 def profile(base, team_id, team, old, stamp):
     source = f'{base}mannschaften.xhtml?c.teamId={team_id}&c.view=teamMain'
     contact = source.replace('teamMain', 'contact')
-    if 'postal' in old and old.get('checked') and datetime.fromisoformat(stamp) - datetime.fromisoformat(old['checked']) < timedelta(days=1):
+    if 'tallest' in old and old.get('checked') and datetime.fromisoformat(stamp) - datetime.fromisoformat(old['checked']) < timedelta(days=1):
         return {**old, **team}
     try:
         roster = tree(source)
         header = roster.xpath('//*[@data-team-name]/@data-team-name')
         if team['name'] not in header:
             raise ValueError(f'Profile team mismatch: {header}')
+        roster_sizes = []
+        for row in roster.xpath('//table[.//th[normalize-space(.)="Size"]]//tr[@data-ri]'):
+            cells = texts(row, './td')
+            if len(cells) > 1 and re.fullmatch(r'\d+ cm', cells[1]):
+                roster_sizes.append((int(cells[1].split()[0]), ' '.join(reversed(cells[0].split(', ')))))
+        tallest = [f'{name} · {size} cm' for size, name in roster_sizes
+                   if size == max(value[0] for value in roster_sizes)]
         coaches = []
         for row in roster.xpath('//tr[@data-ri]'):
             cells = texts(row, './td')
@@ -145,7 +155,7 @@ def profile(base, team_id, team, old, stamp):
         address_text = ' '.join(address.itertext()) if address is not None else ''
         city = re.search(r'\b(\d{5})\s+([^\n]+)', address_text)
         return {**team, 'source': source, 'contact': contact, 'club': club,
-                'city': clean(city[2]) if city else None, 'postal': city[1] if city else None, 'coaches': list(dict.fromkeys(coaches)), 'checked': stamp}
+                'tallest': tallest, 'city': clean(city[2]) if city else None, 'postal': city[1] if city else None, 'coaches': list(dict.fromkeys(coaches)), 'checked': stamp}
     except (OSError, ValueError, IndexError) as error:
         print(f'{team["name"]}: Profilabruf fehlgeschlagen: {error}')
         return {**old, **team, 'source': source, 'contact': contact}
@@ -173,6 +183,35 @@ def location(url):
     except OSError as error:
         print(f'{url}: Spielstätte konnte nicht abgerufen werden: {error}')
     return None
+
+
+def add_mvp(division, base, teams):
+    path = {
+        'frauen-1': '1_bundesliga_frauen/statistik/mvp_rankings/mvp.xhtml',
+        'pro': '2_bundesliga_frauen/2_bundesliga_frauen_pro/mvp/mvp.xhtml',
+        'maenner-1': '1_bundesliga_maenner/statistik/mvprankings/mvp.xhtml',
+    }.get(division)
+    source = urljoin(ROOT, path) if path else urljoin(base, 'mvp.xhtml')
+    try:
+        page = tree(source)
+        rankings = {}
+        for row in page.xpath('//tr[td/a[contains(@href,"singleMvpDetails.xhtml")]]'):
+            cells = texts(row, './td')
+            links = row.xpath('./td/a[contains(@href,"teamDetails.xhtml")]/@href')
+            if len(cells) < 7 or not cells[-1].isdigit() or len(links) != 1:
+                continue
+            key = param(links[0], 'teamId')
+            name = ' '.join(reversed(cells[1].split(', ')))
+            rankings.setdefault(key, []).append((int(cells[-1]), name))
+        if not (rankings.keys() & teams.keys()):
+            raise ValueError('No matching official MVP entries')
+        for team_id, team in teams.items():
+            entries = rankings.get(team_id, [])
+            team['mvpSource'] = source
+            team['mvp'] = [f'{name} · {count} Auszeichnungen' for count, name in entries
+                           if count == max(value[0] for value in entries)]
+    except (OSError, ValueError) as error:
+        print(f'MVP {division}: {error}')
 
 
 def collect(division, old, stamp):
@@ -226,8 +265,54 @@ def collect(division, old, stamp):
                         for key, team in teams.items()}
         locations = {**locations, **{url: value for url, value in zip(urls, pool.map(location, urls)) if value}}
         teams = {key: job.result() for key, job in profile_jobs.items()}
+    add_mvp(division, base, teams)
     return dict(name=title, season=next(iter(season)), sources=[schedule, table, csv_url],
                 fetched=stamp, teams=teams, games=games, locations=locations)
+
+
+def add_archive(leagues, previous, stamp):
+    """Match published final tables by unique exact team name."""
+    histories = {}
+    for key in ('nord', 'sued', 'pro', 'maenner-nord', 'maenner-sued'):
+        gender = 'maenner' if key.startswith('maenner-') else 'frauen'
+        region = key.removeprefix('maenner-')
+        source = urljoin(ROOT, f'2_bundesliga_{gender}/archiv/2_bundesliga_{gender}_{region}/ergebnisse.xhtml')
+        old = previous.get(key, {})
+        cached = old.get('archive')
+        if cached and datetime.fromisoformat(stamp) - datetime.fromisoformat(cached['checked']) < timedelta(days=7):
+            archive = cached
+        else:
+            archive = dict(checked=stamp, seasons=[])
+            try:
+                page = tree(source)
+                jobs = []
+                for block in page.xpath('//*[contains(@class,"samsMatchSeriesOverviewComponentMatchSeriesList")]'):
+                    heading = texts(block, './h1')
+                    if not heading or not re.match(r'^\d{4}/\d{2} - ', heading[0]):
+                        continue
+                    for row in block.xpath('./table/tbody/tr'):
+                        cells = texts(row, './td')
+                        count = re.fullmatch(r'(\d+)/\1', cells[-1]) if cells else None
+                        links = row.xpath('.//a[contains(@href,"LeaguePresenter.view=resultTable")]/@href')
+                        if count and int(count[1]) > 0 and len(links) == 1:
+                            jobs.append((heading[0], urljoin(ORIGIN, links[0])))
+                with ThreadPoolExecutor(max_workers=4) as pool:
+                    for (title, url), doc in zip(jobs, pool.map(tree, [url for _, url in jobs])):
+                        rows = parse_table(doc)
+                        names = [team['name'] for team in rows.values()]
+                        ranks = {team['name']: team['rank'] for team in rows.values() if names.count(team['name']) == 1}
+                        if ranks:
+                            archive['seasons'].append(dict(title=title, url=url, ranks=ranks))
+            except (OSError, ValueError, IndexError) as error:
+                print(f'VBL archive {key}: {error}')
+                archive = cached or archive
+        leagues[key]['archive'] = archive
+        for season in archive['seasons']:
+            for name, rank in season['ranks'].items():
+                histories.setdefault(name, []).append(dict(title=season['title'], rank=rank, url=season['url']))
+    for league in leagues.values():
+        for team in league['teams'].values():
+            team['history'] = sorted(histories.get(team['name'], []), key=lambda row: row['title'], reverse=True)
 
 
 def add_points(leagues, previous):
@@ -321,6 +406,9 @@ def extract_lineup(state, stamp):
     lineups = state.get('teamLineups', {})
     squads = {}
     substitutions = {}
+    history = state.get('eventHistory', [])
+    start = max((event.get('timestamp', 0) for event in history
+                 if event.get('type') in ('START_MATCH', 'START_SET')), default=None)
     for event in state.get('eventHistory', []):
         team = event.get('teamCode')
         if event.get('type') == 'CONFIRM_TEAMSQUAD':
@@ -341,18 +429,29 @@ def extract_lineup(state, stamp):
         def player(uuid, serving=False):
             person = players[uuid]
             return dict(name=name(person), number=person.get('jerseyNumber'), libero=person.get('position') == 'LIBERO',
-                        server=serving)
+                        server=serving, captain=uuid == (squad.get('captain') or {}).get('uuid'))
 
-        swaps = [f'{name(players[event["playerInUuid"]])} für {name(players[event["playerOutUuid"]])}'
-                 for event in substitutions.get(side, [])[:3]
-                 if event.get('playerInUuid') in players and event.get('playerOutUuid') in players]
+        swaps = [dict(id=event.get('uuid'), at=event.get('timestamp'),
+                      incoming=player(event['playerInUuid']), outgoing=player(event['playerOutUuid']))
+                 for event in sorted(substitutions.get(side, []), key=lambda item: item.get('timestamp', 0), reverse=True)[:3]
+                 if event['playerInUuid'] in players and event['playerOutUuid'] in players]
+        timeouts = sum(event.get('type') == 'START_TIMEOUT' and event.get('teamCode') == side
+                       and event.get('timestamp', 0) >= start for event in history) if start is not None else None
         teams.append(dict(court=[player(uuid, index == 0 and state.get('serving') == side and not state.get('finished'))
                                  for index, uuid in enumerate(on_court)],
-                          bench=[player(uuid) for uuid in players if uuid not in on_court], swaps=swaps,
+                          bench=[player(uuid) for uuid in players if uuid not in on_court], swaps=swaps, timeouts=timeouts if timeouts in (0, 1, 2) else None,
                           staff=[name(p) for p in squad.get('officials', []) if p.get('function', '').startswith('TRAINER')]))
     events = [event['timestamp'] for event in state.get('eventHistory', []) if isinstance(event.get('timestamp'), int)]
     at = datetime.fromtimestamp(max(events) / 1000, timezone.utc).isoformat() if events else stamp
-    return dict(teams=teams, at=at, finished=bool(state.get('finished')))
+    def score_pair(value):
+        if value and all(isinstance(value.get(side), int) for side in ('team1', 'team2')):
+            return [value['team1'], value['team2']]
+        return None
+
+    sets = state.get('matchSets') or []
+    return dict(teams=teams, at=at, finished=bool(state.get('finished')),
+                sets=score_pair(state.get('setPoints')), setNumber=sets[-1].get('setNumber') if sets else None,
+                points=score_pair(sets[-1].get('setScore')) if sets else None)
 
 
 def browser_feed():
@@ -392,6 +491,7 @@ def main():
     if failures:
         print(f'::warning::Retained older league snapshots: {", ".join(failures)}')
     add_points(leagues, previous)
+    add_archive(leagues, previous, stamp)
     if args.ticker_capture:
         apply_ticker(leagues, json.loads(args.ticker_capture.read_text()), stamp)
     elif args.ticker:

@@ -114,13 +114,22 @@ function listCell(cell, values) {
   const list = document.createElement('ul');
   for (const value of values) {
     const item = document.createElement('li');
-    item.textContent = value;
+    if (typeof value === 'string') item.textContent = value;
+    else {
+      item.textContent = value.label;
+      if (value.result) {
+        const score = document.createElement('strong');
+        score.className = value.won ? 'formWin' : 'formLoss';
+        score.textContent = value.result;
+        item.append(' · ', score);
+      }
+    }
     list.append(item);
   }
   cell.append(list);
 }
 
-function drawTable(teams, rows) {
+function drawTable(teams, rows, target = 'compareTable') {
   const table = document.createElement('table');
   const head = table.createTHead().insertRow();
   for (const name of ['Merkmal', ...teams.map(team => team.name)]) {
@@ -138,7 +147,7 @@ function drawTable(teams, rows) {
     row.append(cell);
     for (const value of values) listCell(row.insertCell(), value);
   }
-  el('compareTable').replaceChildren(table);
+  el(target).append(table);
   return body.rows[1];
 }
 
@@ -167,7 +176,32 @@ function distanceLabel(team, venue, cell, capturedSelection) {
   }).catch(() => {}).then(() => new Promise(resolve => setTimeout(resolve, 1200)));
 }
 
-function renderField(teams = [], field, previous = []) {
+let shownChanges = { id: null, keys: new Set() };
+let changeTimer;
+const playerLabel = player => [player.number ? 'Nr. ' + player.number : '', player.name].filter(Boolean).join(' ');
+
+function renderField(teams = [], field, previous = [], game) {
+  const ticker = el('fieldTicker');
+  const tickerUrl = game && (selection?.url || (game.tickerIds.length === 1
+    ? `https://www.vbl-ticker.de/detail/${game.tickerIds[0]}` : null));
+  ticker.hidden = !tickerUrl;
+  if (tickerUrl) ticker.href = tickerUrl;
+  const score = el('matchScore');
+  const sets = game?.result || field?.sets;
+  const officialPoints = game?.setScores?.at(-1);
+  const points = officialPoints || field?.points;
+  const number = officialPoints ? game.setScores.length : field?.setNumber;
+  score.hidden = !sets && !points;
+  const setScores = game?.setScores?.length ? game.setScores.map(pair => pair.join(':')).join(' / ') : '';
+  score.textContent = [sets && `Sätze ${sets.join(':')}`, points && `${number ? 'Satz ' + number : 'Punkte'} · ${points.join(':')}`, setScores]
+    .filter(Boolean).join('  |  ');
+  const notice = el('substitutionNotice');
+  const sameMatch = shownChanges.id === game?.id;
+  if (!sameMatch) {
+    clearTimeout(changeTimer);
+    notice.hidden = true;
+  }
+  const changes = [];
   el('fieldSource').textContent = field
     ? `${field.finished ? 'Historische Aufstellung' : 'Gesicherte Aufstellung'} · SAMS Score · ${formatter.format(new Date(field.at))}`
     : previous.some(Boolean)
@@ -176,10 +210,17 @@ function renderField(teams = [], field, previous = []) {
   for (const [i, side] of ['home', 'away'].entries()) {
     const archive = previous[i];
     const squad = field?.teams?.[i] || archive?.squad;
-    el(side + 'Name').textContent = [teams[i]?.name || (i ? 'Gast' : 'Heim'), squad?.staff?.join(' / ')].filter(Boolean).join(' · ');
-    if (archive) {
-      el(side + 'Name').textContent += ` · ${dateLabel(archive.date)} gegen ${archive.opponent}`;
-    }
+    const timeout = Number.isInteger(squad?.timeouts) && !archive
+      ? `Auszeiten im letzten erfassten Satz: ${squad.timeouts} genommen · ${2 - squad.timeouts} frei` : '';
+    const swap = field?.teams?.[i]?.swaps?.[0];
+    const change = swap?.id ? `↓ ${playerLabel(swap.outgoing)} · ↑ ${playerLabel(swap.incoming)}` : '';
+    if (change) changes.push({ key: swap.id, text: change });
+    const details = [teams[i]?.name || (i ? 'Gast' : 'Heim'), squad?.staff?.join(' / ')];
+    if (archive) details.push(`${dateLabel(archive.date)} gegen ${archive.opponent}`);
+    const captain = [...(squad?.court || []), ...(squad?.bench || [])].find(player => player.captain);
+    if (captain) details.push(`Kapitän: ${playerLabel(captain)}`);
+    details.push(timeout, change || (typeof swap === 'string' ? swap : ''));
+    el(side + 'Name').textContent = details.filter(Boolean).join(' · ');
     for (const [part, players] of [['Court', squad?.court || Array(6).fill(null)], ['Bench', squad?.bench || []]]) {
       const target = el(side + part);
       target.replaceChildren();
@@ -187,16 +228,26 @@ function renderField(teams = [], field, previous = []) {
       for (const player of ordered) {
         const card = document.createElement('div');
         card.className = 'player';
+        if (player && swap?.id && [swap.incoming.number, swap.outgoing.number].includes(player.number)) {
+          card.classList.add('changedPlayer');
+        }
         const number = document.createElement('span');
         number.className = 'number';
         number.textContent = player?.number || '–';
+        if (player?.captain) number.textContent += ' (K)';
         card.append(number, player ? `${player.name}${player.libero ? ' (L)' : ''}${player.server && !archive ? ' · Aufschlag' : ''}` : '');
         target.append(card);
       }
     }
   }
-  const swaps = field?.teams?.flatMap(team => team.swaps.slice(0, 1)).filter(Boolean);
-  if (swaps?.length) el('fieldSource').textContent += ` · Letzte Wechsel: ${swaps.join(' / ')}`;
+  const newChanges = sameMatch ? changes.filter(change => !shownChanges.keys.has(change.key)) : [];
+  shownChanges = { id: game?.id, keys: new Set(changes.map(change => change.key)) };
+  if (newChanges.length) {
+    notice.textContent = newChanges.map(change => change.text).join(' / ');
+    notice.hidden = false;
+    clearTimeout(changeTimer);
+    changeTimer = setTimeout(() => { notice.hidden = true; }, 7000);
+  }
 }
 
 function render() {
@@ -220,7 +271,7 @@ function render() {
   const { league, game } = found;
   const ids = [game.home, game.away];
   const teams = ids.map(id => league.teams[id]);
-  renderField(teams, game.lineup, game.lineup ? [] : previousTeamLineups(league, game));
+  renderField(teams, game.lineup, game.lineup ? [] : previousTeamLineups(league, game), game);
   const status = game.result ? `Beendet · ${game.result.join(':')}` : game.liveStatus ? `${game.liveStatus} (${formatter.format(new Date(game.liveChecked))} Uhr)`
       : game.date && game.date > new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Berlin' }).format(new Date()).replace(' ', 'T')
         ? 'Angesetzt' : 'Kein offizielles Endergebnis';
@@ -234,8 +285,10 @@ function render() {
   const gameLabels = (fixtures, i, results) => fixtures.length ? fixtures.map(fixture => {
     const home = fixture.home === ids[i];
     const other = league.teams[home ? fixture.away : fixture.home].name;
-    const score = results ? ` · ${(home ? fixture.result : [...fixture.result].reverse()).join(':')}` : '';
-    return `${dateLabel(fixture.date)} · ${other} (${home ? 'H' : 'A'})${score}`;
+    const score = results ? (home ? fixture.result : [...fixture.result].reverse()) : null;
+    const date = dateLabel(fixture.date);
+    return { label: `${results ? date.split(' · ')[0] : date} · ${other} (${home ? 'H' : 'A'})`,
+      result: score?.join(':'), won: score?.[0] === 3 };
   }) : ['Keine weiteren Begegnungen im offiziellen Spielplan'];
   const distance = drawTable(teams, [
     ['Heimatort', ...teams.map(team => team.city)],
@@ -245,12 +298,11 @@ function render() {
     ['Absolvierte Spiele', ...teams.map(team => team.played)],
     ['Siege', ...teams.map(team => team.wins)],
     ['Niederlagen', ...teams.map(team => team.played - team.wins)],
-    ['Satzverhältnis', ...teams.map(team => team.sets)],
     ['Siegquote', ...teams.map(team => team.played ? `${(100 * team.wins / team.played).toLocaleString('de-DE', { maximumFractionDigits: 1 })} %` : 'Noch kein Spiel')],
     ['Heimbilanz', ...schedules.map(item => item.home)],
     ['Auswärtsbilanz', ...schedules.map(item => item.away)],
-    ['Letzte fünf Spiele', ...schedules.map((item, i) => gameLabels(item.past, i, true))],
-    ['Nächste drei Begegnungen', ...schedules.map((item, i) => gameLabels(item.next, i, false))],
+    ['Letzte drei Spiele', ...schedules.map((item, i) => gameLabels(item.past, i, true))],
+    ['Nächste zwei Begegnungen', ...schedules.map((item, i) => gameLabels(item.next, i, false))],
     ['Trainerteam', ...teams.map(team => team.coaches?.length
       ? [...team.coaches, `Profilabruf ${formatter.format(new Date(team.checked))}`] : null)],
   ]);
@@ -259,12 +311,15 @@ function render() {
   }
   const heading = document.createElement('h3');
   heading.textContent = 'Gesprächsstoff';
-  const facts = document.createElement('p');
-  facts.textContent = [
-    teams.map(team => team.club).filter(Boolean).join(' · '),
-    `Tabellenabstand zum Datenstand: ${Math.abs(teams[0].points - teams[1].points)} Punkte.`,
-  ].filter(Boolean).join(' ');
-  el('facts').append(heading, facts);
+  el('facts').append(heading);
+  drawTable(teams, [
+    ['Verein', ...teams.map(team => team.club)],
+    ['MVP-Spitze (laufende Saison)', ...teams.map(team => team.mvp?.length ? team.mvp : null)],
+    ['Größte im veröffentlichten Kader', ...teams.map(team => team.tallest?.length ? team.tallest : null)],
+    ['Frühester Eintrag im Zweitliga-Archiv', ...teams.map(team => team.history?.at(-1)?.title)],
+    ['Zweitliga-Abschlussplätze im Archiv', ...teams.map(team => team.history?.length
+      ? team.history.map(item => `${item.title} · Platz ${item.rank}`) : null)],
+  ], 'facts');
   if (!selection.url && game.tickerIds.length === 1) link('Offizieller Ticker', `https://www.vbl-ticker.de/detail/${game.tickerIds[0]}`);
   link('VBL-Spielplan', league.sources[0]);
   link('VBL-Tabelle', league.sources[1]);
@@ -272,9 +327,12 @@ function render() {
   link('Offizielle Spieldetails', game.source);
   link('Spielstätte', game.venueSource);
   link('SAMS-Spielbericht', game.report);
+  const historySources = new Map(teams.flatMap(team => (team.history || []).map(item => [item.url, item.title])));
+  for (const [url, title] of historySources) link(`VBL-Archiv ${title}`, url);
   for (const team of teams) {
     link(`Teamprofil ${team.name}`, team.source);
     link(`Vereinsdaten ${team.name}`, team.contact);
+    if (team.mvpSource && ![...el('sources').children].some(a => a.href === team.mvpSource)) link('Offizielle MVP-Wertung', team.mvpSource);
   }
   if (teams.some(team => team.point)) {
     link('Ortskoordinaten © GeoNames', 'https://www.geonames.org/');

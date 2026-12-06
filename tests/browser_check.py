@@ -36,7 +36,7 @@ def open_match(page, uuid):
 
 def verify_briefing(page, league, number):
     game = next(game for game in league['games'] if game['number'] == number)
-    expect(page.locator('#compareTable tbody tr')).to_have_count(14)
+    expect(page.locator('#compareTable tbody tr')).to_have_count(13)
     for i, side in enumerate(('home', 'away')):
         team_id = game[side]
         team = league['teams'][team_id]
@@ -47,27 +47,29 @@ def verify_briefing(page, league, number):
                       if item['result'] and item[record_side] == team_id]
             bilanz.append(f'{scores.count(3)} S / {len(scores) - scores.count(3)} N')
         values = [team['city'], 'km · Luftlinie', team['rank'], team['points'], team['played'], team['wins'],
-                  team['played'] - team['wins'], team['sets'], ' %', *bilanz]
+                  team['played'] - team['wins'], ' %', *bilanz]
         rows = page.locator('#compareTable tbody tr')
         for index, value in enumerate(values):
             expect(rows.nth(index).locator('td').nth(i)).to_contain_text(str(value))
         past = sorted((item for item in fixtures if item['result'] and item['date'] < game['date']),
-                      key=lambda item: item['date'], reverse=True)[:5]
+                      key=lambda item: item['date'], reverse=True)[:3]
         future = sorted((item for item in fixtures if item['date'] and item['date'] > game['date']),
-                        key=lambda item: item['date'])[:3]
-        for row, items in [(11, past), (12, future)]:
+                        key=lambda item: item['date'])[:2]
+        for row, items in [(10, past), (11, future)]:
             for j, item in enumerate(items):
                 opponent = item['away'] if item['home'] == team_id else item['home']
                 entry = rows.nth(row).locator('td').nth(i).locator('li').nth(j)
                 expect(entry).to_contain_text(league['teams'][opponent]['name'])
                 year, month, day = item['date'][:10].split('-')
                 expect(entry).to_contain_text(f'{day}.{month}.{year}')
-                expect(entry).to_contain_text(item['date'][11:])
                 if row == 11:
+                    expect(entry).to_contain_text(item['date'][11:])
+                if row == 10:
+                    expect(entry).not_to_contain_text(item['date'][11:])
                     score = item['result'] if item['home'] == team_id else item['result'][::-1]
                     expect(entry).to_contain_text(':'.join(map(str, score)))
         for coach in team['coaches']:
-            expect(rows.nth(13).locator('td').nth(i)).to_contain_text(coach)
+            expect(rows.nth(12).locator('td').nth(i)).to_contain_text(coach)
 
 
 def check(browser, url, snapshot):
@@ -85,7 +87,7 @@ def check(browser, url, snapshot):
         page.locator('#openFixture').click()
         expect(page.locator('#matchInfo')).to_contain_text(league['name'])
         expect(page.locator('#matchInfo')).to_contain_text(f"Spiel {game['number']}")
-        expect(page.locator('#compareTable tbody tr')).to_have_count(14)
+        expect(page.locator('#compareTable tbody tr')).to_have_count(13)
         page.locator('#changeGame').click()
     page.locator('#league').select_option('sued')
     groups = page.locator('#fixture optgroup')
@@ -111,6 +113,25 @@ def check(browser, url, snapshot):
     verify_briefing(page, snapshot['leagues']['sued'], '4543')
     expect(page.locator('#homeCourt .player')).to_have_count(6)
     expect(page.locator('#fieldSource')).to_contain_text('Historische Aufstellung')
+    expect(page.locator('#matchScore')).to_contain_text('Sätze 3:1')
+    expect(page.locator('#matchScore')).to_contain_text('25:17')
+    expect(page.locator('.field').get_by_text('7 (K)', exact=True)).to_be_visible()
+    expect(page.locator('#homeName')).to_contain_text('Auszeiten')
+    expect(page.locator('#homeName')).to_contain_text('↓')
+    expect(page.locator('#homeName')).to_contain_text('↑')
+    expect(page.locator('#facts')).to_contain_text('MVP-Spitze')
+    expect(page.locator('#facts')).to_contain_text('Zweitliga-Abschlussplätze')
+    refreshed = json.loads(json.dumps(snapshot))
+    refreshed['leagues']['sued']['fetched'] = '2099-01-01T10:00:00Z'
+    freisen = next(game for game in refreshed['leagues']['sued']['games'] if game['number'] == '4543')
+    swaps = freisen['lineup']['teams'][0]['swaps']
+    swaps.append(swaps.pop(0))
+    page.route('**/league-data.json?*', lambda route: route.fulfill(json=refreshed))
+    page.locator('#refresh').click()
+    expect(page.locator('#substitutionNotice')).to_be_visible()
+    expect(page.locator('#substitutionNotice')).to_contain_text('↓')
+    expect(page.locator('#substitutionNotice')).to_contain_text('↑')
+    page.unroute('**/league-data.json?*')
     expect(page.locator('#venue')).to_contain_text('Pierre de Coubertin')
     page.locator('#notes').fill('Freisen-Notiz')
     open_match(page, BONN)

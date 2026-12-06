@@ -45,3 +45,11 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
   main { grid-template-columns: 1fr; grid-template-rows: minmax(0, 48%) minmax(0, 1fr); }
   .fieldPanel .player { font-size: 9px; }
 }
+.fieldPanel { position: relative; }
+.courtScore { font-weight: 700; font-size: 15px; }
+.substitutionNotice { position: absolute; z-index: 1; inset: 45px 8px auto; padding: 8px; border-radius: 6px; background: #163b68; color: white; font-size: 13px; pointer-events: none; }
+.changedPlayer { outline: 2px solid #8a5700; border-radius: 4px; background: #fff3cc; }
+.formWin { color: #9de8ad; }
+.formLoss { color: #ffb6b6; }
+.fieldHeading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
+.fieldHeading a { color: #174b81; font-size: 12px; }

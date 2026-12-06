@@ -10,6 +10,8 @@ Tabellen- und Saisonbilanzen beziehen sich auf den angezeigten Datenabruf. Die l
 
 Die linke Spalte zeigt aus dem öffentlichen SAMS-Ticker erfasste Aufstellungen mit Zeitstempel. Sie aktualisiert sich mit dem geplanten Datensatz. Echtzeit über den direkten SAMS-WebSocket war vom Pages-Ursprung aus nicht verfügbar. Spielerinnenfotos fehlen, solange die Nutzungsrechte nicht verifiziert sind. Für DVV-Wettbewerbe und ältere Saisons gibt es derzeit keinen vollständigen Briefing-Datensatz.
 
+Die linke Spalte zeigt Satz- und Punktestände, erfasste Auszeiten, Kapitänskennzeichen und Wechsel aus dem letzten bestätigten Stand. Neu eingetroffene Wechsel werden kurz eingeblendet. Das Briefing zeigt drei vergangene Spiele und zwei nächste Termine sowie die offizielle MVP-Wertung, veröffentlichte Kadergrößen und belegte Zweitliga-Abschlussplätze. Die Archivzuordnung verwendet nur exakt übereinstimmende Mannschaftsnamen. Der früheste Archivtreffer ist eine belegte Teilnahme.
+
 ## Entwicklung
 
 - Lokal starten mit `python -m http.server 8750`.
