@@ -37,7 +37,7 @@ def open_match(page, uuid):
 
 def verify_briefing(page, league, number):
     game = next(game for game in league['games'] if game['number'] == number)
-    expect(page.locator('#compareTable tbody tr')).to_have_count(13)
+    expect(page.locator('#compareTable tbody tr')).to_have_count(11)
     for i, side in enumerate(('home', 'away')):
         team_id = game[side]
         team = league['teams'][team_id]
@@ -56,21 +56,23 @@ def verify_briefing(page, league, number):
                       key=lambda item: item['date'], reverse=True)[:3]
         future = sorted((item for item in fixtures if item['date'] and item['date'] > game['date']),
                         key=lambda item: item['date'])[:2]
-        for row, items in [(10, past), (11, future)]:
+        for label, items, upcoming in [('Letzte drei Spiele', past, False),
+                                       ('Nächste zwei Begegnungen', future, True)]:
+            row = page.locator('#facts tbody tr').filter(has=page.get_by_role('rowheader', name=label, exact=True))
             for j, item in enumerate(items):
                 opponent = item['away'] if item['home'] == team_id else item['home']
-                entry = rows.nth(row).locator('td').nth(i).locator('li').nth(j)
+                entry = row.locator('td').nth(i).locator('li').nth(j)
                 expect(entry).to_contain_text(league['teams'][opponent]['name'])
                 year, month, day = item['date'][:10].split('-')
                 expect(entry).to_contain_text(f'{day}.{month}.{year}')
-                if row == 11:
+                if upcoming:
                     expect(entry).to_contain_text(item['date'][11:])
-                if row == 10:
+                else:
                     expect(entry).not_to_contain_text(item['date'][11:])
                     score = item['result'] if item['home'] == team_id else item['result'][::-1]
                     expect(entry).to_contain_text(':'.join(map(str, score)))
         for coach in team['coaches']:
-            expect(rows.nth(12).locator('td').nth(i)).to_contain_text(coach)
+            expect(rows.last.locator('td').nth(i)).to_contain_text(coach)
 
 
 def check(browser, url, snapshot):
@@ -88,7 +90,7 @@ def check(browser, url, snapshot):
         page.locator('#openFixture').click()
         expect(page.locator('#matchInfo')).to_contain_text(league['name'])
         expect(page.locator('#matchInfo')).to_contain_text(f"Spiel {game['number']}")
-        expect(page.locator('#compareTable tbody tr')).to_have_count(13)
+        expect(page.locator('#compareTable tbody tr')).to_have_count(11)
         expect(page.locator('#facts')).to_contain_text('Erster Zweitliga-Aufstieg oder Einstieg')
         expect(page.locator('#facts')).to_contain_text('Höherklassige VBL-Kaderstationen')
         page.locator('#changeGame').click()
@@ -127,8 +129,8 @@ def check(browser, url, snapshot):
     verify_briefing(page, snapshot['leagues']['sued'], '4543')
     expect(page.locator('#homeCourt .player')).to_have_count(6)
     expect(page.locator('#fieldSource')).to_contain_text('Historische Aufstellung')
-    expect(page.locator('#compareTable h3')).to_have_text('Tabelle, Form und Termine')
-    expect(page.locator('#facts h3')).to_have_text('Teamfakten und Gesprächsstoff')
+    expect(page.locator('#compareTable h3')).to_have_text('Tabelle und Saisonbilanz')
+    expect(page.locator('#facts h3')).to_have_text('Spielplan und Gesprächsstoff')
     expect(page.locator('#homeBench')).to_contain_text('Christel Fröhlich')
     expect(page.locator('#homeBench')).to_contain_text('Bank')
     expect(page.locator('#homeBench .rosterStatus').filter(has_text='Feld')).to_have_count(6)
@@ -136,7 +138,7 @@ def check(browser, url, snapshot):
     page.locator('#liveToggle').click()
     expect(page.locator('#embeddedTicker')).to_have_attribute('src', f'https://www.vbl-ticker.de/detail/{FREISEN}')
     expect(page.locator('#liveLineupHint')).to_be_visible()
-    expect(page.locator('#compareTable tbody tr')).to_have_count(13)
+    expect(page.locator('#compareTable tbody tr')).to_have_count(11)
     page.locator('#liveToggle').click()
     expect(page.locator('#savedField')).to_be_visible()
     expect(page.locator('#matchScore')).to_contain_text('Sätze 3:1')

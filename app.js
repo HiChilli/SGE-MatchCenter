@@ -391,7 +391,7 @@ function render() {
       result: score?.join(':'), won: score?.[0] === 3 };
   }) : ['Keine weiteren Begegnungen im offiziellen Spielplan'];
   const sportsHeading = document.createElement('h3');
-  sportsHeading.textContent = 'Tabelle, Form und Termine';
+  sportsHeading.textContent = 'Tabelle und Saisonbilanz';
   el('compareTable').append(sportsHeading);
   const distance = drawTable(teams, [
     ['Heimatort', ...teams.map(team => team.city)],
@@ -404,8 +404,6 @@ function render() {
     ['Siegquote', ...teams.map(team => team.played ? `${(100 * team.wins / team.played).toLocaleString('de-DE', { maximumFractionDigits: 1 })} %` : 'Noch kein Spiel')],
     ['Heimbilanz', ...schedules.map(item => item.home)],
     ['Auswärtsbilanz', ...schedules.map(item => item.away)],
-    ['Letzte drei Spiele', ...schedules.map((item, i) => gameLabels(item.past, i, true))],
-    ['Nächste zwei Begegnungen', ...schedules.map((item, i) => gameLabels(item.next, i, false))],
     ['Trainerteam', ...teams.map(team => team.coaches?.length
       ? [...team.coaches, `Profilabruf ${formatter.format(new Date(team.checked))}`] : null)],
   ]);
@@ -413,11 +411,13 @@ function render() {
     distanceLabel(team, league.locations[game.venueSource], distance.cells[i + 1], selection);
   }
   const heading = document.createElement('h3');
-  heading.textContent = 'Teamfakten und Gesprächsstoff';
+  heading.textContent = 'Spielplan und Gesprächsstoff';
   el('facts').append(heading);
   const dossier = ids.map(id => teamBriefing[league.season]?.[id]);
   const cutoff = [game.date?.slice(0, 10), berlinDay.format(new Date())].filter(Boolean).sort()[0];
   drawTable(teams, [
+    ['Letzte drei Spiele', ...schedules.map((item, i) => gameLabels(item.past, i, true))],
+    ['Nächste zwei Begegnungen', ...schedules.map((item, i) => gameLabels(item.next, i, false))],
     ['Verein', ...teams.map(team => team.club)],
     ['MVP-Spitze (laufende Saison)', ...teams.map(team => team.mvp?.length ? team.mvp : null)],
     ['Größte im veröffentlichten Kader', ...teams.map(team => team.tallest?.length ? team.tallest : null)],
