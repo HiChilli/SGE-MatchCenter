@@ -67,3 +67,20 @@ export function airDistance(a, b) {
     + Math.cos(radians(a[0])) * Math.cos(radians(b[0])) * Math.sin(radians(b[1] - a[1]) / 2) ** 2;
   return Math.round(6371 * 2 * Math.asin(Math.sqrt(x)));
 }
+
+export function previousTeamLineups(league, game) {
+  if (!game.date || game.result) return [];
+  const previous = league.games
+    .filter(candidate => candidate.date && candidate.date < game.date && candidate.result && candidate.lineup?.teams)
+    .sort((a, b) => b.date.localeCompare(a.date));
+  return [game.home, game.away].map(team => {
+    const source = previous.find(candidate => candidate.home === team || candidate.away === team);
+    if (!source) return null;
+    const home = source.home === team;
+    return {
+      squad: source.lineup.teams[home ? 0 : 1],
+      opponent: league.teams[home ? source.away : source.home].name,
+      date: source.date,
+    };
+  });
+}

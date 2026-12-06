@@ -55,3 +55,14 @@ test('verified mappings reject collisions and prefer newer snapshots per divisio
   assert.ok(schedule.past.every(game => game.date < fixture.date && game.result));
   assert.ok(schedule.next.every(game => game.date > fixture.date));
 });
+
+test('previous starting lineups belong to each team and precede the selected fixture', async () => {
+  const { previousTeamLineups } = await import('../match-data.js');
+  const league = snapshot.leagues.sued;
+  const game = league.games.find(game => game.number === '4646');
+  const earlier = previousTeamLineups(league, game);
+  assert.equal(earlier[0].opponent, 'SSC Freisen');
+  assert.equal(earlier[0].squad.court.length, 6);
+  assert.ok(earlier[0].date < game.date);
+  assert.deepEqual(previousTeamLineups(league, { ...game, result: [3, 0] }), []);
+});

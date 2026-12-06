@@ -121,6 +121,11 @@ def check(browser, url, snapshot):
     page.locator('#notes').fill('Bonn-Notiz')
     open_match(page, STUTTGART)
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4646')
+    stuttgart = next(game for game in snapshot['leagues']['sued']['games'] if game['number'] == '4646')
+    if not stuttgart['result'] and not stuttgart.get('lineup'):
+        expect(page.locator('#fieldSource')).to_contain_text('früheren Spielen')
+        expect(page.locator('#homeName')).to_contain_text('gegen SSC Freisen')
+        expect(page.locator('#homeCourt .player').first).not_to_have_text('–')
     verify_briefing(page, snapshot['leagues']['sued'], '4646')
     expect(page.locator('#matchTitle')).to_have_text('SG Erfurt electronic – Sparda BSP Stuttgart')
     pro = next(game for game in snapshot['leagues']['pro']['games'] if game['tickerIds'])

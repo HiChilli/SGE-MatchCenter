@@ -209,9 +209,8 @@ def collect(division, old, stamp):
             game['report'] = previous['report']
         if game['date'] == previous.get('date') or game['report']:
             game['tickerIds'] = sorted(set(game['tickerIds'] + previous.get('tickerIds', [])))
-            if previous.get('lineup', {}).get('finished') or not game['result']:
-                if 'lineup' in previous:
-                    game['lineup'] = previous['lineup']
+            if previous.get('lineup'):
+                game['lineup'] = previous['lineup']
     for team_id, team in teams.items():
         finished = [g for g in games if g['result'] and team_id in (g['home'], g['away'])]
         wins = sum(g['result'][int(g['away'] == team_id)] == 3 for g in finished)
@@ -307,7 +306,12 @@ def apply_ticker(leagues, feed, stamp):
                 game['liveStatus'] = 'SAMS meldete ' + ('Spielende' if state.get('finished') else 'Spielbeginn')
                 game['liveChecked'] = stamp
             field = extract_lineup(state, stamp)
-            if field and (field['finished'] or not game.get('lineup', {}).get('finished')):
+            previous = game.get('lineup', {})
+            if field and (field['finished'] or not previous.get('finished')) and (
+                field['finished'] and not previous.get('finished')
+                or not previous.get('at')
+                or datetime.fromisoformat(field['at']) >= datetime.fromisoformat(previous['at'])
+            ):
                 game['lineup'] = field
                 matches += 1
     print(f'Public VBL ticker: {matches} confirmed lineups')

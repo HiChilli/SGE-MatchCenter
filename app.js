@@ -1,4 +1,4 @@
-import { airDistance, findFixture, newestSnapshots, parseTickerLink, teamSchedule } from './match-data.js';
+import { airDistance, findFixture, newestSnapshots, parseTickerLink, previousTeamLineups, teamSchedule } from './match-data.js';
 
 const el = id => document.getElementById(id);
 const read = (key, fallback = null) => {
@@ -167,13 +167,19 @@ function distanceLabel(team, venue, cell, capturedSelection) {
   }).catch(() => {}).then(() => new Promise(resolve => setTimeout(resolve, 1200)));
 }
 
-function renderField(teams = [], field) {
+function renderField(teams = [], field, previous = []) {
   el('fieldSource').textContent = field
     ? `${field.finished ? 'Historische Aufstellung' : 'Gesicherte Aufstellung'} · SAMS Score · ${formatter.format(new Date(field.at))}`
-    : 'Keine bestätigte Aufstellung verfügbar.';
+    : previous.some(Boolean)
+      ? 'Für dieses Spiel steht die Aufstellung noch aus. Gezeigt werden bestätigte Aufstellungen aus früheren Spielen.'
+      : 'Keine bestätigte Aufstellung verfügbar.';
   for (const [i, side] of ['home', 'away'].entries()) {
-    const squad = field?.teams?.[i];
+    const archive = previous[i];
+    const squad = field?.teams?.[i] || archive?.squad;
     el(side + 'Name').textContent = [teams[i]?.name || (i ? 'Gast' : 'Heim'), squad?.staff?.join(' / ')].filter(Boolean).join(' · ');
+    if (archive) {
+      el(side + 'Name').textContent += ` · ${dateLabel(archive.date)} gegen ${archive.opponent}`;
+    }
     for (const [part, players] of [['Court', squad?.court || Array(6).fill(null)], ['Bench', squad?.bench || []]]) {
       const target = el(side + part);
       target.replaceChildren();
@@ -184,7 +190,7 @@ function renderField(teams = [], field) {
         const number = document.createElement('span');
         number.className = 'number';
         number.textContent = player?.number || '–';
-        card.append(number, player ? `${player.name}${player.libero ? ' (L)' : ''}${player.server ? ' · Aufschlag' : ''}` : '');
+        card.append(number, player ? `${player.name}${player.libero ? ' (L)' : ''}${player.server && !archive ? ' · Aufschlag' : ''}` : '');
         target.append(card);
       }
     }
@@ -214,7 +220,7 @@ function render() {
   const { league, game } = found;
   const ids = [game.home, game.away];
   const teams = ids.map(id => league.teams[id]);
-  renderField(teams, game.lineup);
+  renderField(teams, game.lineup, game.lineup ? [] : previousTeamLineups(league, game));
   const status = game.result ? `Beendet · ${game.result.join(':')}` : game.liveStatus ? `${game.liveStatus} (${formatter.format(new Date(game.liveChecked))} Uhr)`
       : game.date && game.date > new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Berlin' }).format(new Date()).replace(' ', 'T')
         ? 'Angesetzt' : 'Kein offizielles Endergebnis';
