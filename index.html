@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SGE MatchCenter</title>
+  <title>Match Center</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <header>
-    <small>SG ERFURT ELECTRONIC · DAMEN 1</small>
-    <h1>MatchCenter</h1>
+    <h1>Match Center</h1>
+    <time id="todayDate" class="muted" hidden></time>
     <button id="changeGame" hidden>Spiel wechseln</button>
   </header>
   <div id="start" class="start">
@@ -19,7 +19,7 @@
       <form id="startForm">
         <label for="startInput">Offizieller Ticker-Spiellink</label>
         <input id="startInput" type="url" required placeholder="https://www.vbl-ticker.de/detail/…" spellcheck="false" autocapitalize="off">
-        <button>MatchCenter öffnen</button>
+        <button>Match Center öffnen</button>
       </form>
       <p id="startError" role="status"></p>
       <details>

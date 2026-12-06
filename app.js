@@ -9,6 +9,7 @@ const save = (key, value) => {
 };
 const formatter = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin' });
 const berlinDay = new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeZone: 'Europe/Berlin' });
+const headerDate = new Intl.DateTimeFormat('de-DE', { dateStyle: 'full', timeZone: 'Europe/Berlin' });
 const dateLabel = value => value ? `${value.slice(8, 10)}.${value.slice(5, 7)}.${value.slice(0, 4)} · ${value.slice(11)} Uhr` : 'Termin offen';
 const stored = 'sge-league-v2';
 let snapshot = newestSnapshots([read(stored)]);
@@ -46,7 +47,12 @@ function updateFixtureList() {
   const select = el('fixture');
   const previous = select.value;
   select.replaceChildren(new Option('Offizielle Begegnung wählen', ''));
-  const today = berlinDay.format(new Date());
+  const now = new Date();
+  const today = berlinDay.format(now);
+  const label = el('todayDate');
+  label.dateTime = today;
+  label.textContent = headerDate.format(now);
+  label.hidden = false;
   const fixtures = Object.values(snapshot.leagues).flatMap(league => league.games.map(game => ({ league, game })));
   const byDate = (a, b) => a.game.date.localeCompare(b.game.date);
   const groups = [
