@@ -61,7 +61,7 @@ if __name__=='__main__':
   o=old.get(g['number'],{})
   if not g['venue'] and all(g[k]==o.get(k) for k in ('date','home','away')):
    g['venue']=o.get('venue','')
-   if all(g[k]==o.get(k) for k in ('date','home','away')):
+  if all(g[k]==o.get(k) for k in ('date','home','away')):
    g['ticker_ids']=sorted(set(g['ticker_ids']+o.get('ticker_ids',[])))
  stamp=datetime.datetime.now(ZoneInfo('Europe/Berlin')).isoformat()
  def profile(item):
@@ -81,4 +81,4 @@ if __name__=='__main__':
   teams=dict(pool.map(profile,TEAMS.items()))
  data=dict(fetched=stamp,sources=[TABLE,SCHEDULE,TEAM_PAGE],standings=standings,games=games,teams=teams)
  Path('league-data.json').write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
- print(f'Validated {len(standings)} teams and {len(games)} matches')
+ print(f'Validated {len(standings)} teams and {len(games)} matches; {sum(bool(g.get("ticker_ids")) for g in games)} ticker IDs indexed')
