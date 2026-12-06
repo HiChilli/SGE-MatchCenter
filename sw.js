@@ -1,4 +1,4 @@
-const cacheName = 'sge-shell-v2';
+const cacheName = 'sge-shell-v3';
 const shell = ['./', './index.html', './style.css', './app.js', './match-data.js'];
 
 self.addEventListener('install', event => {
@@ -15,8 +15,9 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin
       || !shell.some(path => new URL(path, self.registration.scope).pathname === url.pathname)) return;
-  event.respondWith(fetch(event.request).catch(async () => {
+  event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    return (await cache.match(event.request, { ignoreSearch: true })) || Response.error();
-  }));
+    const saved = await cache.match(event.request, { ignoreSearch: true });
+    return saved || fetch(event.request);
+  })());
 });

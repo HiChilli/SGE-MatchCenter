@@ -105,11 +105,12 @@ function drawTable(teams, rows) {
 
 function distanceLabel(team, venue, cell, capturedSelection) {
   if (!team.point || !venue?.point) return;
-  const fallback = `ca. ${airDistance(team.point, venue.point)} km · Luftlinie (Vereins-PLZ → Spielstätte)`;
+  const from = team.pointBasis || 'Vereins-PLZ';
+  const fallback = `ca. ${airDistance(team.point, venue.point)} km · Luftlinie (${from} → Spielstätte)`;
   const coordinates = [team.point, venue.point].map(point => [...point].reverse().join(',')).join(';');
   const key = `sge-route-${coordinates}`;
   const cached = read(key);
-  const showRoad = km => { cell.textContent = `ca. ${km} km · Straße (Vereins-PLZ → Spielstätte)`; };
+  const showRoad = km => { cell.textContent = `ca. ${km} km · Straße (${from} → Spielstätte)`; };
   cell.textContent = fallback;
   if (cached && Date.now() - cached.at < 30 * 86400000) {
     showRoad(cached.km);

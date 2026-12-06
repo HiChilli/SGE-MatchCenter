@@ -141,6 +141,17 @@ def profile(base, team_id, team, old, stamp):
         return {**old, **team, 'source': source, 'contact': contact}
 
 
+def fixture_location(game):
+    try:
+        page = tree(game['source'])
+        links = page.xpath('//*[contains(@class,"matchInformationHeader")]//a[contains(@href,"locationDetails.xhtml")]/@href')
+        if len(links) == 1:
+            return urljoin(ORIGIN, links[0])
+    except OSError as error:
+        print(f'{game["source"]}: Spielstätte konnte nicht abgerufen werden: {error}')
+    return None
+
+
 def location(url):
     try:
         doc = tree(url)
@@ -195,8 +206,11 @@ def collect(division, old, stamp):
         if (len(finished), wins) != (team['played'], team['wins']):
             raise ValueError(f'Standings and results disagree for {team["name"]}')
     locations = old.get('locations', {})
-    urls = sorted({game['venueSource'] for game in games if game['venueSource'] and not locations.get(game['venueSource'])})
     with ThreadPoolExecutor(max_workers=5) as pool:
+        missing_venues = [game for game in games if game['venue'] and not game['venueSource']]
+        for game, url in zip(missing_venues, pool.map(fixture_location, missing_venues)):
+            game['venueSource'] = url
+        urls = sorted({game['venueSource'] for game in games if game['venueSource'] and not locations.get(game['venueSource'])})
         profile_jobs = {key: pool.submit(profile, base, key, team, old.get('teams', {}).get(key, {}), stamp)
                         for key, team in teams.items()}
         locations = {**locations, **{url: value for url, value in zip(urls, pool.map(location, urls)) if value}}
@@ -209,7 +223,8 @@ def add_points(leagues, previous):
     def contact_key(team):
         return team.get('postal'), team.get('city')
 
-    known = {contact_key(team): team['point'] for league in previous.values() for team in league['teams'].values()
+    known = {contact_key(team): (team['point'], team.get('pointBasis', 'Vereins-PLZ'))
+             for league in previous.values() for team in league['teams'].values()
              if all(contact_key(team)) and team.get('point')}
     teams = [team for league in leagues.values() for team in league['teams'].values() if all(contact_key(team))]
     missing = {contact_key(team) for team in teams} - known.keys()
@@ -226,13 +241,28 @@ def add_points(leagues, previous):
                                 candidates.setdefault(key, set()).add((float(row[9]), float(row[10])))
             for key, points in candidates.items():
                 if len(points) == 1:
-                    known[key] = list(next(iter(points)))
+                    known[key] = (list(next(iter(points))), 'Vereins-PLZ')
         except (OSError, ValueError) as error:
             print(f'GeoNames: {error}')
+    unmatched = {key[1] for key in missing - known.keys()}
+    if unmatched:
+        try:
+            candidates = {}
+            with ZipFile(io.BytesIO(response_bytes('https://download.geonames.org/export/dump/DE.zip'))) as archive:
+                with archive.open('DE.txt') as source:
+                    for raw in source:
+                        row = raw.decode('utf-8').split('\t')
+                        if row[2] in unmatched and row[6] == 'P' and row[7] in ('PPL', 'PPLA', 'PPLA2', 'PPLA3', 'PPLC'):
+                            candidates.setdefault(row[2], []).append([float(row[4]), float(row[5])])
+            for key in missing - known.keys():
+                places = candidates.get(key[1], [])
+                if len(places) == 1:
+                    known[key] = (places[0], 'Ortsmitte')
+        except (OSError, ValueError) as error:
+            print(f'GeoNames Orte: {error}')
     for team in teams:
-        team.pop('point', None)
         if contact_key(team) in known:
-            team['point'] = known[contact_key(team)]
+            team['point'], team['pointBasis'] = known[contact_key(team)]
 
 
 def apply_ticker(leagues, feed, stamp):

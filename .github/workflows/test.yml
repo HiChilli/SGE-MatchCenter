@@ -23,3 +23,5 @@ jobs:
       - run: npm test
       - run: python -m playwright install --with-deps chromium webkit
       - run: python tests/browser_check.py
+      - name: Verify the official refresh without publishing
+        run: python scripts/update_league.py --ticker
