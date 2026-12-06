@@ -1,3 +1,4 @@
+import { teamBriefing } from './team-briefing.js';
 import { airDistance, findFixture, newestSnapshots, parseTickerLink, previousTeamLineups, teamSchedule } from './match-data.js';
 
 const el = id => document.getElementById(id);
@@ -117,6 +118,15 @@ function listCell(cell, values) {
     if (typeof value === 'string') item.textContent = value;
     else {
       item.textContent = value.label;
+      if (value.url) {
+        const source = document.createElement('a');
+        source.href = value.url;
+        source.target = '_blank';
+        source.rel = 'noopener noreferrer';
+        source.textContent = 'Quelle ↗';
+        source.setAttribute('aria-label', `Quelle zu ${value.label}`);
+        item.append(' ', source);
+      }
       if (value.result) {
         const score = document.createElement('strong');
         score.className = value.won ? 'formWin' : 'formLoss';
@@ -312,10 +322,17 @@ function render() {
   const heading = document.createElement('h3');
   heading.textContent = 'Gesprächsstoff';
   el('facts').append(heading);
+  const dossier = ids.map(id => teamBriefing[league.season]?.[id]);
+  const cutoff = [game.date?.slice(0, 10), berlinDay.format(new Date())].filter(Boolean).sort()[0];
   drawTable(teams, [
     ['Verein', ...teams.map(team => team.club)],
     ['MVP-Spitze (laufende Saison)', ...teams.map(team => team.mvp?.length ? team.mvp : null)],
     ['Größte im veröffentlichten Kader', ...teams.map(team => team.tallest?.length ? team.tallest : null)],
+    ['Erster Zweitliga-Aufstieg oder Einstieg', ...dossier.map(entry => entry?.promotion ? [entry.promotion] : null)],
+    ['Belegte Einsätze in höheren Ligen', ...dossier.map(entry => {
+      const appearances = entry?.higherLeague?.filter(item => item.date < cutoff);
+      return appearances?.length ? appearances : null;
+    })],
     ['Frühester Eintrag im Zweitliga-Archiv', ...teams.map(team => team.history?.at(-1)?.title)],
     ['Zweitliga-Abschlussplätze im Archiv', ...teams.map(team => team.history?.length
       ? team.history.map(item => `${item.title} · Platz ${item.rank}`) : null)],

@@ -142,6 +142,10 @@ def check(browser, url, snapshot):
     page.locator('#notes').fill('Bonn-Notiz')
     open_match(page, STUTTGART)
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4646')
+    for text in ['Erster Zweitliga-Aufstieg oder Einstieg', '2026/27 · Erster Aufstieg',
+                 '2023/24 · Erste Zweitligasaison', 'Mia Anna Stauß', 'Zoe Neboh']:
+        expect(page.locator('#facts')).to_contain_text(text)
+    expect(page.locator('#facts a').filter(has_text='Quelle').nth(3)).to_have_attribute('href', 'https://distributor.sams-score.de/scoresheet/pdf/06a1bb81-4f04-434e-836b-ee01b2e39283/2007')
     stuttgart = next(game for game in snapshot['leagues']['sued']['games'] if game['number'] == '4646')
     if not stuttgart['result'] and not stuttgart.get('lineup'):
         expect(page.locator('#fieldSource')).to_contain_text('früheren Spielen')
