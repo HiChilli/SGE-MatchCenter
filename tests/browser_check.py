@@ -3,8 +3,9 @@ import argparse
 import functools
 import http.server
 import json
+import socket
 from pathlib import Path
-from threading import Thread
+from threading import Event, Thread
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -12,6 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 FREISEN = '620ad730-62b1-4037-a777-732874ef9023'
 BONN = '41bdd8e5-f151-4307-bd2f-ec09522bde59'
 STUTTGART = '5be0d945-4378-44d9-a39b-cbd7d7447bc1'
+UNREACHABLE = Event()
+
+
+class TestServerHandler(http.server.SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if UNREACHABLE.is_set():
+            self.connection.shutdown(socket.SHUT_RDWR)
+            self.close_connection = True
+        else:
+            super().do_GET()
 
 
 def open_match(page, uuid):
@@ -95,12 +106,24 @@ def check(browser, url, snapshot):
     page.evaluate('navigator.serviceWorker.ready')
     page.reload()
     page.wait_for_function('navigator.serviceWorker.controller !== null')
-    context.set_offline(True)
-    page.reload()
-    open_match(page, BONN)
-    expect(page.locator('#notes')).to_have_value('Bonn-Notiz')
-    expect(page.locator('#matchTitle')).to_have_text('USC Münster II – SSF Bonn')
-    context.set_offline(False)
+    if browser.browser_type.name == 'webkit':
+        # Playwright WebKit's offline option fails navigation before the service
+        # worker runs on Linux. Drop origin connections to exercise the cached shell.
+        UNREACHABLE.set()
+        try:
+            page.goto(url + '?source-unreachable')
+            open_match(page, BONN)
+            expect(page.locator('#notes')).to_have_value('Bonn-Notiz')
+            expect(page.locator('#matchTitle')).to_have_text('USC Münster II – SSF Bonn')
+        finally:
+            UNREACHABLE.clear()
+    else:
+        context.set_offline(True)
+        page.reload()
+        open_match(page, BONN)
+        expect(page.locator('#notes')).to_have_value('Bonn-Notiz')
+        expect(page.locator('#matchTitle')).to_have_text('USC Münster II – SSF Bonn')
+        context.set_offline(False)
     old = json.loads(json.dumps(snapshot))
     old['leagues']['sued']['fetched'] = '2000-01-01T10:00:00Z'
     old['leagues']['sued']['teams'][next(iter(old['leagues']['sued']['teams']))]['name'] = 'Veraltetes Team'
@@ -116,7 +139,7 @@ if __name__ == '__main__':
     parser.add_argument('--browser', choices=['chromium', 'webkit'], action='append')
     args = parser.parse_args()
     data = json.loads((ROOT / 'league-data.json').read_text())
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
+    handler = functools.partial(TestServerHandler, directory=ROOT)
     with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         with sync_playwright() as pw:
