@@ -1,5 +1,5 @@
 import { teamBriefing } from './team-briefing.js';
-import { airDistance, confirmedHigherAppearances, findFixture, newestSnapshots, parseTickerLink, previousTeamLineups, teamSchedule } from './match-data.js';
+import { airDistance, confirmedHigherAppearances, findFixture, newestSnapshots, parseMatchLink, previousTeamLineups, teamSchedule } from './match-data.js';
 
 const el = id => document.getElementById(id);
 const read = (key, fallback = null) => {
@@ -310,7 +310,9 @@ function render() {
     renderField();
     el('matchTitle').textContent = 'Kommentatoren-Briefing';
     el('matchInfo').textContent = Object.keys(snapshot.leagues).length
-      ? 'Für diese Ticker-ID ist keine eindeutige offizielle Zuordnung verfügbar. Der offizielle Spielplan steht unter „Spiel wechseln“ bereit.'
+      ? selection.videoId
+        ? 'Dieser YouTube-Stream ist noch keiner Begegnung eindeutig zugeordnet. Unter „Spiel wechseln“ kannst du das Spiel im offiziellen Spielplan auswählen.'
+        : 'Für diese Ticker-ID ist keine eindeutige offizielle Zuordnung verfügbar. Der offizielle Spielplan steht unter „Spiel wechseln“ bereit.'
       : 'Der offizielle Spielplan ist derzeit nicht verfügbar.';
     return;
   }
@@ -460,7 +462,7 @@ function open(value) {
 el('startForm').onsubmit = event => {
   event.preventDefault();
   try {
-    open(parseTickerLink(el('startInput').value));
+    open(parseMatchLink(el('startInput').value));
     el('startError').textContent = '';
   } catch (error) {
     el('startError').textContent = error.message;

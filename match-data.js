@@ -14,6 +14,20 @@ export function parseTickerLink(value) {
   return { id: id.toLowerCase(), region, url: url.href };
 }
 
+export function parseMatchLink(value) {
+  const url = new URL(value.trim());
+  const youtube = ['www.youtube.com', 'youtube.com', 'm.youtube.com', 'youtu.be'];
+  if (!youtube.includes(url.hostname)) return parseTickerLink(value);
+  const videoId = url.hostname === 'youtu.be'
+    ? url.pathname.match(/^\/([^/]+)\/?$/)?.[1]
+    : url.pathname === '/watch' ? url.searchParams.get('v')
+      : url.pathname.match(/^\/live\/([^/]+)\/?$/)?.[1];
+  if (url.origin !== `https://${url.hostname}` || url.username || url.password || !/^[A-Za-z0-9_-]{11}$/.test(videoId || '')) {
+    throw new Error('Bitte einen direkten HTTPS-Link zum YouTube-Video oder Livestream eingeben.');
+  }
+  return { videoId };
+}
+
 export function validLeague(data) {
   return data && Number.isFinite(Date.parse(data.fetched)) && typeof data.season === 'string'
     && data.teams && Array.isArray(data.games) && data.games.length > 0
@@ -38,7 +52,10 @@ export function findFixture(snapshot, selection) {
   const matches = [];
   for (const league of Object.values(snapshot.leagues)) {
     for (const game of league.games) {
-      if (selection.id ? selection.region === 'vbl' && game.tickerIds.includes(selection.id) : game.id === selection.fixture) {
+      const matched = selection.videoId ? game.youtube?.id === selection.videoId
+        : selection.id ? selection.region === 'vbl' && game.tickerIds.includes(selection.id)
+          : game.id === selection.fixture;
+      if (matched) {
         matches.push({ league, game });
       }
     }

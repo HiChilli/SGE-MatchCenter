@@ -66,3 +66,20 @@ test('previous starting lineups belong to each team and precede the selected fix
   assert.ok(earlier[0].date < game.date);
   assert.deepEqual(previousTeamLineups(league, { ...game, result: [3, 0] }), []);
 });
+
+test('Dyn YouTube watch, share and live links resolve by video ID', async () => {
+  const { parseMatchLink } = await import('../match-data.js');
+  const id = 'TWeuNpsaL7s';
+  for (const address of [
+    `https://www.youtube.com/watch?v=${id}&t=99`,
+    `https://youtu.be/${id}?si=share`,
+    `https://www.youtube.com/live/${id}`,
+  ]) {
+    const selection = parseMatchLink(address);
+    assert.deepEqual(selection, { videoId: id });
+    assert.equal(findFixture(snapshot, selection)?.game.number, '4175');
+  }
+  assert.equal(findFixture(snapshot, parseMatchLink('https://youtu.be/00000000000')), null);
+  assert.throws(() => parseMatchLink('https://www.youtube.com/@dynvolleyball'));
+  assert.throws(() => parseMatchLink(`https://youtu.be.example.com/${id}`));
+});

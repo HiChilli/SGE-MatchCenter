@@ -3,6 +3,7 @@ import argparse
 import functools
 import http.server
 import json
+import re
 import socket
 from pathlib import Path
 from threading import Event, Thread
@@ -108,6 +109,14 @@ def check(browser, url, snapshot):
         group = groups.nth(index)
         assert group.get_attribute('label') == label
         assert [dates[value] for value in group.locator('option').evaluate_all('(options) => options.map(o => o.value)')] == values
+    page.locator('#start details summary').click()
+    for url, number in [('https://youtu.be/TWeuNpsaL7s', '4175'),
+                        ('https://www.youtube.com/live/_5rl0EwCoak', '4646')]:
+        page.locator('#startInput').fill(url)
+        page.locator('#startForm button').click()
+        expect(page.locator('#matchInfo')).to_contain_text(f'Spiel {number}')
+        expect(page.locator('#fieldTicker')).to_have_attribute('href', re.compile(r'^https://www\.vbl-ticker\.de/detail/'))
+        page.locator('#changeGame').click()
     open_match(page, FREISEN)
     expect(page.locator('#matchTitle')).to_have_text('SG Erfurt electronic – SSC Freisen')
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4543')
