@@ -1,269 +1,66 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SGE MatchCenter</title><style>
-body.focus main{grid-template-columns:1fr}body.focus main>div:nth-child(2){display:none}body.focus .ticker{position:static;max-height:none;overflow:visible}body.focus iframe{height:82vh}.tickerTools{display:flex;flex-wrap:wrap;gap:6px}.tickerTools button{min-height:44px}
-
-*{box-sizing:border-box}body{margin:0;background:#101b2c;color:#e8eff9;font:16px system-ui}header{padding:18px;background:#163b68}h1,h2,h3,p{margin:0 0 12px}small{color:#b9c9de}main{display:grid;grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);gap:14px;padding:14px}section{background:#1b2b42;border:1px solid #354760;border-radius:12px;padding:14px;margin-bottom:12px}a{color:#a7d6ff}button,input,textarea,select{font:inherit;border:1px solid #56718e;border-radius:8px;padding:10px;background:#122137;color:white}button{background:#28598b;cursor:pointer}input,textarea{width:100%}textarea{min-height:100px}select{width:100%;margin-bottom:6px}button{margin:4px 0}.teams>div{min-width:0}#events{max-height:160px;overflow:auto;font-size:13px}label{display:block;margin:10px 0 5px}iframe{width:100%;height:430px;border:0;background:white;border-radius:8px}.ticker{position:sticky;top:8px;align-self:start}.teams{display:grid;grid-template-columns:1fr 1fr;gap:8px}.court{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#a85e35;padding:9px;border:2px solid white;border-radius:5px}.court div{text-align:center;background:#182c45;border-radius:5px;padding:7px;min-height:58px;overflow-wrap:anywhere}.muted{color:#b9c9de;font-size:13px}.score{font-size:30px;font-weight:bold}.links{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.links a{padding:9px;border:1px solid #56718e;border-radius:8px}summary{cursor:pointer;padding:7px} @media(max-width:650px){main{grid-template-columns:1fr}.ticker{position:static}iframe{height:360px}.teams{grid-template-columns:1fr}} .livecourt{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.livecourt div{padding:9px;background:#122137;border-radius:6px;overflow-wrap:anywhere}#liveState{padding:8px;border:1px solid #56718e;border-radius:8px}#liveScore{font-size:30px;font-weight:bold} @media(min-width:651px){iframe{height:40vh;min-height:240px}.ticker{max-height:calc(100vh - 16px);overflow:auto}}
-</style><style>
-main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.fieldPanel{background:#fff;color:#163451;padding:12px;border-radius:12px;align-self:start}.fieldPanel h2{font-size:19px}.fieldPanel .muted{color:#53677a}.fieldPanel .teamBand{background:#adc2d1;text-align:center;padding:8px;font-weight:700}.fieldPanel .coach{padding:9px 0;font-size:13px}.fieldPanel .players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 4px}.fieldPanel .benchPlayers{grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:8px}.fieldPanel .player{text-align:center;font-size:13px;overflow-wrap:anywhere;min-width:0}.fieldPanel .avatar{margin:0 auto 6px;width:48px;height:48px;border-radius:50%;background:#edf3f8;color:#163451;display:grid;place-items:center;font-size:21px;font-weight:bold}.fieldPanel .courtFrame{padding:12px;background:#dce1e7}.fieldPanel .half{border:2px solid white;padding:12px 4px;min-height:220px;align-content:space-around}.fieldPanel .half+.half{border-top:0}.fieldPanel .benchPlayers .avatar{width:34px;height:34px;font-size:15px}.fieldPanel .role{font-weight:bold;font-size:12px}.fieldPanel .serve{color:#163451;font-weight:bold}.fieldPanel [hidden]{display:none!important} @media(max-width:650px){main{grid-template-columns:1fr}}body.focus main{grid-template-columns:1fr}
-</style>
-<style>
-[hidden]{display:none!important}.ticker table{width:100%;border-collapse:collapse;table-layout:fixed;margin:8px 0 18px;font-size:14px}.ticker th,.ticker td{padding:9px 5px;border-bottom:1px solid #354760;vertical-align:top;overflow-wrap:anywhere}.ticker th{color:#b9c9de;text-align:left}.ticker td:first-child{color:#b9c9de}.ticker h3{margin-top:16px;font-size:16px}.ticker #notes{min-height:180px}.ticker #briefEditor input{margin-bottom:5px}.ticker #briefEditor textarea{min-height:60px}.ticker #briefEditor .editrow{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ticker #briefEditor label{font-size:13px}.ticker #opponentFacts p,.ticker #talkFacts p{margin:6px 0 12px}.ticker #briefSource{line-height:1.4}
-body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}header{flex:none;padding:8px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}header h1{font-size:20px;margin:0}header>div{display:none}header small{font-size:11px}main{flex:1;min-height:0;overflow:hidden;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:8px;gap:8px}.ticker{position:static;align-self:stretch;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}.fieldPanel{align-self:stretch;min-height:0;overflow:hidden;margin:0;padding:8px;display:flex;flex-direction:column}.fieldPanel h2{font-size:15px;margin:0 0 3px}.fieldPanel>p{margin:0 0 4px;font-size:11px}.fieldPanel #fieldDisplay{flex:1;min-height:0;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto auto auto;gap:2px}.fieldPanel .teamBand{padding:3px;font-size:12px}.fieldPanel .coach{padding:2px;font-size:11px}.fieldPanel .players{gap:3px;padding:3px}.fieldPanel .benchPlayers{grid-template-columns:repeat(4,minmax(0,1fr))}.fieldPanel .player{font-size:clamp(8px,1.45vh,13px);line-height:1.13}.fieldPanel .avatar{width:clamp(20px,4.2vh,42px);height:clamp(20px,4.2vh,42px);font-size:clamp(12px,2.4vh,20px);margin-bottom:2px}.fieldPanel .benchPlayers .avatar{width:clamp(15px,2.8vh,28px);height:clamp(15px,2.8vh,28px);font-size:clamp(10px,1.7vh,15px)}.fieldPanel .role,.fieldPanel .serve{font-size:clamp(8px,1.2vh,11px)}.fieldPanel .courtFrame{min-height:0;padding:5px;display:grid;grid-template-rows:1fr 1fr}.fieldPanel .half{min-height:0;align-content:space-evenly;grid-template-rows:1fr 1fr;align-items:center}.fieldPanel .half .player{align-self:center}.startScreen{flex:1;display:grid;place-items:center;padding:16px;overflow:auto}.startBox{width:min(100%,520px);padding:24px}.startBox button{width:100%}body:not(.gameOpen) main,body:not(.gameOpen) #changeGame,body.gameOpen .startScreen{display:none!important}.technical{margin-bottom:8px}#opponentInfo p{margin:6px 0}#focus{display:none}body.focus main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}body.focus main>div:nth-child(2){display:block} @media(max-width:600px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,32%)}.fieldPanel .benchPlayers{grid-template-columns:repeat(8,minmax(0,1fr))}.fieldPanel .benchPlayers .player{font-size:8px}.fieldPanel .half .avatar{width:20px;height:20px;font-size:12px}.fieldPanel .coach,.fieldPanel .teamBand{font-size:10px;padding:2px}.fieldPanel .half .player{font-size:9px}.fieldPanel .courtFrame{padding:2px}.fieldPanel .role,.fieldPanel .serve{font-size:8px}} 
-</style><header><small>SG ERFURT ELECTRONIC · DAMEN 1</small><h1>MatchCenter</h1><small>Persönliches Kommentatorenpult · v0.22 · Ticker-ID-Zuordnung · Ohne API-Key</small><div style="margin-top:8px;font-size:13px">Inoffizielles Kommentatorenwerkzeug · Live-Daten experimentell · Aufstellungen ohne bestätigten Datenfeed manuell.</div><button id="changeGame">Spiel wechseln</button></header><div class="startScreen"><section class="startBox"><h2>Spiel auswählen</h2><p>Wähle die Begegnung aus dem VBL-Spielplan, auch wenn SAMS Score nicht erreichbar ist. Ein Ticker-Link ist optional.</p><form id="startForm"><label for="startInput">Spiel-Link oder Spiel-ID</label><input id="startInput" required placeholder="https://www.vbl-ticker.de/detail/… oder UUID" autocomplete="off"><label for="startRegion">Portal bei Eingabe einer ID</label><select id="startRegion"><option value="vbl">VBL</option><option value="dvv">DVV</option></select><button type="submit">Spiel öffnen</button></form><p id="startError" role="alert"></p><p id="startData" class="muted" role="status"></p><label for="officialFixture">VBL-Spielplan · ohne SAMS</label><select id="officialFixture"><option value="">Spielplan wird geladen …</option></select><button id="openOfficial" disabled>Begegnung öffnen</button><button id="startFreisen">Archiv: Erfurt – Freisen · 05.12.2026</button></section></div><main><section class="fieldPanel" id="fieldPanel"><h2>Spielaufstellung</h2><p><a id="exactOriginal" href="https://www.vbl-ticker.de/detail/620ad730-62b1-4037-a777-732874ef9023" target="_blank" rel="noopener" style="color:#163451">Original-Spielansicht öffnen ↗</a></p><p class="muted" id="fieldSource">Bitte ein Spiel auswählen.</p><div id="fieldDisplay" hidden><div id="fieldHomeBench" class="players benchPlayers"></div><div class="coach" id="fieldHomeCoach"></div><div class="teamBand" id="fieldHomeName"></div><div class="courtFrame"><div id="fieldHomeCourt" class="players half"></div><div id="fieldAwayCourt" class="players half"></div></div><div class="teamBand" id="fieldAwayName"></div><div class="coach" id="fieldAwayCoach"></div><div id="fieldAwayBench" class="players benchPlayers"></div></div></section><div class="ticker"><section id="opponentInfo"><h2 id="opponentTitle">Spielinformationen</h2><div id="opponentFacts"></div><h3>Heim vs. Gast</h3><div id="compareTable"></div><h3>Letzte fünf Spiele</h3><div id="formTable"></div><p id="officialStatus" class="muted" role="status">Offizielle Daten noch nicht geladen.</p><button id="refreshOfficial">VBL-Daten aktualisieren</button><div id="linkFixture" hidden><label for="linkedFixture">Ticker-ID der Begegnung im VBL-Spielplan zuordnen</label><select id="linkedFixture"></select><button id="linkOfficial">Begegnung zuordnen</button></div><div class="links"><a href="https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/tabellespielplan/tabelle.xhtml" target="_blank" rel="noopener">VBL-Tabelle ↗</a><a href="https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/tabellespielplan/spielplan.xhtml?playingScheduleMode=full" target="_blank" rel="noopener">VBL-Spielplan ↗</a></div><div id="profileLinks" class="links"></div><h3>Gesprächsstoff</h3><div id="talkFacts"></div><p class="muted" id="briefSource"></p><details><summary>Briefing ergänzen / korrigieren</summary><p class="muted">Nur bestätigte Informationen eintragen. Angaben werden pro Spiel-ID lokal gespeichert.</p><div id="briefEditor"></div><button id="saveBrief">Briefing speichern</button></details></section><section id="samsPanel" hidden><h2>SAMS Live · direkter Datenempfang</h2><p id="samsStatus" role="status">Verbindung noch nicht aufgebaut</p><details class="technical"><summary>Spielauswahl & Verbindung</summary><label for="gameFilter">Gewünschtes Spiel (Gegner oder Mannschaft)</label><input id="gameFilter" placeholder="z. B. Stuttgart"><label for="gameDate">Spieldatum (optional)</label><input id="gameDate" type="date"><button id="gameApply">Spiel suchen</button><label for="directMatch">Original-Spiel-Link</label><input id="directMatch" type="text" placeholder="https://www.vbl-ticker.de/detail/…"><button id="directApply">Genau dieses Spiel laden</button><button id="archiveFreisen">05.12.2026 · SSC Freisen</button><div id="archiveResult" hidden><h3>Spielarchiv</h3><p id="archiveTitle"></p><div id="archiveLinks" class="links"></div><p class="muted">Historische Ergebnisse über verlinkte Quellen; Aufstellung und Wechsel nur bei vorhandenen SAMS-Daten.</p></div><p id="gameHint" class="muted">Nur die ausgewählte Begegnung wird angezeigt.</p><label for="samsRegion">Wettbewerbsportal</label><select id="samsRegion"><option value="vbl">VBL</option><option value="dvv">DVV</option></select><button id="samsConnect">Verbinden / neu verbinden</button><button id="samsStop">Trennen</button><label for="samsMatch">SGE-Begegnung</label><select id="samsMatch"><option value="">Noch keine Daten</option></select></details><h3 id="samsNames">SG Erfurt electronic</h3><div class="score" id="samsPoints">— : —</div><p id="samsSets">Sätze: —</p><p id="samsTime" class="muted">Keine bestätigten Daten</p><h3>Live-Spielerwechsel</h3><p class="muted">Keine bestätigten Wechseldaten. Sobald echte Spieldaten vorliegen, bitte unter Diagnose exportieren. Keine automatische Ableitung aus unbekannten Feldern.</p><details><summary>Empfangene Spieldaten zur Diagnose</summary><pre id="samsRaw" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto">Keine Daten</pre><button id="samsExport">Spieldaten exportieren (nur ausgewähltes Spiel)</button></details></section><section hidden><details><summary>Offizieller Liveticker</summary><p class="muted">Öffentlicher Originalticker ohne Anmeldung oder API-Key. Einbettung nicht verifiziert. Falls sie leer bleibt, Originalticker in einem zweiten Safari-Fenster öffnen.</p><div class="links"><a href="https://dvv.sams-ticker.de/" target="_blank" rel="noopener">DVV öffnen ↗</a><a href="https://www.vbl-ticker.de/" target="_blank" rel="noopener">VBL öffnen ↗</a></div><div class="tickerTools"><button id="focus" aria-pressed="false">Ticker groß anzeigen</button><button id="copyTicker">Spiel-Link kopieren</button></div><p id="tickerStatus" class="muted" role="status">Einbettung nicht überprüft. Im Ticker das gewünschte Spiel auswählen.</p><iframe id="frame" title="Offizieller Einzelspiel-Ticker" hidden></iframe><label for="url">Ticker-Adresse (auch für künftige Spiele)</label><input id="url" type="url" value="https://www.vbl-ticker.de/"><button id="load">Ticker laden / neu laden</button> <button id="vbl">VBL im Fenster</button> <button id="dvv">DVV im Fenster</button><p class="muted">Tipp: Das gewünschte Spiel im Originalticker separat öffnen, dessen vollständige Adresse aus Safari kopieren und hier einsetzen. Die Adresse bleibt lokal gespeichert. Die eigene Aufstellung wird nicht automatisch synchronisiert.</p></details></section><section id="oldSources" hidden><h3>Quellen</h3><div class="links"><a href="https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/tabellespielplan/spielplan.xhtml?playingScheduleMode=full" target="_blank" rel="noopener">Offizieller Spielplan</a><a href="https://volleyballtv.net/de/spiel/sg-erfurt-electronic-ssc-freisen-3cb17aa6f4c58c5d" target="_blank" rel="noopener">Spielinfo Freisen</a></div><div class="links"><a href="https://wordpress.erfurt-electronic.de/damen-i-tabelle-termine" target="_blank" rel="noopener">SGE Spielplan & Tabelle</a><a href="https://volleyballtv.net/de/spiel/sg-erfurt-electronic-ssc-freisen-3cb17aa6f4c58c5d" target="_blank" rel="noopener">Begegnung Freisen</a><a href="https://www.vbl-wiki.de/wiki/TV-Grafiken" target="_blank" rel="noopener">VBL Schnittstelle</a></div></section><div><section id="oldFixture" hidden><h2>Spieltag</h2><label>Datum / Gegner</label><input id="match" value="05.12.2026 · SSC Freisen"><p class="muted">Spielstätte der beiden voreingestellten Heimspiele: Sporthalle Pierre-de-Coubertin-Gymnasium. Spielzeiten gemäß VBL-Ankündigung.</p><label for="fixture">Spieltag auswählen</label><select id="fixture"><option value="">Individuell / weiteres Spiel</option><option value="freisen">05.12.2026 · SSC Freisen · 19:30</option><option value="stuttgart">06.12.2026 · Sparda BSP Stuttgart · 15:00</option></select><label>Gastmannschaft</label><input id="guest" value="SSC Freisen"><label>Manueller Spielstand (optional)</label><input id="score" placeholder="Satz und Punktestand"><p class="muted">Nicht mit dem offiziellen Ticker synchronisiert.</p></section><section id="oldHelp" hidden><h2>Live-Aufstellung & Spielerbank</h2><p>Die offizielle Live-Aufstellung im Originalticker verwenden, sofern dort verfügbar. Der direkte SAMS-Datenempfang für Spielstand und Satzstand wird oben versucht. Die automatische Übernahme der Aufstellung und Bank ist noch nicht verifiziert.</p><button id="openCurrent">Aktuellen Originalticker separat öffnen ↗</button><p class="muted">Auf dem iPad können Originalticker und MatchCenter in zwei Safari-Fenstern nebeneinander angezeigt werden. Die eigene Aufstellung unten ist ausdrücklich manuell.</p></section><section hidden><details><summary>Manuelle Aufstellung (Reserve)</summary><p class="muted">Manueller Modus: Kader erfassen, sechs Positionen auswählen. Die Bank wird aus dem Kader berechnet. Libero-Einsätze separat erfassen. Keine Live-Synchronisierung.</p><div class="teams" id="teams"></div><h3>Manuelles Ereignisprotokoll</h3><div id="events" aria-live="polite"></div><button id="undo">Letzte Aktion rückgängig</button> <button id="reset">Neues Spiel / Aufstellung zurücksetzen</button></details></section><section hidden><h2>Anmoderation / Gegnerporträt</h2><textarea id="brief">Willkommen aus Erfurt!
-Gast: SSC Freisen aus dem Nordosten des Saarlandes, Landkreis St. Wendel.
-Doppelspielwochenende am zweiten Advent.</textarea></section><section><h2>Eigene Kommentatorennotizen</h2><textarea id="notes" placeholder="Spielbeobachtungen, Aussprache, Gesprächsstoff …"></textarea><p id="status" class="muted">Lokale Speicherung, sofern vom Browser unterstützt.</p><button id="export">Notizen exportieren (JSON)</button><div hidden><label for="import">Gesicherten Spieltag importieren (JSON)</label><input id="import" type="file" accept=".json,application/json"></div></section></div></div></main><script>
-const $=id=>document.getElementById(id), pos=[4,3,2,5,6,1], sides=['home','away'];
-const fields=['match','guest','score','brief','notes','url'];
-for(const side of sides){const box=document.createElement('div');box.innerHTML=`<h3 id="${side}title">${side==='home'?'SGE':'Gast'}</h3><label>Spieltagskader (eine Spielerin je Zeile: Nummer Name)</label><textarea id="${side}roster" placeholder="Nr. Name"></textarea><div class="court" id="${side}court"></div><details open><summary>Aufstellung wählen</summary>${pos.map(p=>`<label for="${side}${p}">Position ${p}</label><select id="${side}${p}"></select>`).join('')}</details><button id="${side}rotate">↻ Rotation</button><label>Wechsel: Position</label><select id="${side}out">${pos.map(p=>`<option value="${p}">${p}</option>`).join('')}</select><label>Einwechselnde Spielerin</label><select id="${side}in"></select><button id="${side}swap">Wechsel bestätigen</button><label>Libero auf dem Feld (optional)</label><select id="${side}libero"></select><label>Libero ersetzt Position</label><select id="${side}lp"><option value="">—</option>${[1,6,5].map(p=>`<option>${p}</option>`).join('')}</select><h3>Bank / nicht auf dem Feld</h3><div id="${side}bench"></div><p class="muted" id="${side}warn"></p>`; $('teams').append(box);fields.push(side+'roster',...pos.map(p=>side+p),side+'libero',side+'lp')}
-let data={}, history=[], events=[];try{data=JSON.parse(localStorage.getItem('sge-match-v3')||localStorage.getItem('sge-match-v2')||'{}');events=Array.isArray(data.events)?data.events:[]}catch(e){}
-const roster=s=>[...new Set($(s+'roster').value.split(/\n/).map(x=>x.trim()).filter(Boolean))];
-function options(el,items,value){el.replaceChildren();for(const x of ['',...items]){const o=document.createElement('option');o.value=x;o.textContent=x||'—';el.append(o)}el.value=items.includes(value)?value:''}
-for(const id of fields){if($(id).tagName!=='SELECT'&&typeof data[id]==='string')$(id).value=data[id]}
-for(const s of sides){for(const p of pos)options($(s+p),roster(s),data[s+p]);options($(s+'libero'),roster(s),data[s+'libero']);$(s+'lp').value=data[s+'lp']||''}
-function snapshot(){return Object.fromEntries(fields.map(id=>[id,$(id).value]))}
-function record(msg){history.push({data:{...data},events:[...events]});events.unshift(new Date().toLocaleTimeString('de-DE')+' · '+msg);save()}
-function render(){for(const s of sides){const r=roster(s), seen=new Set();for(const p of pos){const el=$(s+p);if(seen.has(el.value))el.value='';if(el.value)seen.add(el.value)}const assigned=pos.map(p=>$(s+p).value).filter(Boolean);for(const p of pos){const el=$(s+p);options(el,r.filter(x=>x===el.value||!assigned.includes(x)),el.value)}const current=pos.map(p=>$(s+p).value);options($(s+'libero'),r.filter(x=>!current.includes(x)), $(s+'libero').value);const l=$(s+'libero').value, lp=$(s+'lp').value, active=!!(l&&lp&&$(s+lp).value);const on=pos.map(p=>active&&String(p)===lp?l:$(s+p).value).filter(Boolean);const bank=on.length===6?r.filter(x=>!on.includes(x)):[];options($(s+'in'),r.filter(x=>!current.includes(x)&&x!==l),$(s+'in').value);$(s+'court').replaceChildren();for(const p of pos){const d=document.createElement('div');d.textContent='P'+p+' · '+(active&&String(p)===lp?l+' (L)':$(s+p).value||'—');$(s+'court').append(d)}$(s+'bench').replaceChildren();if(!r.length)$(s+'bench').textContent='Kader fehlt';else if(on.length!==6)$(s+'bench').textContent='Noch nicht ermittelbar – sechs Positionen erforderlich';else for(const x of bank){const d=document.createElement('div');d.textContent=x;$(s+'bench').append(d)}$(s+'warn').textContent=on.length!==6?'Aufstellung unvollständig – Bank nicht verlässlich.':(l&&!active?'Libero-Position fehlt.':'Manuell gepflegt · nicht mit SAMS synchronisiert.')} $('awaytitle').textContent=$('guest').value||'Gast';$('events').replaceChildren();for(const e of events.slice(0,30)){const d=document.createElement('div');d.textContent=e;$('events').append(d)}}
-function save(){render();data={...snapshot(),events};try{localStorage.setItem('sge-match-v3',JSON.stringify(data));$('status').textContent='Lokal gespeichert.'}catch(e){$('status').textContent='Speicherung nicht verfügbar – bitte exportieren.'}}
-for(const id of fields)$(id).addEventListener('change',()=>save());for(const id of ['notes','brief','score'])$(id).addEventListener('input',save);
-for(const s of sides){$(s+'rotate').onclick=()=>{const v=[1,2,3,4,5,6].map(p=>$(s+p).value);if(v.some(x=>!x))return alert('Zuerst sechs Spielerinnen auswählen.');for(let p=1;p<=6;p++)options($(s+p),roster(s),v[p%6]);$(s+'libero').value='';$(s+'lp').value='';record(s+' Rotation · Libero bitte neu prüfen')};$(s+'swap').onclick=()=>{const p=$(s+'out').value,x=$(s+'in').value,old=$(s+p).value;if(!x||!old)return alert('Position und einwechselnde Spielerin auswählen.');if($(s+'lp').value===p&&$(s+'libero').value)return alert('Zuerst Libero-Einsatz prüfen.');options($(s+p),roster(s),x);record(s+' Wechsel: '+x+' für '+old)}}
-$('undo').onclick=()=>{const h=history.pop();if(!h)return;for(const id of fields){if($(id).tagName==='SELECT'&&id!=='homelp'&&id!=='awaylp')options($(id),roster(id.startsWith('home')?'home':'away'),h.data[id]);else $(id).value=h.data[id]||''}events=h.events;save()};$('reset').onclick=()=>{if(!confirm('Aufstellungen, Kader, Spielstand und Ereignisse löschen? Notizen bleiben erhalten.'))return;for(const s of sides){$(s+'roster').value='';for(const p of pos)$(s+p).value='';$(s+'libero').value='';$(s+'lp').value=''}$('score').value='';events=[];history=[];save()};
-function load(){try{const u=new URL($('url').value);if(u.protocol!=='https:'||!['dvv.sams-ticker.de','www.vbl-ticker.de','vbl-ticker.de'].includes(u.hostname))throw Error();const single=u.pathname!=='/'||!!u.search||!!u.hash;$('frame').hidden=!single;if(single)$('frame').src=u.href;else $('frame').removeAttribute('src');$('tickerStatus').textContent='Einzelspiel-Link erforderlich; allgemeine Tickerübersicht bleibt ausgeblendet. Einbettung bitte visuell prüfen.';save()}catch(e){alert('Bitte eine offizielle HTTPS-Ticker-Adresse verwenden.')}}$('load').onclick=load;$('export').onclick=()=>{save();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='SGE-Spieltag.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('vbl').onclick=()=>{$('url').value='https://www.vbl-ticker.de/';load()};$('dvv').onclick=()=>{$('url').value='https://dvv.sams-ticker.de/';load()};
-$('fixture').onchange=()=>{const f=$('fixture').value;if(!f)return;if(!confirm('Neuen Spieltag laden? Kader, Aufstellungen, Ereignisse und Notizen werden zurückgesetzt. Bitte vorher exportieren.')){$('fixture').value='';return}const freisen=f==='freisen';$('match').value=freisen?'05.12.2026 · SSC Freisen · 19:30':'06.12.2026 · Sparda BSP Stuttgart · 15:00';$('guest').value=freisen?'SSC Freisen':'Sparda BSP Stuttgart';$('brief').value=freisen?'Willkommen aus Erfurt!\nFreisen: Nordosten des Saarlandes, Landkreis St. Wendel.\nDoppelspielwochenende am zweiten Advent.':'Willkommen zum Nikolausspiel aus Erfurt!\nGegner: Nachwuchsteam Sparda BSP Stuttgart.';$('notes').value='';$('score').value='';for(const side of sides){$(side+'roster').value='';for(const p of pos)$(side+p).value='';$(side+'libero').value='';$(side+'lp').value=''}events=[];history=[];save()};
-$('import').onchange=async()=>{try{const file=$('import').files[0];if(!file)return;if(file.size>1000000)throw Error('Datei zu groß');const x=JSON.parse(await file.text());if(!x||typeof x!=='object'||typeof x.match!=='string')throw Error('Ungültiger Spieltag');if(!confirm('Aktuellen Spieltag durch Sicherung ersetzen?'))return;for(const id of fields)if($(id).tagName!=='SELECT')$(id).value=typeof x[id]==='string'?x[id]:'';for(const side of sides){for(const p of pos)options($(side+p),roster(side),x[side+p]);options($(side+'libero'),roster(side),x[side+'libero']);$(side+'lp').value=x[side+'lp']||''}events=Array.isArray(x.events)?x.events.filter(e=>typeof e==='string').slice(0,1000):[];history=[];save();load()}catch(e){alert('Import fehlgeschlagen: '+e.message)}finally{$('import').value=''}};
-$('focus').onclick=()=>{const active=document.body.classList.toggle('focus');$('focus').setAttribute('aria-pressed',String(active));$('focus').textContent=active?'Dashboard anzeigen':'Ticker groß anzeigen';};
-$('copyTicker').onclick=async()=>{try{const u=new URL($('url').value);if(u.protocol!=='https:'||!['dvv.sams-ticker.de','www.vbl-ticker.de','vbl-ticker.de'].includes(u.hostname))throw Error();await navigator.clipboard.writeText(u.href);$('tickerStatus').textContent='Eingetragener Ticker-Link kopiert.'}catch(e){$('url').focus();$('url').select();$('tickerStatus').textContent='Automatisches Kopieren nicht verfügbar. Markierte Adresse manuell kopieren.'}};
-render();
-$('openCurrent').onclick=()=>{try{const u=new URL($('url').value);if(u.protocol!=='https:'||!['dvv.sams-ticker.de','www.vbl-ticker.de','vbl-ticker.de'].includes(u.hostname))throw Error();window.open(u.href,'_blank','noopener,noreferrer')}catch(e){alert('Bitte eine offizielle Ticker-Adresse eintragen.')}};
-
-(()=>{
-const el=id=>document.getElementById(id);let filter="", pinned="", dateFilter="", ws=null, generation=0, selected='', matches=new Map(), states=new Map(), received=new Map(), reconnect=null, last=null;
-try{const saved=JSON.parse(localStorage.getItem('sge-live-selection')||'{}');filter=typeof saved.filter==='string'?saved.filter:'';dateFilter=typeof saved.date==='string'?saved.date:'';el('gameDate').value=dateFilter;pinned=typeof saved.pinned==='string'?saved.pinned:'';el('gameFilter').value=filter;}catch(e){}
-function rememberSelection(){try{localStorage.setItem('sge-live-selection',JSON.stringify({filter,pinned,date:dateFilter}));}catch(e){}}
-const norm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'');
-const isSGE=x=>{const n=norm(x);return n.includes('erfurtelectronic')||n==='sge';};
-function status(x){el('samsStatus').textContent=x;}
-const archiveTeams=[{name:'SG Erfurt electronic',coach:'Daniel Scholz',roster:[[1,'Malin Arens','AA'],[2,'Angelina Baumgartl','D'],[13,'Mara Dönnecke','D'],[7,'Christel Fröhlich','C | Z'],[4,'Mia Henny Günther','AA'],[10,'Nadine Hüttner','L1'],[12,'Lara Krickow','L'],[6,'Marie-Luise Lüdtke','MB'],[17,'Annika Müller','AA'],[5,'Sabine Nemitz','MB'],[9,'Emily Sommer','MB'],[15,'Mia Anna Stauß','AA'],[8,'Sophie Tauchert','AA'],[11,'Emmi Wolfschmidt','MB']],court:[12,1,7,2,4,9],bench:[13,10,6,17,5,15,8,11]},{name:'SSC Freisen',coach:'Brigitte Schumacher',roster:[[8,'Leonie Dewes','C | Z'],[14,'Lilli Faus','AA'],[18,'Celeste Friesen','L1'],[11,'Lisa Guillermard','AA'],[6,'Ashlyn Nevrla','MB'],[2,'Erika Takamiya','MB'],[15,'Ssiyaana Venos','AA'],[10,'Emily Becker',''],[5,'Krystina Bustamante-Lapko','']],court:[6,11,5,8,15,2],bench:[14,18,10]}];
-function renderField(){const m=matches.get(selected);const archived=pinned==='620ad730-62b1-4037-a777-732874ef9023'&&dateFilter==='2026-12-05'&&(!m||(norm(m.names.join(' ')).includes('freisen')&&new Date(m.date).toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'})===dateFilter));el('fieldDisplay').hidden=!archived&&!m&&!pinned;el('fieldSource').textContent=archived?'Archivaufnahme vom 05.12.2026 · aus zwei Screenshots · Zeitpunkt innerhalb des Spiels unbekannt · nicht live':(m||pinned)?'Live-Aufstellung noch nicht bestätigt · keine Spielerinnen geraten.':'Bitte ein Spiel auswählen. Für Freisen ist ein historischer Spieltagskader vorhanden.';for(const [i,prefix] of ['Home','Away'].entries()){const t=archived?archiveTeams[i]:null;el('field'+prefix+'Name').textContent=t?.name||m?.names[i]||teamName(i?officialGame?.away:officialGame?.home)||'—';el('field'+prefix+'Coach').textContent=t?'Trainer: '+t.coach:'';for(const part of ['Court','Bench']){const target=el('field'+prefix+part);target.replaceChildren();if(!t){if(part==='Court')for(let j=0;j<6;j++){const c=document.createElement('div');c.className='player';c.textContent='—';target.append(c);}else target.textContent='Keine bestätigten Bankdaten';continue;}for(const number of (part==='Court'?t.court:t.bench)){const p=t.roster.find(x=>x[0]===number);if(!p)continue;const c=document.createElement('div');c.className='player';const badge=document.createElement('div');badge.className='avatar';badge.textContent=p[0];const name=document.createElement('div');name.textContent=p[1];const role=document.createElement('div');role.className='role';role.textContent=p[2];c.append(badge,name,role);if(i===1&&part==='Court'&&number===2){const serve=document.createElement('div');serve.className='serve';serve.textContent='🏐 Aufschlag (Archiv)';c.append(serve);}target.append(c);}}}}
-function show(){renderField();renderOpponent();refreshIfMapped();const link=el('exactOriginal');link.hidden=!pinned&&! (norm(filter).includes('freisen')&&dateFilter==='2026-12-05');if(pinned&&/^[0-9a-f-]{36}$/i.test(pinned))link.href=(el('samsRegion').value==='dvv'?'https://dvv.sams-ticker.de':'https://www.vbl-ticker.de')+'/detail/'+pinned;else link.href='https://www.vbl-ticker.de/detail/620ad730-62b1-4037-a777-732874ef9023';const m=matches.get(selected), d=states.get(selected);el('samsNames').textContent=m?m.names.join(' – '):pinned==='620ad730-62b1-4037-a777-732874ef9023'?'SG Erfurt electronic – SSC Freisen':'Ausgewählte Begegnung';const set=d?.matchSets?.at(-1);const pair=x=>x&&Number.isInteger(x.team1)&&Number.isInteger(x.team2)?`${x.team1} : ${x.team2}`:'— : —';el('samsPoints').textContent=pair(set?.setScore);el('samsSets').textContent='Sätze: '+pair(d?.setPoints)+(set?.setNumber?' · Satz '+set.setNumber:'');el('samsRaw').textContent=d?JSON.stringify(d,null,2):'Keine Spieldaten für diese Begegnung';el('samsTime').textContent=d&&received.has(selected)?'Letzter Datenempfang: '+received.get(selected).toLocaleTimeString('de-DE')+' · Aktualität abhängig von Verbindung':'Keine bestätigten Daten';}
-function overview(d){if(!Array.isArray(d.matchDays)||!d.matchSeries)return;const teams=new Map();for(const series of Object.values(d.matchSeries)){for(const t of series.teams||[])teams.set(t.id,{name:t.name,league:series.name});}matches.clear();for(const day of d.matchDays)for(const m of day.matches||[]){const a=teams.get(m.team1),b=teams.get(m.team2);if(!a||!b||!([a.name,b.name].some(isSGE)))continue;matches.set(m.id,{names:[a.name,b.name],date:Number(m.date),league:a.league});}for(const [id,state] of Object.entries(d.matchStates||{}))if(!states.has(id)){states.set(id,state);received.set(id,new Date());}const options=[...matches].filter(([id,m])=>(!filter||norm(m.names.join(' ')).includes(norm(filter)))&&(!dateFilter||new Date(m.date).toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'})===dateFilter)).sort((a,b)=>a[1].date-b[1].date);const old=selected;selected=options.some(([id])=>id===old)?old:(options.find(([id])=>states.get(id)?.started&&!states.get(id)?.finished)||options.find(([id,m])=>m.date>=Date.now()-4*3600000&&!states.get(id)?.finished)||options.at(-1)||[])[0]||'';el('samsMatch').replaceChildren();const blank=document.createElement('option');blank.value='';blank.textContent='Bitte genau ein Spiel auswählen';el('samsMatch').append(blank);for(const [id,m] of options){const o=document.createElement('option');o.value=id;o.textContent=new Date(m.date).toLocaleString('de-DE')+' · '+m.names.join(' – ')+' · '+m.league;el('samsMatch').append(o);}if(!options.length){const o=document.createElement('option');o.textContent='Keine SGE-Begegnung im Feed';el('samsMatch').append(o);}if(pinned)selected=pinned;else if(options.length===1){selected=options[0][0];pinned=selected;rememberSelection();}else selected='';el('samsMatch').value=selected;el('gameHint').textContent=options.length?options.length+' passende Begegnung(en) · bitte bei mehreren genau eine auswählen':'Keine passende Begegnung im aktuellen Feed';last=new Date();show();}
-function stop(){generation++;clearTimeout(reconnect);if(ws){ws.onclose=null;ws.close();ws=null;}}function connect(){stop();const g=generation,region=el('samsRegion').value;matches.clear();states.clear();received.clear();selected=pinned;last=null;show();status('Verbindung wird aufgebaut …');fetch('https://backend.sams-ticker.de/live/indoor/tickers/'+region,{credentials:'omit',cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{if(g===generation)overview(d)}).catch(()=>{if(g===generation&&!matches.size)el('samsTime').textContent='HTTP-Übersicht nicht verfügbar (Netzwerk/CORS). WebSocket wird separat versucht.'});function socket(){if(g!==generation)return;try{ws=new WebSocket('wss://backend.sams-ticker.de/indoor/'+region);ws.onopen=()=>{if(g===generation)status('WebSocket verbunden · warte auf Spieldaten');};ws.onmessage=e=>{if(g!==generation)return;try{const d=JSON.parse(e.data);if(d.matchDays)overview(d);else if(d.payload?.matchDays)overview(d.payload);else if(d.type==='MATCH_UPDATE'&&d.payload?.matchUuid){states.set(d.payload.matchUuid,d.payload);received.set(d.payload.matchUuid,new Date());if(d.payload.matchUuid===selected){last=new Date();show();status('Spieldaten empfangen · WebSocket verbunden');}}}catch(err){status('Nachricht konnte nicht verarbeitet werden');}};ws.onerror=()=>{if(g===generation)status('WebSocket-Fehler · keine bestätigte Live-Verbindung');};ws.onclose=()=>{if(g===generation){status('Verbindung getrennt · letzter Stand nicht live · neuer Versuch in 30 s');reconnect=setTimeout(socket,30000);}};}catch(e){status('WebSocket nicht verfügbar');}}socket();}
-el('samsConnect').onclick=connect;el('samsStop').onclick=()=>{stop();status('Manuell getrennt · letzter Stand nicht live');};el('samsMatch').onchange=e=>{selected=e.target.value;pinned=selected;officialGame=null;rememberSelection();show();};el('gameApply').onclick=()=>{officialGame=null;filter=el('gameFilter').value.trim();dateFilter=el('gameDate').value;renderArchive();pinned='';selected='';rememberSelection();connect();};el('gameFilter').addEventListener('keydown',e=>{if(e.key==='Enter')el('gameApply').click();});function renderArchive(){const box=el('archiveResult'), links=el('archiveLinks');links.replaceChildren();const freisen=norm(filter).includes('freisen')&&(!dateFilter||dateFilter==='2026-12-05');box.hidden=false;el('archiveTitle').textContent=freisen?'05.12.2026 · SG Erfurt electronic – SSC Freisen · Spielnummer 4543':'Historische Begegnungen · offizielle Saisonübersicht';const urls=freisen?[['Einzelspiel · Volley.de','https://www.volley.de/halle/erg/qp/orga-1/saison-2026/bereich-1000/wid-12644/wsid-0/sid-753447/'],['Einzelspiel · VolleyballTV','https://volleyballtv.net/de/spiel/sg-erfurt-electronic-ssc-freisen-3cb17aa6f4c58c5d']]:[];urls.push(['Offizieller VBL-Saisonspielplan','https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/mannschaften.xhtml?226162.showSingleArticle=784053195&c.teamId=781346192&c.view=matches']);for(const [label,url] of urls){const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a);}}function applyDirect(){try{officialGame=null;const raw=el('directMatch').value.trim();const u=new URL(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(raw)?(el('startRegion').value==='dvv'?'https://dvv.sams-ticker.de':'https://www.vbl-ticker.de')+'/detail/'+raw:raw);const id=u.pathname.match(/^\/detail\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/?$/i)?.[1];if(u.protocol!=='https:'||!['www.vbl-ticker.de','vbl-ticker.de','dvv.sams-ticker.de'].includes(u.hostname)||!id)throw Error();filter=id==='620ad730-62b1-4037-a777-732874ef9023'?'Freisen':'';dateFilter=filter?'2026-12-05':'';pinned=id.toLowerCase();officialGame=leagueData?.games.find(x=>x.number===({'620ad730-62b1-4037-a777-732874ef9023':'4543'}[pinned]||''))||null;el('gameFilter').value=filter;el('gameDate').value=dateFilter;el('samsRegion').value=u.hostname==='dvv.sams-ticker.de'?'dvv':'vbl';el('url').value=u.href;el('brief').value=filter?'Willkommen aus Erfurt! Gast: SSC Freisen aus dem Nordosten des Saarlandes, Landkreis St. Wendel.':'';el('match').value=filter?'05.12.2026 · SSC Freisen':pinned;el('guest').value=filter?'SSC Freisen':'';load();rememberSelection();renderArchive();document.body.classList.add('gameOpen');el('startError').textContent='';connect();refreshOfficial();return true;}catch(e){el('startError').textContent='Bitte einen offiziellen Spiel-Link oder eine gültige SAMS-UUID eingeben.';return false;}}el('directApply').onclick=applyDirect;el('archiveFreisen').onclick=()=>{el('directMatch').value='https://www.vbl-ticker.de/detail/620ad730-62b1-4037-a777-732874ef9023';applyDirect();};const briefKeys=['Tabellenplatz','Tabellenpunkte','Spiele','Siege','Niederlagen','Satzverhältnis','Heimatort','Entfernung zum Spielort (km)','Trainerteam','Siegquote','Heimbilanz','Auswärtsbilanz','Nächstes Spiel','Übernächstes Spiel','Drittnächstes Spiel'];
-let renderedBriefId='',currentBrief=null,officialGeneration=0,leagueData=null,officialGame=null,leaguePromise=null,usingCache=false,editorDirty=false;
-const briefOverridesKey=id=>'sge-brief-overrides-'+id;
-function readLocal(key,fallback){try{return JSON.parse(localStorage.getItem(key)||'null')??fallback;}catch(e){return fallback;}}
-function writeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){return false;}}
-function freshBrief(known,m){return {rows:known?{'Tabellenplatz':['9','13'],'Tabellenpunkte':['11','3'],'Spiele':['8','7'],'Siege':['3','1'],'Niederlagen':['5','6'],'Satzverhältnis':['',''],'Heimatort':['Erfurt','Freisen, Saarland'],'Entfernung zum Spielort (km)':['Heimspiel',''],'Trainerteam':['Daniel Scholz','Brigitte Schumacher']}:Object.fromEntries(briefKeys.map(k=>[k,['','']])),form:known?[['','28.11. · Pink Crew München 0:3'],['','21.11. · TV SUSPA Altdorf 1:3'],['','15.11. · TV Dingolfing 1:3'],['','18.10. · TG Bad Soden 0:3'],['','10.10. · TSV Unterhaching 0:3']]:Array.from({length:5},()=>['','']),facts:known?'Freisen liegt im Nordosten des Saarlandes, Landkreis St. Wendel.\\nVereinsgründung: 1997.\\nDoppelheimspielwochenende der SGE am zweiten Advent.':'',source:known?'Archiv-Briefing aus der bisherigen Spielvorbereitung (vor dem 05.12.2026); nicht erneut verifiziert. Trainer aus den bereitgestellten Screenshots. Fehlende Werte nicht geschätzt.':'Noch keine recherchierten Vergleichsdaten für diese Spiel-ID.'};}
-function renderOpponent(){const m=matches.get(selected),known=pinned==='620ad730-62b1-4037-a777-732874ef9023';const target=el('opponentFacts');target.replaceChildren();const names=officialGame?[teamName(officialGame.home),teamName(officialGame.away)]:known?['SG Erfurt electronic','SSC Freisen']:m?.names||['Heim','Gast'];el('opponentTitle').textContent=names.join(' – ');const p=document.createElement('p');p.textContent=officialGame?officialGame.date.replace('T',' · ')+' · VBL-Spiel '+officialGame.number:known?'05.12.2026 · Archiv':m?'Spieltermin: '+new Date(m.date).toLocaleString('de-DE',{timeZone:'Europe/Berlin'}):'Begegnung ausgewählt · Mannschaftsdaten noch nicht bestätigt';target.append(p);
-if(renderedBriefId!==pinned||!currentBrief){el('profileLinks').replaceChildren();el('linkFixture').hidden=true;renderedBriefId=pinned;currentBrief=readLocal('sge-brief-'+pinned,freshBrief(known,m));el('notes').value=readLocal('sge-notes-'+pinned,'');buildEditor();}
-drawBrief(names);}
-function drawBrief(names){function table(id,rows){const t=document.createElement('table'),head=t.createTHead().insertRow();for(const x of ['Merkmal','Heim · '+names[0],'Gast · '+names[1]]){const th=document.createElement('th');th.textContent=x;head.append(th);}const b=t.createTBody();for(const row of rows){const tr=b.insertRow();for(const x of row){const td=tr.insertCell();td.textContent=x||'Nicht bestätigt';}}el(id).replaceChildren(t);}table('compareTable',briefKeys.map(k=>[k,...(currentBrief.rows[k]||['',''])]));table('formTable',currentBrief.form.map((x,i)=>[String(i+1),...x]));const facts=el('talkFacts');facts.replaceChildren();for(const x of currentBrief.facts.split('\n').filter(Boolean)){const p=document.createElement('p');p.textContent=x;facts.append(p);}if(!facts.childNodes.length)facts.textContent='Noch keine bestätigten Hintergrundinformationen.';el('briefSource').textContent=currentBrief.source;}
-function buildEditor(){const root=el('briefEditor');root.replaceChildren();editorDirty=false;root.oninput=()=>{editorDirty=true;};function pair(label,values){const l=document.createElement('label');l.textContent=label;root.append(l);const row=document.createElement('div');row.className='editrow';const inputs=values.map((v,i)=>{const a=document.createElement('input');a.value=v||'';a.placeholder=i?'Gast':'Heim';a.setAttribute('aria-label',label+' '+a.placeholder);row.append(a);return a;});root.append(row);return inputs;}const rows=Object.fromEntries(briefKeys.map(k=>[k,pair(k,currentBrief.rows[k]||['',''])]));const form=currentBrief.form.map((v,i)=>pair('Letztes Spiel '+(i+1),v));const facts=document.createElement('textarea');facts.value=currentBrief.facts;facts.placeholder='Gesprächsstoff / Besonderheiten';root.append(facts);const source=document.createElement('textarea');source.value=currentBrief.source;source.placeholder='Quellen und Datenstand';root.append(source);el('saveBrief').onclick=()=>{
- const o=readLocal(briefOverridesKey(pinned),{rows:{},form:{}});
- for(const k of briefKeys)rows[k].forEach((a,i)=>{if(a.value!==(currentBrief.rows[k]?.[i]||''))(o.rows[k]??={})[i]=a.value;});
- form.forEach((v,j)=>v.forEach((a,i)=>{if(a.value!==(currentBrief.form[j]?.[i]||''))(o.form[j]??={})[i]=a.value;}));
- if(facts.value!==currentBrief.facts)o.facts=facts.value;
- if(source.value!==currentBrief.source)o.source=source.value;
- writeLocal(briefOverridesKey(pinned),o);editorDirty=false;
- if(officialGame&&leagueData)applyStats();else{currentBrief=mergeBrief(currentBrief,o);writeLocal('sge-brief-'+pinned,currentBrief);renderOpponent();}
- };}
-el('notes').addEventListener('input',()=>{if(pinned)writeLocal('sge-notes-'+pinned,el('notes').value);});
-
-
-const freisenUuid='620ad730-62b1-4037-a777-732874ef9023';
-const dayBerlin=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'});
-const knownMatches={[freisenUuid]:'4543'};
-const teamName=t=>leagueData?.teams?.[t]?.name||t;
-function standingsFor(team){
- const n=norm(team);if(!n||!leagueData)return null;
- const fromProfile=Object.keys(leagueData.teams||{}).find(k=>[norm(k),norm(teamName(k))].includes(n));
- const alias=norm(fromProfile||team);
- const exact=leagueData.standings.filter(t=>norm(t.name)===n||norm(t.name).endsWith(alias));
- return exact.length===1?exact[0]:null;
-}
-function sameTeam(a,b){if(norm(a)===norm(b))return true;const x=standingsFor(a),y=standingsFor(b);return !!x&&x===y;}
-function matchLabel(g,team){const home=sameTeam(g.home,team);return g.date.slice(8,10)+'.'+g.date.slice(5,7)+'. · '+teamName(home?g.away:g.home)+(g.result?' · '+(home?g.result:g.result.slice().reverse()).join(':'):' · '+g.date.slice(11,16)+' Uhr')+' ('+(home?'H':'A')+')';}
-function validLeague(d){
- return d&&Number.isFinite(Date.parse(d.fetched))&&Array.isArray(d.standings)&&d.standings.length===13&&Array.isArray(d.games)&&d.games.length>=100&&d.games.every(g=>typeof g.number==='string'&&typeof g.date==='string'&&typeof g.home==='string'&&typeof g.away==='string');
-}
-function fixtureOptions(){
- const games=leagueData.games.slice().sort((a,b)=>a.date.localeCompare(b.date));
- const preferred=games.find(g=>!g.result&&g.date.slice(0,10)>=dayBerlin(Date.now()))||games.at(-1);
- for(const id of ['officialFixture','linkedFixture']){
-  const s=el(id),old=s.value;
-  s.replaceChildren(new Option('Offizielle Begegnung wählen',''));
-  for(const g of games)s.add(new Option(g.date.replace('T',' · ')+' · '+teamName(g.home)+' – '+teamName(g.away),g.number));
-  s.value=games.some(g=>g.number===old)?old:id==='officialFixture'?(preferred?.number||''):'';
- }
- el('openOfficial').disabled=!el('officialFixture').value;
-}
-el('officialFixture').onchange=()=>{el('openOfficial').disabled=!el('officialFixture').value;};
-const stamp=s=>new Date(s).toLocaleString('de-DE',{timeZone:'Europe/Berlin'});
-const dataLabel=()=> (usingCache||Date.now()-Date.parse(leagueData.fetched)>8*3600000?'Gesicherter VBL-Stand':'Offizieller VBL-Datenstand')+' · '+stamp(leagueData.fetched)+' Uhr';
-async function loadLeague(force=false){
- if(leaguePromise)return leaguePromise;
- if(leagueData&&!force)return leagueData;
- leaguePromise=(async()=>{
-  const urls=['./league-data.json'];
-  // Scheduled GitHub bot commits can update main before the Pages deployment.
-  if(location.origin==='https://hichilli.github.io')urls.push('https://raw.githubusercontent.com/HiChilli/SGE-MatchCenter/main/league-data.json');
-  const results=await Promise.allSettled(urls.map(async url=>{
-   const r=await fetch(url+'?ts='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(5500)});
-   if(!r.ok)throw Error('HTTP '+r.status);
-   const d=await r.json();if(!validLeague(d))throw Error('Ungültiger Datenstand');
-   return d;
-  }));
-  const old=leagueData||readLocal('sge-league-v1',null);
-  const remote=results.flatMap(r=>r.status==='fulfilled'?[r.value]:[]).sort((a,b)=>Date.parse(b.fetched)-Date.parse(a.fetched))[0];
-  if(!remote&&!validLeague(old))throw Error('Keine VBL-Daten verfügbar');
-  usingCache=!remote||(validLeague(old)&&Date.parse(old.fetched)>Date.parse(remote.fetched));
-  leagueData=usingCache?old:remote;
-  writeLocal('sge-league-v1',leagueData);
-  fixtureOptions();el('startData').textContent=dataLabel();return leagueData;
- })().finally(()=>{leaguePromise=null;});
- return leaguePromise;
-}
-const findGame=n=>leagueData?.games.find(g=>g.number===n)||null;
-function resolveGame(){
- const id=pinned,saved=readLocal('sge-fixture-map',{})[id],m=matches.get(selected);
- const indexed=leagueData?.games.filter(g=>Array.isArray(g.ticker_ids)&&g.ticker_ids.includes(id))||[];
- if(indexed.length===1)return indexed[0];
- const fixed=findGame(knownMatches[id]||(id.startsWith('vbl-')?id.slice(4):saved));
- if(fixed)return fixed;
- if(!leagueData||!m?.names||!Number.isFinite(new Date(m.date).getTime())||!m.date)return null;
- const candidates=leagueData.games.filter(x=>x.date.startsWith(dayBerlin(m.date))&&sameTeam(x.home,m.names[0])&&sameTeam(x.away,m.names[1]));
- if(candidates.length!==1)return null;
- saveMapping(id,candidates[0]);return candidates[0];
-}
-function saveMapping(id,game){
- if(!id||id.startsWith('vbl-')||knownMatches[id])return;
- const map=readLocal('sge-fixture-map',{});map[id]=game.number;writeLocal('sge-fixture-map',map);
-}
-function mergeBrief(brief,o){
- const rows=Object.fromEntries(briefKeys.map(k=>[k,[0,1].map(i=>o.rows?.[k]?.[i]??brief.rows[k]?.[i]??'')]));
- const form=brief.form.map((v,j)=>[0,1].map(i=>o.form?.[j]?.[i]??v[i]??''));
- return {rows,form,facts:o.facts??brief.facts,source:[brief.source,o.source&&o.source!==brief.source?'Eigene Quellen/Notizen: '+o.source:''].filter(Boolean).join(' · ')};
-}
-function distance(a,b){
- const rad=x=>x*Math.PI/180;
- const t=Math.sin(rad(b[0]-a[0])/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(rad(b[1]-a[1])/2)**2;
- return Math.round(6371*2*Math.asin(Math.sqrt(t)));
-}
-const routePending=new Map();let routeQueue=Promise.resolve(),lastRouteStart=0;
-function roadDistance(a,b){
- const key='sge-road-v1-'+a.join(',')+'-'+b.join(',');
- const cached=readLocal(key,null);
- if(cached&&Number.isFinite(cached.km)&&Date.now()-cached.at<30*86400000)return Promise.resolve(cached.km);
- if(routePending.has(key))return routePending.get(key);
- const task=routeQueue.then(async()=>{
-  await new Promise(resolve=>setTimeout(resolve,Math.max(0,1200-(Date.now()-lastRouteStart))));
-  lastRouteStart=Date.now();
-  const url='https://routing.openstreetmap.de/routed-car/route/v1/driving/'+a.slice().reverse().join(',')+';'+b.slice().reverse().join(',')+'?overview=false&steps=false';
-  const r=await fetch(url,{signal:AbortSignal.timeout(8000),credentials:'omit'});
-  if(!r.ok)throw Error('HTTP '+r.status);
-  const d=await r.json(),meters=d.routes?.[0]?.distance;
-  if(d.code!=='Ok'||!Number.isFinite(meters)||meters<0)throw Error('Keine Route');
-  const km=Math.round(meters/1000);writeLocal(key,{km,at:Date.now()});return km;
- });
- routeQueue=task.catch(()=>{});routePending.set(key,task);
- task.finally(()=>routePending.delete(key)).catch(()=>{});
- return task;
-}
-function applyStats(){
- const game=officialGame,names=[game.home,game.away],cutoff=game.date,routeMatch=pinned,routeGeneration=officialGeneration,routeJobs=[];
- const rows=Object.fromEntries(briefKeys.map(k=>[k,['','']])),form=Array.from({length:5},()=>['','']);
- const base=readLocal('sge-brief-'+pinned,freshBrief(pinned===freisenUuid));
- const manual=readLocal(briefOverridesKey(pinned),{});
- const knownVenues=[...new Set(leagueData.games.filter(g=>g.home===game.home&&g.venue).map(g=>g.venue))];
- const venueName=game.venue||(knownVenues.length===1?knownVenues[0]:'');
- for(const [i,team] of names.entries()){
-  const profile=leagueData.teams?.[team],t=standingsFor(team);
-  if(t){
-   rows.Tabellenplatz[i]=String(t.rank);rows.Tabellenpunkte[i]=String(t.points);rows.Spiele[i]=String(t.played);
-   rows.Siege[i]=String(t.wins);rows.Niederlagen[i]=String(t.played-t.wins);rows.Satzverhältnis[i]=t.sets;
-   rows.Siegquote[i]=t.played?(100*t.wins/t.played).toFixed(1).replace('.',',')+' %':'Noch kein Spiel';
-  }
-  rows.Heimatort[i]=profile?.city||base.rows.Heimatort?.[i]||'';
-  rows.Trainerteam[i]=profile?.coaches?.length?profile.coaches.join(' / ')+(Date.now()-Date.parse(profile.checked)>48*3600000?' (gesicherter Stand '+stamp(profile.checked)+')':''):base.rows.Trainerteam?.[i]||'';
-  // VBL match data names the venue; the distance uses city centres, not stadium addresses.
-  const hallCity=game.home==='Holz'?(venueName?.includes('Saarbrücken')?[49.233,6.997]:null):leagueData.teams?.[game.home]?.point;
-  if(profile?.point&&hallCity){
-   const k='Entfernung zum Spielort (km)';
-   rows[k][i]=(i===0&&game.home!=='Holz')?'0 km · Heimspiel':'ca. '+distance(profile.point,hallCity)+' km · Luftlinie (Ortsmitten)';
-   if(!(i===0&&game.home!=='Holz'))routeJobs.push({i,a:profile.point,b:hallCity});
-  }
-  const all=leagueData.games.filter(x=>x.home===team||x.away===team);
-  const past=all.filter(x=>x.result&&x.date<cutoff).sort((a,b)=>b.date.localeCompare(a.date));
-  const win=x=>x.result[x.home===team?0:1]===3;
-  for(const [k,side] of [['Heimbilanz','home'],['Auswärtsbilanz','away']]){
-   const p=all.filter(x=>x.result&&x[side]===team);rows[k][i]=p.filter(win).length+' S / '+p.filter(x=>!win(x)).length+' N';
-  }
-  for(let j=0;j<5;j++)form[j][i]=past[j]?matchLabel(past[j],team):'Kein weiteres Ergebnis vor diesem Spiel';
-  const next=all.filter(x=>x.date>cutoff).sort((a,b)=>a.date.localeCompare(b.date));
-  ['Nächstes Spiel','Übernächstes Spiel','Drittnächstes Spiel'].forEach((k,j)=>rows[k][i]=next[j]?matchLabel(next[j],team):'Kein weiterer Termin im Spielplan');
-  for(const k of briefKeys){if(!rows[k][i]&&base.rows[k]?.[i])rows[k][i]=base.rows[k][i];}
- }
- const score=game.result?'Bestätigtes VBL-Endergebnis: '+game.result.join(':')+'.':'Noch kein bestätigtes VBL-Endergebnis.';
- const facts=[score,game.venue?'Spielstätte laut VBL: '+game.venue+'.':'',base.facts].filter(Boolean).join('\n');
- const briefing={rows,form,facts,source:dataLabel()+'. Tabelle und Saisonbilanz zum Datenstand; letzte und folgende Spiele relativ zum gewählten Termin. Entfernungen zwischen Ortsmitten; Straßenroute via OSRM / © OpenStreetMap-Mitwirkende, ersatzweise gekennzeichnete Luftlinie.'};
- currentBrief=mergeBrief(briefing,manual);
- el('linkFixture').hidden=true;
- renderField();renderOpponent();if(!editorDirty)buildEditor();
- const links=el('profileLinks');links.replaceChildren();
- for(const t of names){
-  const profile=leagueData.teams?.[t];
-  if(!profile?.source)continue;
-  const u=new URL(profile.source);
-  if(u.origin!=='https://www.volleyball-bundesliga.de')continue;
-  const a=document.createElement('a');a.textContent='VBL-Teamprofil: '+teamName(t)+' ↗';a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';links.append(a);
- }
- el('officialStatus').textContent=dataLabel()+' · unabhängig vom SAMS-Liveticker.';
- for(const job of routeJobs)roadDistance(job.a,job.b).then(km=>{
-  if(pinned!==routeMatch||officialGame?.number!==game.number||officialGeneration!==routeGeneration)return;
-  const k='Entfernung zum Spielort (km)';
-  if(readLocal(briefOverridesKey(pinned),{}).rows?.[k]?.[job.i])return;
-  currentBrief.rows[k][job.i]='ca. '+km+' km · Straße (Ortsmitten)';
-  drawBrief(names.map(teamName));if(!editorDirty)buildEditor();
- }).catch(()=>{});
-
-}
-async function refreshOfficial(force=false){
- const id=pinned,g=++officialGeneration;
- const status=el('officialStatus');if(!leagueData||force)status.textContent='VBL-Datendatei wird geladen …';
- try{
-  await loadLeague(force);if(g!==officialGeneration||id!==pinned)return;
-  officialGame=resolveGame();
-  if(!officialGame){
-   el('linkFixture').hidden=false;el('profileLinks').replaceChildren();renderOpponent();
-   status.textContent='Ticker-ID in den offiziellen Daten noch nicht gefunden. Bitte einmal die passende Begegnung auswählen; die Zuordnung wird gespeichert.';return;
-  }
-  applyStats();
- }catch(e){if(g===officialGeneration&&id===pinned)status.textContent='VBL-Daten derzeit nicht erreichbar. Erneut versuchen.';}
-}
-function refreshIfMapped(){
- if(!pinned)return;
- const game=resolveGame();
- if(!officialGame||!game||officialGame.number!==game.number)refreshOfficial();
-}
-el('refreshOfficial').onclick=()=>refreshOfficial(true);
-el('linkOfficial').onclick=()=>{
- const game=findGame(el('linkedFixture').value);
- if(!game)return;
- saveMapping(pinned,game);refreshOfficial();
-};
-el('openOfficial').onclick=()=>{
- const game=findGame(el('officialFixture').value);if(!game)return;
- stop();matches.clear();states.clear();received.clear();
- officialGame=game;
- pinned=game.number==='4543'?freisenUuid:'vbl-'+game.number;
- selected=pinned;dateFilter=game.date.slice(0,10);
- rememberSelection();document.body.classList.add('gameOpen');
- el('exactOriginal').hidden=game.number!=='4543';
- if(game.number==='4543')el('exactOriginal').href='https://www.vbl-ticker.de/detail/'+pinned;
- renderOpponent();applyStats();
-};
-el('officialFixture').closest('section').prepend(el('officialFixture').previousElementSibling,el('officialFixture'),el('openOfficial'),el('startData'));
-loadLeague().catch(()=>{el('startData').textContent='Spielplan momentan nicht erreichbar. Bitte Seite neu laden.';el('officialFixture').replaceChildren(new Option('Spielplan nicht verfügbar',''));});
-setInterval(()=>{if(document.body.classList.contains('gameOpen')&&pinned){if(!editorDirty)refreshOfficial(true);}else loadLeague(true).catch(()=>{});},15*60*1000);
-el('startForm').onsubmit=e=>{e.preventDefault();el('directMatch').value=el('startInput').value;applyDirect();};el('startFreisen').onclick=()=>{el('startInput').value='https://www.vbl-ticker.de/detail/620ad730-62b1-4037-a777-732874ef9023';el('directMatch').value=el('startInput').value;applyDirect();};el('changeGame').onclick=()=>{stop();document.body.classList.remove('gameOpen','focus');el('frame').removeAttribute('src');el('startInput').focus();};el('startInput').value='';el('brief').value='';el('match').value='';el('guest').value='';
-el('samsExport').onclick=()=>{const d=states.get(selected);if(!d){alert('Noch keine Daten für das ausgewählte Spiel empfangen.');return;}const u=URL.createObjectURL(new Blob([JSON.stringify({matchId:selected,match:matches.get(selected),receivedAt:received.get(selected),state:d},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='SAMS-Spiel.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
-})();
-</script></html>
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SGE MatchCenter</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <small>SG ERFURT ELECTRONIC · DAMEN 1</small>
+    <h1>MatchCenter</h1>
+    <button id="changeGame" hidden>Spiel wechseln</button>
+  </header>
+  <div id="start" class="start">
+    <section>
+      <h2>Begegnung öffnen</h2>
+      <form id="startForm">
+        <label for="startInput">Offizieller Ticker-Spiellink</label>
+        <input id="startInput" type="url" required placeholder="https://www.vbl-ticker.de/detail/…" spellcheck="false" autocapitalize="off">
+        <button>MatchCenter öffnen</button>
+      </form>
+      <p id="startError" role="status"></p>
+      <details>
+        <summary>Begegnung im offiziellen Spielplan wählen</summary>
+        <label for="fixture">Begegnung</label>
+        <select id="fixture"><option value="">Spielplan wird geladen …</option></select>
+        <button id="openFixture" disabled>Begegnung öffnen</button>
+      </details>
+    </section>
+  </div>
+  <main id="dashboard" hidden>
+    <section class="fieldPanel" aria-label="Spielaufstellung">
+      <h2>Spielaufstellung</h2>
+      <p id="fieldSource" role="status"></p>
+      <div class="field">
+        <div class="teamBand" id="homeName">Heim</div>
+        <div class="bench" id="homeBench"></div>
+        <div class="court" id="homeCourt"></div>
+        <div class="court" id="awayCourt"></div>
+        <div class="bench" id="awayBench"></div>
+        <div class="teamBand" id="awayName">Gast</div>
+      </div>
+    </section>
+    <div class="ticker" tabindex="0" aria-label="Kommentatoren-Briefing">
+      <section>
+        <h2 id="matchTitle">Kommentatoren-Briefing</h2>
+        <p id="matchInfo" role="status"></p>
+        <p id="venue"></p>
+        <p id="dataStatus" class="muted"></p>
+        <div id="compareTable"></div>
+        <div id="facts"></div>
+        <div id="sources" class="links"></div>
+        <button id="refresh">Daten aktualisieren</button>
+      </section>
+      <section id="notesSection" hidden>
+        <h2>Persönliche Notizen</h2>
+        <label for="notes">Notizen zu dieser Begegnung</label>
+        <textarea id="notes"></textarea>
+        <p id="notesStatus" class="muted" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

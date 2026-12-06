@@ -1,0 +1,151 @@
+"""Browser checks against the generated snapshot, without SAMS connectivity."""
+import argparse
+import functools
+import http.server
+import json
+import socket
+from pathlib import Path
+from threading import Event, Thread
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+FREISEN = '620ad730-62b1-4037-a777-732874ef9023'
+BONN = '41bdd8e5-f151-4307-bd2f-ec09522bde59'
+STUTTGART = '5be0d945-4378-44d9-a39b-cbd7d7447bc1'
+UNREACHABLE = Event()
+
+
+class TestServerHandler(http.server.SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if UNREACHABLE.is_set():
+            self.connection.shutdown(socket.SHUT_RDWR)
+            self.close_connection = True
+        else:
+            super().do_GET()
+
+
+def open_match(page, uuid):
+    if page.locator('#changeGame').is_visible():
+        page.locator('#changeGame').click()
+    page.locator('#startInput').fill(f'https://www.vbl-ticker.de/detail/{uuid}')
+    page.locator('#startForm button').click()
+
+
+def verify_briefing(page, league, number):
+    game = next(game for game in league['games'] if game['number'] == number)
+    expect(page.locator('#compareTable tbody tr')).to_have_count(14)
+    for i, side in enumerate(('home', 'away')):
+        team_id = game[side]
+        team = league['teams'][team_id]
+        fixtures = [item for item in league['games'] if team_id in (item['home'], item['away'])]
+        bilanz = []
+        for record_side in ('home', 'away'):
+            scores = [item['result'][record_side == 'away'] for item in fixtures
+                      if item['result'] and item[record_side] == team_id]
+            bilanz.append(f'{scores.count(3)} S / {len(scores) - scores.count(3)} N')
+        values = [team['city'], 'km · Luftlinie', team['rank'], team['points'], team['played'], team['wins'],
+                  team['played'] - team['wins'], team['sets'], ' %', *bilanz]
+        rows = page.locator('#compareTable tbody tr')
+        for index, value in enumerate(values):
+            expect(rows.nth(index).locator('td').nth(i)).to_contain_text(str(value))
+        past = sorted((item for item in fixtures if item['result'] and item['date'] < game['date']),
+                      key=lambda item: item['date'], reverse=True)[:5]
+        future = sorted((item for item in fixtures if item['date'] and item['date'] > game['date']),
+                        key=lambda item: item['date'])[:3]
+        for row, items in [(11, past), (12, future)]:
+            for j, item in enumerate(items):
+                opponent = item['away'] if item['home'] == team_id else item['home']
+                entry = rows.nth(row).locator('td').nth(i).locator('li').nth(j)
+                expect(entry).to_contain_text(league['teams'][opponent]['name'])
+                year, month, day = item['date'][:10].split('-')
+                expect(entry).to_contain_text(f'{day}.{month}.{year}')
+                expect(entry).to_contain_text(item['date'][11:])
+                if row == 11:
+                    score = item['result'] if item['home'] == team_id else item['result'][::-1]
+                    expect(entry).to_contain_text(':'.join(map(str, score)))
+        for coach in team['coaches']:
+            expect(rows.nth(13).locator('td').nth(i)).to_contain_text(coach)
+
+
+def check(browser, url, snapshot):
+    context = browser.new_context(viewport={'width': 1180, 'height': 820}, has_touch=True)
+    context.route('https://**/*', lambda route: route.abort())
+    page = context.new_page()
+    page.goto(url)
+    expect(page.locator('#fixture optgroup')).to_have_count(3)
+    open_match(page, FREISEN)
+    expect(page.locator('#matchTitle')).to_have_text('SG Erfurt electronic – SSC Freisen')
+    expect(page.locator('#matchInfo')).to_contain_text('Spiel 4543')
+    expect(page.locator('#matchInfo')).to_contain_text('3:1')
+    verify_briefing(page, snapshot['leagues']['sued'], '4543')
+    expect(page.locator('#homeCourt .player')).to_have_count(6)
+    expect(page.locator('#fieldSource')).to_contain_text('Historische Aufstellung')
+    expect(page.locator('#venue')).to_contain_text('Pierre de Coubertin')
+    page.locator('#notes').fill('Freisen-Notiz')
+    open_match(page, BONN)
+    expect(page.locator('#matchTitle')).to_have_text('USC Münster II – SSF Bonn')
+    expect(page.locator('#matchInfo')).to_contain_text('Spiel 4043')
+    verify_briefing(page, snapshot['leagues']['nord'], '4043')
+    expect(page.locator('#notes')).to_have_value('')
+    page.locator('#notes').fill('Bonn-Notiz')
+    open_match(page, STUTTGART)
+    expect(page.locator('#matchInfo')).to_contain_text('Spiel 4646')
+    verify_briefing(page, snapshot['leagues']['sued'], '4646')
+    expect(page.locator('#matchTitle')).to_have_text('SG Erfurt electronic – Sparda BSP Stuttgart')
+    pro = next(game for game in snapshot['leagues']['pro']['games'] if game['tickerIds'])
+    open_match(page, pro['tickerIds'][0])
+    expect(page.locator('#matchInfo')).to_contain_text('Sparda 2. Liga Pro')
+    open_match(page, '00000000-0000-0000-0000-000000000000')
+    expect(page.locator('#compareTable table')).to_have_count(0)
+    expect(page.locator('#notesSection')).to_be_hidden()
+    open_match(page, FREISEN)
+    expect(page.locator('#notes')).to_have_value('Freisen-Notiz')
+    assert page.locator('.fieldPanel').evaluate('(p) => getComputedStyle(p).overflowY') == 'hidden'
+    assert page.locator('.ticker').evaluate('(p) => p.scrollHeight > p.clientHeight')
+    page.evaluate('navigator.serviceWorker.ready')
+    page.reload()
+    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    if browser.browser_type.name == 'webkit':
+        # Playwright WebKit's offline option fails navigation before the service
+        # worker runs on Linux. Drop origin connections to exercise the cached shell.
+        UNREACHABLE.set()
+        try:
+            page.goto(url + '?source-unreachable')
+            open_match(page, BONN)
+            expect(page.locator('#notes')).to_have_value('Bonn-Notiz')
+            expect(page.locator('#matchTitle')).to_have_text('USC Münster II – SSF Bonn')
+        finally:
+            UNREACHABLE.clear()
+    else:
+        context.set_offline(True)
+        page.reload()
+        open_match(page, BONN)
+        expect(page.locator('#notes')).to_have_value('Bonn-Notiz')
+        expect(page.locator('#matchTitle')).to_have_text('USC Münster II – SSF Bonn')
+        context.set_offline(False)
+    old = json.loads(json.dumps(snapshot))
+    old['leagues']['sued']['fetched'] = '2000-01-01T10:00:00Z'
+    old['leagues']['sued']['teams'][next(iter(old['leagues']['sued']['teams']))]['name'] = 'Veraltetes Team'
+    page.route('**/league-data.json?*', lambda route: route.fulfill(json=old))
+    page.locator('#refresh').click()
+    open_match(page, FREISEN)
+    expect(page.locator('#dataStatus')).not_to_contain_text('2000')
+    context.close()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--browser', choices=['chromium', 'webkit'], action='append')
+    args = parser.parse_args()
+    data = json.loads((ROOT / 'league-data.json').read_text())
+    handler = functools.partial(TestServerHandler, directory=ROOT)
+    with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        with sync_playwright() as pw:
+            for name in args.browser or ['chromium', 'webkit']:
+                driver = getattr(pw, name)
+                with driver.launch() as browser:
+                    check(browser, f'http://127.0.0.1:{server.server_port}/', data)
+                print(f'{driver.name}: MatchCenter checks passed')
+        server.shutdown()

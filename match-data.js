@@ -1,0 +1,69 @@
+export const uuidPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+export function parseTickerLink(value) {
+  const url = new URL(value.trim());
+  const hosts = new Map([
+    ['www.vbl-ticker.de', 'vbl'], ['vbl-ticker.de', 'vbl'],
+    ['dvv.sams-ticker.de', 'dvv'], ['vbl.sams-ticker.de', 'vbl'],
+  ]);
+  const region = hosts.get(url.hostname);
+  const id = url.pathname.match(/^\/detail\/([^/]+)\/?$/)?.[1];
+  if (url.origin !== `https://${url.hostname}` || url.username || url.password || !region || !uuidPattern.test(id || '')) {
+    throw new Error('Bitte einen offiziellen HTTPS-Spiellink mit Ticker-ID eingeben.');
+  }
+  return { id: id.toLowerCase(), region, url: url.href };
+}
+
+export function validLeague(data) {
+  return data && Number.isFinite(Date.parse(data.fetched)) && typeof data.season === 'string'
+    && data.teams && Array.isArray(data.games) && data.games.length > 0
+    && data.games.every(game => game.id && data.teams[game.home] && data.teams[game.away]
+      && Array.isArray(game.tickerIds) && game.tickerIds.every(id => uuidPattern.test(id)));
+}
+
+export function newestSnapshots(snapshots) {
+  const leagues = {};
+  for (const snapshot of snapshots) {
+    if (snapshot?.version !== 2) continue;
+    for (const [key, league] of Object.entries(snapshot.leagues || {})) {
+      if (validLeague(league) && (!leagues[key] || Date.parse(league.fetched) > Date.parse(leagues[key].fetched))) {
+        leagues[key] = league;
+      }
+    }
+  }
+  return { version: 2, leagues };
+}
+
+export function findFixture(snapshot, selection) {
+  const matches = [];
+  for (const league of Object.values(snapshot.leagues)) {
+    for (const game of league.games) {
+      if (selection.id ? selection.region === 'vbl' && game.tickerIds.includes(selection.id) : game.id === selection.fixture) {
+        matches.push({ league, game });
+      }
+    }
+  }
+  return matches.length === 1 ? matches[0] : null;
+}
+
+export function teamSchedule(league, game, team) {
+  const matches = league.games.filter(item => item.home === team || item.away === team);
+  const completed = matches.filter(item => item.result);
+  const record = side => {
+    const results = completed.filter(item => item[side] === team);
+    const wins = results.filter(item => item.result[side === 'home' ? 0 : 1] === 3).length;
+    return `${wins} S / ${results.length - wins} N`;
+  };
+  return {
+    home: record('home'), away: record('away'),
+    past: completed.filter(item => item.date && item.date < game.date).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5),
+    next: matches.filter(item => item.date && game.date && item.date > game.date).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3),
+  };
+}
+
+export function airDistance(a, b) {
+  const radians = value => value * Math.PI / 180;
+  const x = Math.sin(radians(b[0] - a[0]) / 2) ** 2
+    + Math.cos(radians(a[0])) * Math.cos(radians(b[0])) * Math.sin(radians(b[1] - a[1]) / 2) ** 2;
+  return Math.round(6371 * 2 * Math.asin(Math.sqrt(x)));
+}

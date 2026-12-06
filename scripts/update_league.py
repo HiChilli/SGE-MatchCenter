@@ -1,84 +1,395 @@
-import json,re,datetime,urllib.request
+"""Publish a validated snapshot of the official VBL schedules and tables."""
+import csv
+import io
+import json
+import re
+from zipfile import ZipFile
 from concurrent.futures import ThreadPoolExecutor
-from team_profiles import TEAM_PAGE, TEAMS, staff
-from html.parser import HTMLParser
-from pathlib import Path
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
-ROOT='https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/tabellespielplan/'
-SCHEDULE=ROOT+'spielplan.xhtml?playingScheduleMode=full'
-TABLE=ROOT+'tabelle.xhtml'
-class Rows(HTMLParser):
- def __init__(self):
-  super().__init__(convert_charrefs=True); self.rows=[]; self.row=None; self.cell=None; self.links=[]; self.rowlinks=[]
- def handle_starttag(self,tag,attrs):
-  if tag=='tr': self.row=[]; self.rowlinks=[]
-  if tag=='a' and self.row is not None: self.rowlinks.append(dict(attrs).get('href',''))
-  if tag in ('td','th') and self.row is not None: self.cell=[]
- def handle_data(self,data):
-  if self.cell is not None: self.cell.append(data)
- def handle_endtag(self,tag):
-  if tag in ('td','th') and self.cell is not None:
-   self.row.append(' '.join(' '.join(self.cell).split())); self.cell=None
-  if tag=='tr' and self.row is not None:
-   self.rows.append(self.row); self.links.append(self.rowlinks); self.row=None
-def load(url,with_links=False):
- req=urllib.request.Request(url,headers={'User-Agent':'SGE-MatchCenter/0.20 (public league data; scheduled read only)','Accept-Language':'en-US,en;q=0.9'})
- with urllib.request.urlopen(req,timeout=30) as r: html=r.read().decode('utf-8','replace')
- p=Rows();p.feed(html);return list(zip(p.rows,p.links)) if with_links else p.rows
-def date(s):
- s=s.replace('\u202f',' ').replace('\xa0',' ').replace('(*)','').strip()
- for fmt in ('%a, %m/%d/%y, %I:%M %p','%a, %m/%d/%Y, %I:%M %p','%d.%m.%Y %H:%M','%a, %d.%m.%y, %H:%M','%a, %d.%m.%Y, %H:%M'):
-  try:return datetime.datetime.strptime(s,fmt).isoformat(timespec='minutes')
-  except ValueError:pass
- return None
-def parse_table(rows):
- result=[]
- for row in rows:
-  if len(row)<6 or not row[0].isdigit():continue
-  tail=row[-4:]
-  if not (tail[0].isdigit() and tail[1].isdigit() and re.fullmatch(r'\d+:\d+',tail[2]) and tail[3].isdigit()):continue
-  result.append(dict(rank=int(row[0]),name=row[1],played=int(tail[0]),wins=int(tail[1]),sets=tail[2],points=int(tail[3])))
- return result
-def parse_games(rows):
- games={}
- for row,links in rows:
-  if len(row)<5 or not row[1].isdigit():continue
-  d=date(row[0])
-  if not d:continue
-  m=re.match(r'([0-3]):([0-3])(?:\s|/|$)',row[4]);score=[int(m[1]),int(m[2])] if m else None
-  if score and not(max(score)==3 and min(score)<3):score=None
-  games[row[1]]=dict(number=row[1],date=d,home=row[2],away=row[3],result=score,venue=row[4] if not score else '',ticker_ids=sorted(set(u.lower() for link in links if 'sams-score.de' in link or 'vbl-ticker.de' in link for u in re.findall(r'[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}',link))))
- return list(games.values())
-if __name__=='__main__':
- standings=parse_table(load(TABLE));games=parse_games(load(SCHEDULE,True))
- if (len(standings)!=len(TEAMS) or len(games)<100 or
-     {g[k] for g in games for k in ('home','away')} != set(TEAMS)):raise RuntimeError(f'Unexpected source structure: {len(standings)} teams, {len(games)} matches; keep previous file')
- path=Path('league-data.json')
- previous=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
- # Preserve recorded venues when the VBL replaces the venue cell with a score.
- old={g['number']:g for g in previous.get('games',[])}
- for g in games:
-  o=old.get(g['number'],{})
-  if not g['venue'] and all(g[k]==o.get(k) for k in ('date','home','away')):
-   g['venue']=o.get('venue','')
-  if all(g[k]==o.get(k) for k in ('date','home','away')):
-   g['ticker_ids']=sorted(set(g['ticker_ids']+o.get('ticker_ids',[])))
- stamp=datetime.datetime.now(ZoneInfo('Europe/Berlin')).isoformat()
- def profile(item):
-  alias,(team_id,name,city,lat,lng)=item
-  url=f'{TEAM_PAGE}?c.teamId={team_id}&c.view=teamMain'
-  last=previous.get('teams',{}).get(alias,{})
-  coaches=last.get('coaches',[]) if last.get('source')==url else []
-  checked=last.get('checked') if coaches else None
-  if not checked or datetime.datetime.fromisoformat(stamp)-datetime.datetime.fromisoformat(checked)>datetime.timedelta(days=1):
-   try:
-    names=staff(load(url))
-    if names: coaches,checked=names,stamp
-   except Exception as e:
-    print(f'{alias}: keep last confirmed coaching staff ({type(e).__name__})')
-  return alias,dict(name=name,city=city,point=[lat,lng],coaches=coaches,checked=checked,source=url)
- with ThreadPoolExecutor(max_workers=3) as pool:
-  teams=dict(pool.map(profile,TEAMS.items()))
- data=dict(fetched=stamp,sources=[TABLE,SCHEDULE,TEAM_PAGE],standings=standings,games=games,teams=teams)
- Path('league-data.json').write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
- print(f'Validated {len(standings)} teams and {len(games)} matches; {sum(bool(g.get("ticker_ids")) for g in games)} ticker IDs indexed')
+from pathlib import Path
+from urllib.parse import parse_qs, urljoin, urlsplit
+from urllib.request import Request, urlopen
+
+from lxml import html
+
+ORIGIN = 'https://www.volleyball-bundesliga.de/'
+ROOT = urljoin(ORIGIN, 'cms/home/2_bundesliga_frauen/')
+DIVISIONS = ('sued', 'nord', 'pro')
+UUID = r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}'
+
+
+def response_bytes(url):
+    request = Request(url, headers={'User-Agent': 'SGE-MatchCenter (public VBL data)'})
+    with urlopen(request, timeout=25) as response:
+        return response.read()
+
+
+def load(url):
+    request = Request(url, headers={'User-Agent': 'SGE-MatchCenter (public VBL data)'})
+    with urlopen(request, timeout=25) as response:
+        return response.read().decode(response.headers.get_content_charset() or 'utf-8-sig')
+
+
+def clean(value):
+    return ' '.join(value.split())
+
+
+def tree(url):
+    return html.fromstring(re.sub(r'^<\?xml[^>]+>','',load(url)).encode('utf-8'), parser=html.HTMLParser(encoding='utf-8'))
+
+
+def texts(node, xpath):
+    return [clean(x.text_content()) for x in node.xpath(xpath)]
+
+
+def param(url, key):
+    return parse_qs(urlsplit(url).query).get(key, [None])[0]
+
+
+def report_id(url, number):
+    parts = urlsplit(url)
+    if parts.scheme != 'https' or parts.netloc != 'distributor.sams-score.de':
+        return None
+    match = re.fullmatch(rf'/scoresheet/pdf/({UUID})/{re.escape(number)}(?:\.pdf)?/?', parts.path, re.I)
+    return match[1].lower() if match else None
+
+
+def parse_table(page):
+    table = {}
+    for row in page.xpath('//tr[td/a[contains(@href,"teamDetails.xhtml")]]'):
+        cells = texts(row, './td')
+        if len(cells) < 6 or not cells[0].isdigit():
+            continue
+        played, wins, sets, points = cells[-4:]
+        if not (played.isdigit() and wins.isdigit() and points.isdigit() and re.fullmatch(r'\d+:\d+', sets)):
+            continue
+        link = row.xpath('./td[2]/a[contains(@href,"teamDetails.xhtml")]')[0]
+        names = texts(link, './span[contains(@class,"hideLeSmall")]')
+        team = param(link.get('href'), 'teamId')
+        table[team] = dict(name=names[0] if names else clean(link.text_content()),
+                           rank=int(cells[0]), played=int(played), wins=int(wins), sets=sets, points=int(points))
+    return table
+
+
+def parse_schedule(page, csv_text):
+    csv_rows = list(csv.DictReader(io.StringIO(csv_text), delimiter=';'))
+    by_number = {row['#']: row for row in csv_rows}
+    if len(by_number) != len(csv_rows):
+        raise ValueError('Duplicate official match numbers')
+    games = []
+    venue_urls = {}
+    for row in page.xpath('//td[starts-with(@id,"match_")]/parent::tr'):
+        cells = row.xpath('./td')
+        number = clean(cells[1].text_content())
+        data = by_number.pop(number)
+        team_ids = [param(cell.xpath('.//a/@href')[0], 'teamId') for cell in cells[2:4]]
+        details = urljoin(ORIGIN, row.xpath('.//a[contains(@href,"matchDetails.xhtml")]/@href')[0])
+        score = re.match(r'^([0-3]):([0-3])(?:\s|/|$)', data['Ergebnis'])
+        result = list(map(int, score.groups())) if score else None
+        if result and (max(result) != 3 or min(result) == 3):
+            result = None
+        reports = [link for link in row.xpath('.//a/@href') if report_id(link, number)]
+        locations = row.xpath('.//a[contains(@href,"locationDetails.xhtml")]/@href')
+        venue = clean(data['Austragungsort'])
+        venue_url = urljoin(ORIGIN, locations[0]) if locations else None
+        if venue_url:
+            venue_urls.setdefault(venue, set()).add(venue_url)
+        raw_date = data['Datum und Uhrzeit']
+        date = datetime.strptime(raw_date, '%d.%m.%Y, %H:%M:%S').isoformat(timespec='minutes') if raw_date and raw_date != 'Termin folgt' else None
+        games.append(dict(id=param(details, 'matchId'), number=number, date=date, home=team_ids[0], away=team_ids[1],
+                          result=result, venue=venue, venueSource=venue_url, source=details,
+                          tickerIds=sorted({report_id(link, number) for link in reports}),
+                          report=reports[0] if reports else None, season=data['Saison']))
+    if by_number:
+        raise ValueError(f'{len(by_number)} CSV fixtures missing in HTML schedule')
+    for game in games:
+        urls = venue_urls.get(game['venue'], set())
+        if not game['venueSource'] and len(urls) == 1:
+            game['venueSource'] = next(iter(urls))
+    return games
+
+
+def profile(base, team_id, team, old, stamp):
+    source = f'{base}mannschaften.xhtml?c.teamId={team_id}&c.view=teamMain'
+    contact = source.replace('teamMain', 'contact')
+    if 'postal' in old and old.get('checked') and datetime.fromisoformat(stamp) - datetime.fromisoformat(old['checked']) < timedelta(days=1):
+        return {**old, **team}
+    try:
+        roster = tree(source)
+        header = roster.xpath('//*[@data-team-name]/@data-team-name')
+        if team['name'] not in header:
+            raise ValueError(f'Profile team mismatch: {header}')
+        coaches = []
+        for row in roster.xpath('//tr[@data-ri]'):
+            cells = texts(row, './td')
+            if cells and re.match(r'^(?:(?:Co-|Chef)?Trainer|(?:Assistant |Head )?Coach)(?:\b|\s|$)', cells[-1], re.I):
+                parts = cells[0].split(',', 1)
+                name = ' '.join(reversed([p.strip() for p in parts]))
+                if name:
+                    coaches.append(f'{name} ({cells[-1]})')
+        club_page = tree(contact)
+        clubs = club_page.xpath('//*[contains(@class,"BlockContactView")]//h1[following-sibling::p][1]')
+        club = clean(clubs[0].text_content()) if clubs else None
+        address = clubs[0].xpath('./following-sibling::p[1]')[0] if clubs else None
+        address_text = ' '.join(address.itertext()) if address is not None else ''
+        city = re.search(r'\b(\d{5})\s+([^\n]+)', address_text)
+        return {**team, 'source': source, 'contact': contact, 'club': club,
+                'city': clean(city[2]) if city else None, 'postal': city[1] if city else None, 'coaches': list(dict.fromkeys(coaches)), 'checked': stamp}
+    except (OSError, ValueError, IndexError) as error:
+        print(f'{team["name"]}: Profilabruf fehlgeschlagen: {error}')
+        return {**old, **team, 'source': source, 'contact': contact}
+
+
+def fixture_location(game):
+    try:
+        page = tree(game['source'])
+        links = page.xpath('//*[contains(@class,"matchInformationHeader")]//a[contains(@href,"locationDetails.xhtml")]/@href')
+        if len(links) == 1:
+            return urljoin(ORIGIN, links[0])
+    except OSError as error:
+        print(f'{game["source"]}: Spielstätte konnte nicht abgerufen werden: {error}')
+    return None
+
+
+def location(url):
+    try:
+        doc = tree(url)
+        for script in doc.xpath('//script/text()'):
+            point = re.search(r'position: new google\.maps\.LatLng\(([-.\d]+),\s*([-.\d]+)\)', script)
+            if point:
+                city = re.search(r'\b\d{5}\s+([^<]+)<br', script)
+                return dict(point=[float(point[1]), float(point[2])], city=clean(city[1]) if city else None)
+    except OSError as error:
+        print(f'{url}: Spielstätte konnte nicht abgerufen werden: {error}')
+    return None
+
+
+def collect(division, old, stamp):
+    base = f'{ROOT}2_bundesliga_frauen_{division}/'
+    schedule = base + 'tabellespielplan/spielplan.xhtml?playingScheduleMode=full'
+    table = base + 'tabellespielplan/tabelle.xhtml'
+    page = tree(schedule)
+    title = texts(page, '//h1')[0].split('|', 1)[1].strip()
+    csv_url = urljoin(ORIGIN, page.xpath('//a[contains(@href,"PlayingScheduleCsvExport")]/@href')[0])
+    table_source = load(table)
+    teams = parse_table(html.fromstring(table_source.encode('utf-8'), parser=html.HTMLParser(encoding='utf-8')))
+    for row in re.findall(r'data_scoreHistory_\d+\.push\((\{[^\n]*\})\);', table_source):
+        team = json.loads(row)
+        if str(team['id']) in teams and team['name'] == teams[str(team['id'])]['name']:
+            teams[str(team['id'])]['tickerTeamId'] = team['uuid']
+    games = parse_schedule(page, load(csv_url))
+    season = {game['season'] for game in games}
+    if len(season) != 1 or len(teams) < 8 or len(games) < 100:
+        raise ValueError(f'Unexpected official coverage: {len(teams)} teams, {len(games)} matches, {season}')
+    if {game[side] for game in games for side in ('home', 'away')} != set(teams):
+        raise ValueError('Table and schedule contain different team IDs')
+    if old.get('season') != next(iter(season)):
+        old = {}
+    old_games = {game['id']: game for game in old.get('games', [])}
+    for game in games:
+        previous = old_games.get(game['id'], {})
+        if any(previous.get(side) != game[side] for side in ('home', 'away')):
+            continue
+        if previous.get('result') and not game['result']:
+            raise ValueError(f'Source lost confirmed result for {game["number"]}')
+        if previous.get('report') and not game['report']:
+            game['report'] = previous['report']
+        if game['date'] == previous.get('date') or game['report']:
+            game['tickerIds'] = sorted(set(game['tickerIds'] + previous.get('tickerIds', [])))
+            if previous.get('lineup', {}).get('finished') or not game['result']:
+                if 'lineup' in previous:
+                    game['lineup'] = previous['lineup']
+    for team_id, team in teams.items():
+        finished = [g for g in games if g['result'] and team_id in (g['home'], g['away'])]
+        wins = sum(g['result'][int(g['away'] == team_id)] == 3 for g in finished)
+        if (len(finished), wins) != (team['played'], team['wins']):
+            raise ValueError(f'Standings and results disagree for {team["name"]}')
+    locations = old.get('locations', {})
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        missing_venues = [game for game in games if game['venue'] and not game['venueSource']]
+        for game, url in zip(missing_venues, pool.map(fixture_location, missing_venues)):
+            game['venueSource'] = url
+        urls = sorted({game['venueSource'] for game in games if game['venueSource'] and not locations.get(game['venueSource'])})
+        profile_jobs = {key: pool.submit(profile, base, key, team, old.get('teams', {}).get(key, {}), stamp)
+                        for key, team in teams.items()}
+        locations = {**locations, **{url: value for url, value in zip(urls, pool.map(location, urls)) if value}}
+        teams = {key: job.result() for key, job in profile_jobs.items()}
+    return dict(name=title, season=next(iter(season)), sources=[schedule, table, csv_url],
+                fetched=stamp, teams=teams, games=games, locations=locations)
+
+
+def add_points(leagues, previous):
+    def contact_key(team):
+        return team.get('postal'), team.get('city')
+
+    known = {contact_key(team): (team['point'], team.get('pointBasis', 'Vereins-PLZ'))
+             for league in previous.values() for team in league['teams'].values()
+             if all(contact_key(team)) and team.get('point')}
+    teams = [team for league in leagues.values() for team in league['teams'].values() if all(contact_key(team))]
+    missing = {contact_key(team) for team in teams} - known.keys()
+    if missing:
+        try:
+            candidates = {}
+            with ZipFile(io.BytesIO(response_bytes('https://download.geonames.org/export/zip/DE.zip'))) as archive:
+                with archive.open('DE.txt') as source:
+                    for raw in source:
+                        row = raw.decode('utf-8').rstrip('\r\n').split('\t')
+                        for key in missing:
+                            postal, city = key
+                            if row[1] == postal and (row[2] == city or row[2].startswith(city + ' ')) and row[9] and row[10]:
+                                candidates.setdefault(key, set()).add((float(row[9]), float(row[10])))
+            for key, points in candidates.items():
+                if len(points) == 1:
+                    known[key] = (list(next(iter(points))), 'Vereins-PLZ')
+        except (OSError, ValueError) as error:
+            print(f'GeoNames: {error}')
+    unmatched = {key[1] for key in missing - known.keys()}
+    if unmatched:
+        try:
+            candidates = {}
+            with ZipFile(io.BytesIO(response_bytes('https://download.geonames.org/export/dump/DE.zip'))) as archive:
+                with archive.open('DE.txt') as source:
+                    for raw in source:
+                        row = raw.decode('utf-8').split('\t')
+                        if row[2] in unmatched and row[6] == 'P' and row[7] in ('PPL', 'PPLA', 'PPLA2', 'PPLA3', 'PPLC'):
+                            candidates.setdefault(row[2], []).append([float(row[4]), float(row[5])])
+            for key in missing - known.keys():
+                places = candidates.get(key[1], [])
+                if len(places) == 1:
+                    known[key] = (places[0], 'Ortsmitte')
+        except (OSError, ValueError) as error:
+            print(f'GeoNames Orte: {error}')
+    for team in teams:
+        if contact_key(team) in known:
+            team['point'], team['pointBasis'] = known[contact_key(team)]
+
+
+def apply_ticker(leagues, feed, stamp):
+    """Join verified VBL team UUIDs and the exact local fixture time."""
+    entries = {}
+    for day in feed['matchDays']:
+        for match in day['matches']:
+            match_id = match.get('id', '')
+            if not re.fullmatch(UUID, match_id) or not match.get('date'):
+                continue
+            date = datetime.fromtimestamp(match['date'] / 1000, ZoneInfo('Europe/Berlin')).replace(tzinfo=None)
+            key = (match.get('team1'), match.get('team2'), date.isoformat(timespec='minutes'))
+            entries.setdefault(key, set()).add(match_id)
+    matches = 0
+    for league in leagues.values():
+        for game in league['games']:
+            key = tuple(league['teams'][game[side]].get('tickerTeamId') for side in ('home', 'away')) + (game['date'],)
+            candidate = entries.get(key, ())
+            if len(candidate) == 1:
+                match_id = next(iter(candidate))
+                if not game['tickerIds'] or match_id in game['tickerIds']:
+                    game['tickerIds'] = [match_id]
+            if len(game['tickerIds']) != 1:
+                continue
+            match_id = game['tickerIds'][0]
+            state = feed['matchStates'].get(match_id)
+            if not state or state.get('matchUuid') != match_id:
+                continue
+            if state.get('started') and not game['result']:
+                game['liveStatus'] = 'SAMS meldete ' + ('Spielende' if state.get('finished') else 'Spielbeginn')
+                game['liveChecked'] = stamp
+            field = extract_lineup(state, stamp)
+            if field and (field['finished'] or not game.get('lineup', {}).get('finished')):
+                game['lineup'] = field
+                matches += 1
+    print(f'Public VBL ticker: {matches} confirmed lineups')
+
+
+def extract_lineup(state, stamp):
+    lineups = state.get('teamLineups', {})
+    squads = {}
+    substitutions = {}
+    for event in state.get('eventHistory', []):
+        team = event.get('teamCode')
+        if event.get('type') == 'CONFIRM_TEAMSQUAD':
+            squads.setdefault(team, event['teamSquad'])
+        if event.get('type') == 'SUBSTITUTION':
+            substitutions.setdefault(team, []).append(event)
+    teams = []
+    for side in ('team1', 'team2'):
+        squad = squads.get(side, {})
+        on_court = lineups.get(side, {}).get('playerUuids', [])
+        players = {p['uuid']: p for p in squad.get('players', [])}
+        if len(on_court) != 6 or len(set(on_court)) != 6 or not set(on_court) <= players.keys():
+            return None
+
+        def name(person):
+            return ' '.join(filter(None, (person.get('firstName'), person.get('lastName'))))
+
+        def player(uuid, serving=False):
+            person = players[uuid]
+            return dict(name=name(person), number=person.get('jerseyNumber'), libero=person.get('position') == 'LIBERO',
+                        server=serving)
+
+        swaps = [f'{name(players[event["playerInUuid"]])} für {name(players[event["playerOutUuid"]])}'
+                 for event in substitutions.get(side, [])[:3]
+                 if event.get('playerInUuid') in players and event.get('playerOutUuid') in players]
+        teams.append(dict(court=[player(uuid, index == 0 and state.get('serving') == side and not state.get('finished'))
+                                 for index, uuid in enumerate(on_court)],
+                          bench=[player(uuid) for uuid in players if uuid not in on_court], swaps=swaps,
+                          staff=[name(p) for p in squad.get('officials', []) if p.get('function', '').startswith('TRAINER')]))
+    events = [event['timestamp'] for event in state.get('eventHistory', []) if isinstance(event.get('timestamp'), int)]
+    at = datetime.fromtimestamp(max(events) / 1000, timezone.utc).isoformat() if events else stamp
+    return dict(teams=teams, at=at, finished=bool(state.get('finished')))
+
+
+def browser_feed():
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page()
+        with page.expect_response('https://backend.sams-ticker.de/live/indoor/tickers/vbl', timeout=20000) as response:
+            page.goto('https://www.vbl-ticker.de/', wait_until='domcontentloaded', timeout=20000)
+        if not response.value.ok:
+            raise OSError(f'Official VBL ticker returned HTTP {response.value.status}')
+        return response.value.json()
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--ticker', action='store_true', help='Observe the public feed in the official VBL browser page')
+    parser.add_argument('--ticker-capture', type=Path, help='Replay a captured official browser response for verification')
+    args = parser.parse_args()
+    path = Path(__file__).resolve().parents[1] / 'league-data.json'
+    previous = json.loads(path.read_text(encoding='utf-8')).get('leagues', {})
+    leagues = previous.copy()
+    stamp = datetime.now(timezone.utc).isoformat(timespec='seconds')
+    failures = []
+    for division in DIVISIONS:
+        try:
+            leagues[division] = collect(division, previous.get(division, {}), stamp)
+            league = leagues[division]
+            print(f'{division}: {len(league["teams"])} teams, {len(league["games"])} games, '
+                  f'{sum(bool(g["tickerIds"]) for g in league["games"])} ticker mappings')
+        except (OSError, ValueError, IndexError, KeyError) as error:
+            failures.append(division)
+            print(f'{division}: kept previous snapshot: {error}')
+    if set(failures) == set(DIVISIONS) or not set(DIVISIONS) <= leagues.keys():
+        raise SystemExit(f'Snapshot unchanged, failed sources: {", ".join(failures)}')
+    if failures:
+        print(f'::warning::Retained older league snapshots: {", ".join(failures)}')
+    add_points(leagues, previous)
+    if args.ticker_capture:
+        apply_ticker(leagues, json.loads(args.ticker_capture.read_text()), stamp)
+    elif args.ticker:
+        try:
+            apply_ticker(leagues, browser_feed(), stamp)
+        except Exception as error:
+            print(f'::warning::Official ticker unavailable: {error}')
+    ids = [uuid for league in leagues.values() for g in league['games'] for uuid in g['tickerIds']]
+    if len(ids) != len(set(ids)):
+        raise SystemExit('Ambiguous ticker mapping, snapshot unchanged')
+    temporary = path.with_suffix('.tmp')
+    temporary.write_text(json.dumps(dict(version=2, leagues=leagues), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    temporary.replace(path)
+
+
+if __name__ == '__main__':
+    main()
