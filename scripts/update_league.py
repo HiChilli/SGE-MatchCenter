@@ -2,6 +2,7 @@
 import csv
 import io
 import json
+import os
 import re
 from zipfile import ZipFile
 from concurrent.futures import ThreadPoolExecutor
@@ -15,8 +16,10 @@ from lxml import html
 
 if __package__:
     from .career_history import refresh_careers
+    from .youtube_streams import update_streams
 else:
     from career_history import refresh_careers
+    from youtube_streams import update_streams
 
 ORIGIN = 'https://www.volleyball-bundesliga.de/'
 ROOT = urljoin(ORIGIN, 'cms/home/')
@@ -258,6 +261,8 @@ def collect(division, old, stamp):
             if game['attendance'] is None and previous.get('attendance') is not None:
                 game['attendance'] = previous['attendance']
                 game['attendanceChecked'] = previous.get('attendanceChecked', old.get('fetched'))
+            if previous.get('youtube'):
+                game['youtube'] = previous['youtube']
             if previous.get('lineup'):
                 game['lineup'] = previous['lineup']
     for game in games:
@@ -513,6 +518,11 @@ def main():
             apply_ticker(leagues, browser_feed(), stamp)
         except Exception as error:
             print(f'::warning::Official ticker unavailable: {error}')
+    if key := os.getenv('YOUTUBE_API_KEY'):
+        try:
+            print(f'Dyn Volleyball: {update_streams(leagues, key, stamp)} eindeutig zugeordnete Streams')
+        except (OSError, ValueError, KeyError) as error:
+            print(f'::warning::YouTube API unavailable ({type(error).__name__}, HTTP {getattr(error, "code", "unknown")})')
     ids = [uuid for league in leagues.values() for g in league['games'] for uuid in g['tickerIds']]
     if len(ids) != len(set(ids)):
         raise SystemExit('Ambiguous ticker mapping, snapshot unchanged')

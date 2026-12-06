@@ -147,6 +147,7 @@ def check(browser, url, snapshot):
     page.locator('#notes').fill('Bonn-Notiz')
     open_match(page, STUTTGART)
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4646')
+    expect(page.locator('#youtubeAudience a')).to_have_attribute('href', 'https://www.youtube.com/watch?v=_5rl0EwCoak')
     if not any(game.get('attendance') is not None for game in snapshot['leagues']['sued']['games'] if game['number'] == '4646'):
         expect(page.locator('#venueAttendance')).to_have_text('Noch nicht gemeldet')
     for text in ['Erster Zweitliga-Aufstieg oder Einstieg', '2026/27 · Erster Aufstieg',

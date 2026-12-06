@@ -14,6 +14,8 @@ Die linke Spalte zeigt Satz- und Punktestände, erfasste Auszeiten, Kapitänsken
 
 Für Teams unterhalb der 1. Bundesliga liest der Collector die öffentlichen VBL-Spielerprofile. Die Kaderstationen werden wöchentlich aktualisiert. Ein Eintrag im Spielerprofil belegt die Kaderzugehörigkeit. Für die Einsatzzeile braucht es zusätzlich eine bestätigte Aufstellung oder einen Spielbericht. Erste Aufstiege sind mit Primärquellen in `team-briefing.js` erfasst. Wenn nur eine Archivteilnahme belegt ist, wird sie entsprechend bezeichnet.
 
+Für die automatische YouTube-Zuordnung kann ein auf die YouTube Data API v3 beschränkter Google-Cloud-Schlüssel als GitHub-Actions-Secret `YOUTUBE_API_KEY` hinterlegt werden. Der Collector gleicht Titel und Sendezeit der öffentlichen Streams von Dyn Volleyball mit den VBL-Spielen ab. Öffentlich gemeldete gleichzeitige Zuschauer erscheinen mit dem Zeitpunkt des Abrufs. Fehlt eine eindeutige Zuordnung, verlinkt das Briefing die Suche auf dem offiziellen Dyn-Kanal.
+
 ## Entwicklung
 
 - Lokal starten mit `python -m http.server 8750`.

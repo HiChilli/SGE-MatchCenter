@@ -289,6 +289,19 @@ function render() {
   el('matchTitle').textContent = teams.map(team => team.name).join(' – ');
   el('matchInfo').textContent = [league.name, league.season, `Spiel ${game.number}`, dateLabel(game.date), status].join(' · ');
   el('venue').textContent = game.venue || 'Spielstätte offiziell nicht bestätigt';
+  const streaming = el('youtubeAudience');
+  const stream = game.youtube;
+  const streamLink = document.createElement('a');
+  const query = encodeURIComponent(teams.map(team => team.name).join(' - '));
+  streamLink.href = stream?.id ? `https://www.youtube.com/watch?v=${stream.id}` : `https://www.youtube.com/@dynvolleyball/search?query=${query}`;
+  streamLink.target = '_blank';
+  streamLink.rel = 'noopener noreferrer';
+  streamLink.textContent = stream?.id ? 'Dyn-Stream öffnen ↗' : 'Spiel bei Dyn suchen ↗';
+  streaming.replaceChildren(streamLink);
+  if (!game.result && Number.isSafeInteger(stream?.viewers) && stream.viewers >= 0) {
+    streaming.append(document.createElement('br'),
+      `${stream.viewers.toLocaleString('de-DE')} gleichzeitig · Stand ${formatter.format(new Date(stream.checked))} Uhr`);
+  }
   const attendance = Number.isSafeInteger(game.attendance) && game.attendance >= 0;
   el('venueAttendance').textContent = attendance ? game.attendance.toLocaleString('de-DE') : 'Noch nicht gemeldet';
   const audienceSource = el('audienceSource');
