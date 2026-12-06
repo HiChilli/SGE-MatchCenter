@@ -64,7 +64,30 @@
               "rank": 7,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=766159375#samsCmsComponent_208409"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Simona Dammer",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Rote Raben Vilsbiburg",
+              "since": "2021-08-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782359035&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Simona Dammer",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Rote Raben Vilsbiburg",
+              "since": "2020-08-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782359035&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345439": {
           "name": "TV Dingolfing",
@@ -128,7 +151,190 @@
               "rank": 7,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=741509182#samsCmsComponent_208409"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Alba Moser",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Dingolfing",
+              "since": "2025-08-19",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782404606&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Antonia Herpich",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Dingolfing",
+              "since": "2025-09-05",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782812604&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Franziska Koob",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Dingolfing",
+              "since": "2025-08-19",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782404608&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lisa Winkler",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Dingolfing",
+              "since": "2025-08-18",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781985305&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Samira Winkler",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Dingolfing",
+              "since": "2025-08-18",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782404605&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Selina Ebner",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Dingolfing",
+              "since": "2025-08-14",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782404580&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Seona Nganaba",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Dingolfing",
+              "since": "2025-09-20",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=783064948&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Alba Moser",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "NawaRo Straubing",
+              "since": "2024-08-14",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782404606&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Annika Rust",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "NawaRo Straubing",
+              "since": "2025-03-17",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782639928&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Antonia Herpich",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "TV Dingolfing",
+              "since": "2024-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782812604&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Franziska Koob",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "NawaRo Straubing",
+              "since": "2024-08-12",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782404608&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lisa Winkler",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "TV Dingolfing",
+              "since": "2024-08-26",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781985305&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Samira Winkler",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "TV Dingolfing",
+              "since": "2024-08-31",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782404605&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Selina Ebner",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "TV Dingolfing",
+              "since": "2024-08-12",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782404580&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Alba Moser",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "NawaRo Straubing",
+              "since": "2023-09-01",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782404606&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Antonia Herpich",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Wiesbaden",
+              "since": "2023-07-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782812604&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Franziska Koob",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "NawaRo Straubing",
+              "since": "2023-09-01",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782404608&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lisa Winkler",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "TV Dingolfing",
+              "since": "2023-07-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781985305&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Samira Winkler",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "TV Dingolfing",
+              "since": "2023-07-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782404605&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Selina Ebner",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "TV Dingolfing",
+              "since": "2023-09-07",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782404580&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Antonia Herpich",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Frauen",
+              "team": "NawaRo Straubing",
+              "since": "2022-10-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782812604&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Antonia Herpich",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Frauen",
+              "team": "NawaRo Straubing",
+              "since": "2021-10-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782812604&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            12,
+            12
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345638": {
           "name": "Pink Crew München",
@@ -170,7 +376,46 @@
             11.5833
           ],
           "pointBasis": "Vereins-PLZ",
-          "history": []
+          "history": [],
+          "careerStations": [
+            {
+              "player": "Joana Hurler",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Planegg-Krailling",
+              "since": "2025-08-22",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782814505&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Julia Waldinger",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Planegg-Krailling",
+              "since": "2025-08-22",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782814507&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Alessandra Jovy-Heuser",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Allianz MTV Stuttgart",
+              "since": "2014-08-25",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782220493&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Alessandra Jovy-Heuser",
+              "season": "2013/14",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Allianz MTV Stuttgart",
+              "since": "2013-09-08",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782220493&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            18,
+            18
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345608": {
           "name": "TSV Unterhaching",
@@ -225,7 +470,13 @@
               "rank": 8,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=758958934#samsCmsComponent_208409"
             }
-          ]
+          ],
+          "careerStations": [],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345711": {
           "name": "VC Wiesbaden II",
@@ -293,7 +544,46 @@
               "rank": 11,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=69337149#samsCmsComponent_208409"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Christina Varela",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Dingolfing",
+              "since": "2025-08-19",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782411848&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Christina Varela",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "TV Dingolfing",
+              "since": "2024-09-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782411848&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Christina Varela",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "TV Dingolfing",
+              "since": "2023-09-01",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782411848&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Pauline Bietau",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Wiesbaden",
+              "since": "2023-07-22",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782406429&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            12,
+            12
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345586": {
           "name": "TG Bad Soden",
@@ -382,7 +672,46 @@
               "rank": 10,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=166340#samsCmsComponent_208409"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Lia-Tabea Mertens",
+              "season": "2017/18",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Wiesbaden",
+              "since": "2017-08-07",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782432103&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lia-Tabea Mertens",
+              "season": "2016/17",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Wiesbaden",
+              "since": "2016-08-24",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782432103&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lia-Tabea Mertens",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VolleyStars Thüringen",
+              "since": "2015-09-04",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782432103&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lia-Tabea Mertens",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VolleyStars Thüringen",
+              "since": "2014-08-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782432103&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            12,
+            12
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345658": {
           "name": "Black Forest Volleys Offenburg",
@@ -424,7 +753,38 @@
               "rank": 8,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=776309509#samsCmsComponent_208409"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Pia Konprecht",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Frauen",
+              "team": "SC Potsdam",
+              "since": "2022-08-05",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782814430&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Pia Konprecht",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Wiesbaden",
+              "since": "2021-08-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782814430&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Pia Konprecht",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2015-10-17",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782814430&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781346195": {
           "name": "Rote Raben Vilsbiburg II",
@@ -510,7 +870,62 @@
               "rank": 7,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=166340#samsCmsComponent_208409"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Tina De Groot",
+              "season": "2026/27",
+              "competition": "DEKRA 1. Volleyball Bundesliga Frauen",
+              "team": "Rote Raben Vilsbiburg",
+              "since": "2026-11-04",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782055469&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Tina De Groot",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "Rote Raben Vilsbiburg",
+              "since": "2025-09-19",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782055469&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Tina De Groot",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "Rote Raben Vilsbiburg",
+              "since": "2024-11-22",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782055469&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Tina De Groot",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2023-09-07",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782055469&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Michaela Bertalanitsch-Hoch",
+              "season": "2017/18",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Rote Raben Vilsbiburg",
+              "since": "2017-08-21",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782332185&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Michaela Bertalanitsch-Hoch",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Frauen",
+              "team": "NawaRo Straubing",
+              "since": "2015-09-04",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782332185&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            14,
+            14
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781346192": {
           "name": "SG Erfurt electronic",
@@ -552,7 +967,78 @@
             11.0333
           ],
           "pointBasis": "Vereins-PLZ",
-          "history": []
+          "history": [],
+          "careerStations": [
+            {
+              "player": "Mia Anna Stauß",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2025-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782378320&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Mia Anna Stauß",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2024-08-22",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782378320&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Mia Anna Stauß",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2023-08-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782378320&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Sabine Dr. Nemitz",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "SSC Freisen",
+              "since": "2024-04-11",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782177550&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Mia Anna Stauß",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2020-10-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782378320&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Mia Anna Stauß",
+              "season": "2019/20",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2019-09-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782378320&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Sophie Tauchert",
+              "season": "2019/20",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VfB Suhl LOTTO Thüringen",
+              "since": "2019-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782378329&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Sophie Tauchert",
+              "season": "2018/19",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VfB Suhl LOTTO Thüringen",
+              "since": "2018-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782378329&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            17,
+            17
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345690": {
           "name": "SV Karlsruhe-Beiertheim",
@@ -609,7 +1095,22 @@
               "rank": 11,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=758958934#samsCmsComponent_208409"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Larissa Geiger",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "Binder Blaubären TSV Flacht",
+              "since": "2023-09-25",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782231323&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            17,
+            17
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345732": {
           "name": "proWIN Volleys TV Holz",
@@ -685,7 +1186,13 @@
               "rank": 9,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=8750113#samsCmsComponent_208409"
             }
-          ]
+          ],
+          "careerStations": [],
+          "careerCoverage": [
+            14,
+            14
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345875": {
           "name": "Sparda BSP Stuttgart",
@@ -730,7 +1237,38 @@
               "rank": 11,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=770580627#samsCmsComponent_208409"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Marlene Schoof",
+              "season": "2026/27",
+              "competition": "DEKRA 1. Volleyball Bundesliga Frauen",
+              "team": "Binder Blaubären TSV Flacht",
+              "since": "2026-10-06",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782513051&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Sophia Pampel",
+              "season": "2026/27",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Planegg-Krailling",
+              "since": "2026-09-07",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782513046&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Zoe Neboh",
+              "season": "2026/27",
+              "competition": "DEKRA 1. Volleyball Bundesliga Frauen",
+              "team": "Allianz MTV Stuttgart",
+              "since": "2026-09-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782513045&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            14,
+            14
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345746": {
           "name": "SSC Freisen",
@@ -789,7 +1327,78 @@
               "rank": 10,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=749396079#samsCmsComponent_208409"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Doreen Werth",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "SSC Freisen",
+              "since": "2024-08-12",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782161148&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Ida Schneider",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "SSC Freisen",
+              "since": "2024-08-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782497285&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Krystsina Bustamante-Lapko",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "SSC Freisen",
+              "since": "2024-08-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=787958317&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Leonie Dewes",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "SSC Freisen",
+              "since": "2024-08-12",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782161150&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lilli Faus",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "SSC Freisen",
+              "since": "2024-08-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782161693&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Doreen Werth",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "SSC Freisen",
+              "since": "2023-09-05",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782161148&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Krystsina Bustamante-Lapko",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "SSC Freisen",
+              "since": "2023-09-15",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=787958317&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Leonie Dewes",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "SSC Freisen",
+              "since": "2023-08-22",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782161150&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            12,
+            12
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         }
       },
       "games": [
@@ -6418,7 +7027,174 @@
               "rank": 8,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=166822#samsCmsComponent_202247"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Emma Tischer",
+              "season": "2026/27",
+              "competition": "DEKRA 1. Volleyball Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2026-10-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782742078&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Nele Drosihn",
+              "season": "2026/27",
+              "competition": "DEKRA 1. Volleyball Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2026-10-08",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782744173&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Carolin Beining",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "Skurios Volleys Borken",
+              "since": "2024-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782359507&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Josefine Meiser",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "Allbau Volleys Essen",
+              "since": "2024-09-13",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=785094704&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Carolin Beining",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "Skurios Volleys Borken",
+              "since": "2023-08-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782359507&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Ines Bathen",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2022-02-25",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782292970&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Johanna Müller-Scheffsky",
+              "season": "2019/20",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2019-09-25",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782272998&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Ines Bathen",
+              "season": "2017/18",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2017-07-13",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782292970&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Linda Dörendahl",
+              "season": "2017/18",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2018-02-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782292948&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Ines Bathen",
+              "season": "2016/17",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2016-08-10",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782292970&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Linda Dörendahl",
+              "season": "2016/17",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2016-08-10",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782292948&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Ines Bathen",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2015-07-06",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782292970&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Linda Dörendahl",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2015-07-06",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782292948&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Rebecca Schäperklaus",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Wiesbaden",
+              "since": "2015-08-17",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782283157&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Anna Siebert",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VT Aurubis Hamburg",
+              "since": "2014-08-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782273013&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Ines Bathen",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2014-06-25",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782292970&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Linda Dörendahl",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2014-07-18",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782292948&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Rebecca Schäperklaus",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Wiesbaden",
+              "since": "2014-08-25",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782283157&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Ines Bathen",
+              "season": "2013/14",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2013-09-05",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782292970&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Linda Dörendahl",
+              "season": "2013/14",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2013-08-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782292948&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            22,
+            22
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345381": {
           "name": "BBSC Berlin",
@@ -6486,7 +7262,302 @@
               "rank": 8,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=58915883#samsCmsComponent_202247"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Alina Gottlebe-Fröhlich",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "BBSC Berlin",
+              "since": "2025-07-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782236693&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Angelina Meyer",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "BBSC Berlin",
+              "since": "2025-07-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782276909&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Anna-Lena Vogel",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "BBSC Berlin",
+              "since": "2025-07-24",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782350435&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Annalena Grätz",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "BBSC Berlin",
+              "since": "2025-07-31",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782409200&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Antonia Lutz",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "BBSC Berlin",
+              "since": "2025-07-25",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782291077&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Luz Karicia Götte",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "BBSC Berlin",
+              "since": "2025-12-18",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782356897&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Maja Pahlke",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "BBSC Berlin",
+              "since": "2025-08-11",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782359293&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Marie Dreblow",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "ESA Grimma Volleys",
+              "since": "2025-09-15",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782276912&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Melani Ligacheva",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "BBSC Berlin",
+              "since": "2025-08-25",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782350447&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Paula Reinisch",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "BBSC Berlin",
+              "since": "2025-07-25",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782350422&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Romy Birnbaum",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "BBSC Berlin",
+              "since": "2025-08-15",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782409189&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Alina Gottlebe-Fröhlich",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "BBSC Berlin",
+              "since": "2024-08-13",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782236693&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Angelina Meyer",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "BBSC Berlin",
+              "since": "2024-08-13",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782276909&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Annalena Grätz",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "BBSC Berlin",
+              "since": "2024-08-13",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782409200&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Antonia Lutz",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "BBSC Berlin",
+              "since": "2024-08-22",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782291077&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Kristina Dr. Bognar",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "BBSC Berlin",
+              "since": "2024-08-26",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=784397287&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Maja Pahlke",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "ETV Hamburg",
+              "since": "2024-09-05",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782359293&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Marie Dreblow",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "ESA Grimma Volleys",
+              "since": "2024-09-19",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782276912&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Romy Birnbaum",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "BBSC Berlin",
+              "since": "2024-09-20",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782409189&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Anna-Lena Vogel",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "Stralsunder Wildcats",
+              "since": "2023-08-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782350435&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Maja Pahlke",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "Stralsunder Wildcats",
+              "since": "2023-08-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782359293&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Paula Reinisch",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2021-08-26",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782350422&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Paula Reinisch",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2020-08-03",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782350422&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Paula Reinisch",
+              "season": "2019/20",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2019-08-15",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782350422&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Paula Reinisch",
+              "season": "2018/19",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2018-08-17",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782350422&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Annalena Grätz",
+              "season": "2017/18",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2017-08-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782409200&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Paula Reinisch",
+              "season": "2017/18",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2017-12-04",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782350422&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Annalena Grätz",
+              "season": "2016/17",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Köpenicker SC Berlin",
+              "since": "2016-08-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782409200&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lisa Kaiser",
+              "season": "2016/17",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VCO Berlin",
+              "since": "2016-08-08",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782470622&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Annalena Grätz",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Köpenicker SC Berlin",
+              "since": "2015-08-26",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782409200&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lisa Kaiser",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Köpenicker SC Berlin",
+              "since": "2016-03-08",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782470622&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lisa Kaiser",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VCO Berlin",
+              "since": "2015-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782470622&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Annalena Grätz",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VCO Berlin",
+              "since": "2014-07-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782409200&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Kristina Dr. Bognar",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Köpenicker SC Berlin",
+              "since": "2015-01-16",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=784397287&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lisa Kaiser",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Frauen",
+              "team": "SC Potsdam",
+              "since": "2014-08-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782470622&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Kristina Dr. Bognar",
+              "season": "2013/14",
+              "competition": "1. Bundesliga Frauen",
+              "team": "SC Potsdam",
+              "since": "2014-01-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=784397287&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            18,
+            18
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345024": {
           "name": "RC Sorpesee",
@@ -6552,7 +7623,13 @@
               "rank": 12,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=21636791#samsCmsComponent_202247"
             }
-          ]
+          ],
+          "careerStations": [],
+          "careerCoverage": [
+            11,
+            11
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781346220": {
           "name": "Grün-Weiß Eimsbüttel",
@@ -6585,7 +7662,150 @@
             9.9397
           ],
           "pointBasis": "Vereins-PLZ",
-          "history": []
+          "history": [],
+          "careerStations": [
+            {
+              "player": "Feli Anne Clemann",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Frauen",
+              "team": "ETV Hamburger Volksbank Volleys",
+              "since": "2025-08-06",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782477489&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lena Liegert",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Frauen",
+              "team": "ETV Hamburger Volksbank Volleys",
+              "since": "2025-08-06",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782477495&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Feli Anne Clemann",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "ETV Hamburg",
+              "since": "2024-08-20",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782477489&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Gina Köppen",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "ETV Hamburg",
+              "since": "2024-08-13",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=787894996&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lena Liegert",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "ETV Hamburg",
+              "since": "2024-09-05",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782477495&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Maja Henrike Lange",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "ETV Hamburg",
+              "since": "2024-08-13",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782503845&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Feli Anne Clemann",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "ETV Hamburg",
+              "since": "2023-09-18",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782477489&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Gina Köppen",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "ETV Hamburg",
+              "since": "2023-08-17",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=787894996&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Jana Grathwol",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "DSHS SnowTrex Köln",
+              "since": "2023-06-26",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782822418&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lena Liegert",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "ETV Hamburg",
+              "since": "2023-09-08",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782477495&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Maja Henrike Lange",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "ETV Hamburg",
+              "since": "2023-11-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782503845&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lena Liegert",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2022-08-22",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782477495&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lena Liegert",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2021-09-06",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782477495&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Gina Köppen",
+              "season": "2017/18",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VCO Berlin",
+              "since": "2017-08-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=787894996&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Gina Köppen",
+              "season": "2016/17",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VCO Berlin",
+              "since": "2016-08-09",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=787894996&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Gina Köppen",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schweriner SC",
+              "since": "2015-09-24",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=787894996&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Gina Köppen",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schweriner SC",
+              "since": "2015-02-04",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=787894996&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            16,
+            16
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344954": {
           "name": "SC Potsdam",
@@ -6623,7 +7843,30 @@
             13.1273
           ],
           "pointBasis": "Vereins-PLZ",
-          "history": []
+          "history": [],
+          "careerStations": [
+            {
+              "player": "Leni Kirchhoff",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Frauen",
+              "team": "SC Potsdam",
+              "since": "2025-08-18",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782273455&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Leni Kirchhoff",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Frauen",
+              "team": "SC Potsdam",
+              "since": "2024-09-12",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782273455&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            14,
+            14
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345002": {
           "name": "VC Osnabrück",
@@ -6662,7 +7905,54 @@
               "rank": 10,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=776309163#samsCmsComponent_202247"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Antonia Theresa Meiser",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "Allbau Volleys Essen",
+              "since": "2024-09-13",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782555751&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Antonia Theresa Meiser",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "Allbau Volleys Essen",
+              "since": "2023-09-07",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782555751&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Maya Sendner",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Neuwied 77",
+              "since": "2023-08-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782440910&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Maya Sendner",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Neuwied 77",
+              "since": "2022-08-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782440910&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Maya Sendner",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2021-11-04",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782440910&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            13,
+            13
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344975": {
           "name": "SSF Bonn",
@@ -6713,7 +8003,30 @@
               "rank": 9,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=770581327#samsCmsComponent_202247"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Klara Single",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Neuwied 77",
+              "since": "2023-08-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782142059&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Klara Single",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Neuwied 77",
+              "since": "2022-08-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782142059&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344802": {
           "name": "Team 48 Hildesheim",
@@ -6763,7 +8076,22 @@
               "rank": 9,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=766158991#samsCmsComponent_202247"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Benja Lensing",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Waldgirmes",
+              "since": "2025-06-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=787964076&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781346431": {
           "name": "FC 47 Leschede",
@@ -6798,7 +8126,13 @@
             7.3
           ],
           "pointBasis": "Vereins-PLZ",
-          "history": []
+          "history": [],
+          "careerStations": [],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345397": {
           "name": "TV Hörde",
@@ -6842,7 +8176,150 @@
               "rank": 6,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=770581327#samsCmsComponent_202247"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Anna Böhm",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Hörde",
+              "since": "2025-07-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782118967&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Dana Kastrup",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Hörde",
+              "since": "2025-08-06",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782118973&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Frauke Böcker",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Hörde",
+              "since": "2025-07-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781938749&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Hannah Köster",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Hörde",
+              "since": "2025-08-06",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782118985&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Ines Rösner",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "Eintracht Spontent Düsseldorf",
+              "since": "2025-09-03",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782163227&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Isabelle Rosmus",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Hörde",
+              "since": "2025-08-08",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781935201&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lara Loose",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "Eintracht Spontent Düsseldorf",
+              "since": "2025-09-03",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782308154&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lynn Kosina",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Hörde",
+              "since": "2025-08-08",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782118971&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Maren Mäß",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Hörde",
+              "since": "2025-08-06",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781938750&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Samanta Gega",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Hörde",
+              "since": "2025-09-09",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782408788&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Svenja Mumm",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Hörde",
+              "since": "2025-08-08",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781938751&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Vanessa Gorny",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Hörde",
+              "since": "2025-08-08",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781938748&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Wiebke Putzmann",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "TV Hörde",
+              "since": "2025-08-06",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781938747&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Ines Rösner",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "Allbau Volleys Essen",
+              "since": "2024-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782163227&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lara Loose",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "Allbau Volleys Essen",
+              "since": "2024-08-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782308154&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Maren Mäß",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "Allbau Volleys Essen",
+              "since": "2024-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781938750&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Maren Mäß",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "Allbau Volleys Essen",
+              "since": "2023-07-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781938750&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            17,
+            17
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345039": {
           "name": "Schweriner SC II",
@@ -6903,7 +8380,22 @@
               "rank": 9,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=166822#samsCmsComponent_202247"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Livia König",
+              "season": "2026/27",
+              "competition": "DEKRA 1. Volleyball Bundesliga Frauen",
+              "team": "SSC Palmberg Schwerin",
+              "since": "2026-10-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782486095&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            16,
+            16
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345061": {
           "name": "VCO Münster",
@@ -6956,7 +8448,78 @@
               "rank": 14,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=749395692#samsCmsComponent_202247"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Carlotta Grun",
+              "season": "2026/27",
+              "competition": "DEKRA 1. Volleyball Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2026-10-13",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782406562&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Diane Seybering",
+              "season": "2026/27",
+              "competition": "DEKRA 1. Volleyball Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2026-10-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782406717&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Franziska Heil",
+              "season": "2026/27",
+              "competition": "DEKRA 1. Volleyball Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2026-10-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782406715&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lena Schultze",
+              "season": "2026/27",
+              "competition": "DEKRA 1. Volleyball Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2026-10-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782406716&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Zoé-Marie Lengersdorf",
+              "season": "2026/27",
+              "competition": "DEKRA 1. Volleyball Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2026-11-05",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782766230&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Diane Seybering",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2025-09-04",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782406717&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Franziska Heil",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2025-09-08",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782406715&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lena Schultze",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2025-09-03",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782406716&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            18,
+            18
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344913": {
           "name": "BSV Ostbevern",
@@ -7011,7 +8574,38 @@
               "rank": 10,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=758958535#samsCmsComponent_202247"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Lara Dabrowski",
+              "season": "2025/26",
+              "competition": "Sparda 2. Liga Pro",
+              "team": "Eintracht Spontent Düsseldorf",
+              "since": "2025-09-03",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=787716364&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Finja Kurtz",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Neuwied 77",
+              "since": "2024-01-03",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782401900&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lara Dabrowski",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "Allbau Volleys Essen",
+              "since": "2023-07-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=787716364&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344821": {
           "name": "TUSA City Girls Düsseldorf",
@@ -7065,7 +8659,30 @@
               "rank": 7,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=776309163#samsCmsComponent_202247"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Fabienne Schuldt",
+              "season": "2024/25",
+              "competition": "2. Bundesliga Frauen Pro",
+              "team": "BayerVolleys Leverkusen",
+              "since": "2024-09-16",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782126285&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Fabienne Schuldt",
+              "season": "2023/24",
+              "competition": "2. Bundesliga Frauen Pro - powered by SnowTrex",
+              "team": "TSV Bayer 04 Leverkusen",
+              "since": "2023-07-31",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782126285&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         }
       },
       "games": [
@@ -13369,7 +14986,94 @@
           "mvp": [
             "Jordan Shrea Karlen · 4 Auszeichnungen",
             "Marie Hänle · 4 Auszeichnungen"
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Lilly Bietau",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Wiesbaden",
+              "since": "2025-11-18",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782105738&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Marlene Katharina Rieger",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Wiesbaden",
+              "since": "2025-09-19",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782105698&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Marie Hänle",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Frauen",
+              "team": "SSC Palmberg Schwerin",
+              "since": "2024-08-07",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782038914&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Marlene Katharina Rieger",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Wiesbaden",
+              "since": "2024-09-26",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782105698&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Marie Hänle",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Frauen",
+              "team": "SSC Palmberg Schwerin",
+              "since": "2023-12-07",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782038914&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Marie Hänle",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VfB Suhl LOTTO Thüringen",
+              "since": "2023-08-24",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782038914&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Marie Hänle",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Dresdner SC",
+              "since": "2023-01-31",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782038914&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Marie Hänle",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Frauen",
+              "team": "NawaRo Straubing",
+              "since": "2022-10-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782038914&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Marie Hänle",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Frauen",
+              "team": "NawaRo Straubing",
+              "since": "2021-09-01",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782038914&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Marie Hänle",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Frauen",
+              "team": "NawaRo Straubing",
+              "since": "2020-09-11",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782038914&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            13,
+            13
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345315": {
           "name": "Sparkassen Wildcats Stralsund",
@@ -13410,7 +15114,22 @@
           "mvp": [
             "Moara Santos · 2 Auszeichnungen",
             "Junora Vagele · 2 Auszeichnungen"
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Janneke Lene Füllgrabe",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Wiesbaden",
+              "since": "2025-03-13",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782248836&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345224": {
           "name": "TV Planegg-Krailling",
@@ -13479,7 +15198,46 @@
           "mvpSource": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_pro/mvp/mvp.xhtml",
           "mvp": [
             "Anne Miller · 4 Auszeichnungen"
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Elisabeth Kettenbach",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Neuwied 77",
+              "since": "2023-08-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782411879&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Elisabeth Kettenbach",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Neuwied 77",
+              "since": "2022-08-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782411879&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Elisabeth Kettenbach",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Frauen",
+              "team": "NawaRo Straubing",
+              "since": "2021-09-01",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782411879&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Elisabeth Kettenbach",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Frauen",
+              "team": "NawaRo Straubing",
+              "since": "2020-09-01",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782411879&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            14,
+            14
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345125": {
           "name": "TV Waldgirmes",
@@ -13528,7 +15286,22 @@
           "mvpSource": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_pro/mvp/mvp.xhtml",
           "mvp": [
             "Greta Martin · 3 Auszeichnungen"
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Maja Löcker",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Ladies in Black Aachen",
+              "since": "2021-11-05",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782153096&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            13,
+            13
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344876": {
           "name": "SCU Emlichheim",
@@ -13631,7 +15404,70 @@
           "mvpSource": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_pro/mvp/mvp.xhtml",
           "mvp": [
             "Jana Brüning · 2 Auszeichnungen"
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Jana Franziska Poll",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Ladies in Black Aachen",
+              "since": "2022-07-26",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782786457&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Jana Franziska Poll",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Ladies in Black Aachen",
+              "since": "2021-08-10",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782786457&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Jana Franziska Poll",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Ladies in Black Aachen",
+              "since": "2020-08-24",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782786457&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Jana Franziska Poll",
+              "season": "2018/19",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Allianz MTV Stuttgart",
+              "since": "2018-08-01",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782786457&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Jana Franziska Poll",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VT Aurubis Hamburg",
+              "since": "2015-09-09",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782786457&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Jana Franziska Poll",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schweriner SC",
+              "since": "2014-07-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782786457&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Jana Franziska Poll",
+              "season": "2013/14",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schweriner SC",
+              "since": "2013-10-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782786457&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            12,
+            12
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345470": {
           "name": "Neuseenland-Volleys Markkleeberg",
@@ -13675,7 +15511,102 @@
           "mvpSource": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_pro/mvp/mvp.xhtml",
           "mvp": [
             "Meghan Barthel · 3 Auszeichnungen"
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Meghan Barthel",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Ladies in Black Aachen",
+              "since": "2024-07-16",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782341615&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Tabea-Éliane Dreiack",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2025-02-04",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781868259&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Meghan Barthel",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2022-07-07",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782341615&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Meghan Barthel",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2021-08-18",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782341615&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Bianka Werner",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2020-11-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781868275&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Meghan Barthel",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2020-09-01",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782341615&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Meghan Barthel",
+              "season": "2019/20",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Dresdner SC",
+              "since": "2019-10-04",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782341615&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Steffi Martha Kuhn",
+              "season": "2018/19",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VfB Suhl LOTTO Thüringen",
+              "since": "2018-08-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782341617&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Franziska Nitsche",
+              "season": "2017/18",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Dresdner SC",
+              "since": "2017-10-12",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781868269&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Steffi Martha Kuhn",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Dresdner SC",
+              "since": "2014-10-01",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782341617&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Steffi Martha Kuhn",
+              "season": "2013/14",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Dresdner SC",
+              "since": "2013-09-19",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782341617&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            13,
+            13
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345162": {
           "name": "DSHS SnowTrex Köln",
@@ -13764,7 +15695,22 @@
           "mvpSource": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_pro/mvp/mvp.xhtml",
           "mvp": [
             "Emelie Siegner · 4 Auszeichnungen"
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Betty Lange",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Frauen",
+              "team": "SSC Palmberg Schwerin",
+              "since": "2023-10-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781960943&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            14,
+            14
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345255": {
           "name": "BayerVolleys Leverkusen",
@@ -13812,7 +15758,38 @@
           "mvpSource": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_pro/mvp/mvp.xhtml",
           "mvp": [
             "Marian Mischo · 4 Auszeichnungen"
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Alice Turmovich",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VC Neuwied 77",
+              "since": "2023-01-17",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782409160&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Erika Kildau",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2021-08-20",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782347568&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Erika Kildau",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Frauen",
+              "team": "USC Münster",
+              "since": "2020-11-07",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782347568&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            13,
+            13
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345201": {
           "name": "VfL Oythe",
@@ -13900,7 +15877,38 @@
           "mvpSource": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_pro/mvp/mvp.xhtml",
           "mvp": [
             "Annelis Lotte Denise Tyws · 5 Auszeichnungen"
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Mia Mercedes Kettner",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2024-08-22",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782142326&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Mia Mercedes Kettner",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2022-10-17",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782142326&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Mia Mercedes Kettner",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2022-01-16",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782142326&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            12,
+            12
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345486": {
           "name": "VCO Dresden",
@@ -14004,7 +16012,38 @@
           "mvpSource": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_pro/mvp/mvp.xhtml",
           "mvp": [
             "Zoe Albert · 2 Auszeichnungen"
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Esenia Fomenko",
+              "season": "2026/27",
+              "competition": "DEKRA 1. Volleyball Bundesliga Frauen",
+              "team": "Dresdner SC",
+              "since": "2026-10-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782362020&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Helena Leicht",
+              "season": "2026/27",
+              "competition": "DEKRA 1. Volleyball Bundesliga Frauen",
+              "team": "Dresdner SC",
+              "since": "2026-10-05",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782361828&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Jette Hippel",
+              "season": "2026/27",
+              "competition": "DEKRA 1. Volleyball Bundesliga Frauen",
+              "team": "Dresdner SC",
+              "since": "2026-10-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782361923&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            16,
+            16
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345359": {
           "name": "ESA Grimma Volleys",
@@ -14056,7 +16095,174 @@
             }
           ],
           "mvpSource": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_pro/mvp/mvp.xhtml",
-          "mvp": []
+          "mvp": [],
+          "careerStations": [
+            {
+              "player": "Lena Linke",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2025-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782794623&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lena Linke",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Dresdner SC",
+              "since": "2024-08-13",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782794623&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lena Linke",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Dresdner SC",
+              "since": "2023-08-11",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782794623&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Jenni Liu",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VfB Suhl LOTTO Thüringen",
+              "since": "2022-11-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782914793&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lena Linke",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Dresdner SC",
+              "since": "2022-08-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782794623&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Sophie Dreblow",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Dresdner SC",
+              "since": "2022-08-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782210263&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lena Linke",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Dresdner SC",
+              "since": "2021-09-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782794623&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Sophie Dreblow",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Dresdner SC",
+              "since": "2021-06-25",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782210263&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lena Linke",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Dresdner SC",
+              "since": "2020-10-07",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782794623&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Sophie Dreblow",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Frauen",
+              "team": "NawaRo Straubing",
+              "since": "2020-09-20",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782210263&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Sophie Dreblow",
+              "season": "2019/20",
+              "competition": "1. Bundesliga Frauen",
+              "team": "NawaRo Straubing",
+              "since": "2019-09-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782210263&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Jenni Liu",
+              "season": "2018/19",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VCO Berlin",
+              "since": "2018-08-20",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782914793&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Sophie Dreblow",
+              "season": "2018/19",
+              "competition": "1. Bundesliga Frauen",
+              "team": "NawaRo Straubing",
+              "since": "2018-08-31",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782210263&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Jenni Liu",
+              "season": "2017/18",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VCO Berlin",
+              "since": "2017-10-11",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782914793&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Sophie Dreblow",
+              "season": "2017/18",
+              "competition": "1. Bundesliga Frauen",
+              "team": "SC Potsdam",
+              "since": "2017-07-17",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782210263&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Sophie Dreblow",
+              "season": "2016/17",
+              "competition": "1. Bundesliga Frauen",
+              "team": "SC Potsdam",
+              "since": "2016-06-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782210263&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Sophie Dreblow",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Frauen",
+              "team": "SC Potsdam",
+              "since": "2015-10-09",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782210263&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Sophie Dreblow",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Frauen",
+              "team": "VCO Berlin",
+              "since": "2015-10-13",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782210263&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Sophie Dreblow",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Frauen",
+              "team": "SC Potsdam",
+              "since": "2014-08-19",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782210263&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Sophie Dreblow",
+              "season": "2013/14",
+              "competition": "1. Bundesliga Frauen",
+              "team": "SC Potsdam",
+              "since": "2013-10-07",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782210263&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            13,
+            13
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345303": {
           "name": "Eintracht Spontent Düsseldorf",
@@ -14096,7 +16302,22 @@
           "mvpSource": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_pro/mvp/mvp.xhtml",
           "mvp": [
             "Elena Bullemer · 2 Auszeichnungen"
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Lena Bernhard",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Skurios Volleys Borken",
+              "since": "2025-07-31",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782234026&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            13,
+            13
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781345807": {
           "name": "SV Lohhof",
@@ -14191,7 +16412,62 @@
             }
           ],
           "mvpSource": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_pro/mvp/mvp.xhtml",
-          "mvp": []
+          "mvp": [],
+          "careerStations": [
+            {
+              "player": "Milica Miljkovic",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Ladies in Black Aachen",
+              "since": "2025-10-07",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782409709&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Mona Boyer",
+              "season": "2016/17",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Rote Raben Vilsbiburg",
+              "since": "2016-07-12",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782409708&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Natascha Oßner-Niemczyk",
+              "season": "2016/17",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Schwarz-Weiß Erfurt",
+              "since": "2016-11-16",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782409703&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Mona Boyer",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Rote Raben Vilsbiburg",
+              "since": "2015-06-11",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782409708&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Natascha Oßner-Niemczyk",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Frauen",
+              "team": "NawaRo Straubing",
+              "since": "2015-09-01",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782409703&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Mona Boyer",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Frauen",
+              "team": "Köpenicker SC Berlin",
+              "since": "2014-08-18",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782409708&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            17,
+            17
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         }
       },
       "games": [
@@ -32704,7 +34980,46 @@
           "mvp": [
             "Sebastian Dinges · 5 Auszeichnungen"
           ],
-          "history": []
+          "history": [],
+          "careerStations": [
+            {
+              "player": "Nico Wegner",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "SWD powervolleys Düren",
+              "since": "2025-08-18",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782359193&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Nico Wegner",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "SWD powervolleys Düren",
+              "since": "2024-07-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782359193&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Nils Becker",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "SWD powervolleys Düren",
+              "since": "2024-08-26",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782359190&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Nico Wegner",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "SWD powervolleys Düren",
+              "since": "2023-08-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782359193&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344115": {
           "name": "Kieler TV",
@@ -32778,7 +35093,22 @@
               "rank": 12,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/archiv/2_bundesliga_frauen_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=166822#samsCmsComponent_202247"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Erik Niederlücke",
+              "season": "2018/19",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2018-08-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782478983&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            14,
+            14
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344319": {
           "name": "FC Schüttorf 09",
@@ -32867,7 +35197,62 @@
               "rank": 8,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=166582#samsCmsComponent_208406"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Lennart Heinz Fuchs",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "BADEN VOLLEYS SSC Karlsruhe",
+              "since": "2024-08-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782255759&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Felix Orthmann",
+              "season": "2019/20",
+              "competition": "1. Bundesliga Männer",
+              "team": "Volleyball Bisons Bühl",
+              "since": "2019-08-19",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782255764&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Felix Orthmann",
+              "season": "2018/19",
+              "competition": "1. Bundesliga Männer",
+              "team": "Volleyball Bisons Bühl",
+              "since": "2018-08-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782255764&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Felix Orthmann",
+              "season": "2017/18",
+              "competition": "1. Bundesliga Männer",
+              "team": "Volleyball Bisons Bühl",
+              "since": "2017-08-14",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782255764&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Felix Orthmann",
+              "season": "2016/17",
+              "competition": "1. Bundesliga Männer",
+              "team": "TV Ingersoll Bühl",
+              "since": "2016-08-24",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782255764&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Felix Orthmann",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Männer",
+              "team": "TV Rottenburg",
+              "since": "2015-08-03",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782255764&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            12,
+            12
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344230": {
           "name": "PSV Neustrelitz",
@@ -32925,7 +35310,46 @@
               "rank": 3,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=749395338#samsCmsComponent_208406"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Paul Sprung",
+              "season": "2017/18",
+              "competition": "1. Bundesliga Männer",
+              "team": "Netzhoppers SolWo Königspark KW",
+              "since": "2017-08-01",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782461770&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Paul Sprung",
+              "season": "2016/17",
+              "competition": "1. Bundesliga Männer",
+              "team": "Netzhoppers SolWo Königspark KW",
+              "since": "2016-08-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782461770&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Paul Sprung",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Männer",
+              "team": "NETZHOPPERS KW-Bestensee",
+              "since": "2015-09-17",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782461770&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Paul Sprung",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Männer",
+              "team": "NETZHOPPERS KW-Bestensee",
+              "since": "2014-08-15",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782461770&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781346152": {
           "name": "USC Braunschweig",
@@ -32991,7 +35415,13 @@
               "rank": 8,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=8749913#samsCmsComponent_208406"
             }
-          ]
+          ],
+          "careerStations": [],
+          "careerCoverage": [
+            16,
+            16
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344165": {
           "name": "TSV Giesen GRIZZLYS II",
@@ -33042,7 +35472,54 @@
               "rank": 4,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=766158262#samsCmsComponent_208406"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Julian Yingjing Hoyer",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "VC Bitterfeld-Wolfen",
+              "since": "2023-08-24",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782401045&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Julian Yingjing Hoyer",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2020-07-16",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782401045&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Onno Möller",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2020-09-18",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782401039&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Julian Yingjing Hoyer",
+              "season": "2018/19",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2018-10-17",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782401045&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Marius Appel",
+              "season": "2018/19",
+              "competition": "1. Bundesliga Männer",
+              "team": "HELIOS GRIZZLYS Giesen",
+              "since": "2018-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782401029&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            14,
+            14
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344214": {
           "name": "SV Lindow-Gransee",
@@ -33122,7 +35599,70 @@
               "rank": 6,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=166582#samsCmsComponent_208406"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Daniel Hähnert",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "Energiequelle Netzhoppers KW",
+              "since": "2024-08-26",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781902794&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Odin Gnilitza",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "Energiequelle Netzhoppers KW",
+              "since": "2024-08-15",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781902792&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Daniel Hähnert",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "Energiequelle Netzhoppers KW",
+              "since": "2023-08-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781902794&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Odin Gnilitza",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "Energiequelle Netzhoppers KW",
+              "since": "2023-08-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781902792&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Vincent-Noah Sitte",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "Energiequelle Netzhoppers KW",
+              "since": "2023-09-22",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781902800&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Adrian Lennart Klooss",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Männer",
+              "team": "Netzhoppers KW-Bestensee",
+              "since": "2020-08-18",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781902796&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Adrian Lennart Klooss",
+              "season": "2019/20",
+              "competition": "1. Bundesliga Männer",
+              "team": "Netzhoppers KW-Bestensee",
+              "since": "2019-09-26",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781902796&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344053": {
           "name": "VV Humann Essen",
@@ -33217,7 +35757,13 @@
               "rank": 12,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=166582#samsCmsComponent_208406"
             }
-          ]
+          ],
+          "careerStations": [],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781346149": {
           "name": "Eimsbütteler TV",
@@ -33250,7 +35796,30 @@
             9.99302
           ],
           "pointBasis": "Ortsmitte",
-          "history": []
+          "history": [],
+          "careerStations": [
+            {
+              "player": "Kjell Christian Molzen",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Männer",
+              "team": "United Volleys Frankfurt",
+              "since": "2020-09-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782421464&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Stefan Köhler",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Männer",
+              "team": "SVG Lüneburg",
+              "since": "2014-07-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782408978&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            16,
+            16
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344280": {
           "name": "MLK Volleys Köln",
@@ -33292,7 +35861,22 @@
               "rank": 5,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=776310191#samsCmsComponent_208406"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Valters Lagzdins",
+              "season": "2013/14",
+              "competition": "1. Bundesliga Männer",
+              "team": "TV Ingersoll Bühl",
+              "since": "2013-09-04",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782371558&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            17,
+            17
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344133": {
           "name": "TuB Bocholt",
@@ -33380,7 +35964,38 @@
               "rank": 10,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=166582#samsCmsComponent_208406"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Noah Van Dam",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "SV Warnemünde",
+              "since": "2025-09-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782555798&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Rudy Schneider",
+              "season": "2018/19",
+              "competition": "1. Bundesliga Männer",
+              "team": "SWD powervolleys DÜREN",
+              "since": "2018-08-31",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=784250388&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Rudy Schneider",
+              "season": "2017/18",
+              "competition": "1. Bundesliga Männer",
+              "team": "SWD powervolleys DÜREN",
+              "since": "2017-11-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=784250388&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            13,
+            13
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344673": {
           "name": "VC Juniors Frankfurt",
@@ -33425,7 +36040,78 @@
               "rank": 13,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_nord/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=770581984#samsCmsComponent_208406"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Arne Skreba",
+              "season": "2026/27",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2026-10-13",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782452129&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Henri Laurenz Rahe",
+              "season": "2026/27",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2026-10-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782452122&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Kalle Matti Kreuzer",
+              "season": "2026/27",
+              "competition": "1. Bundesliga Männer",
+              "team": "Barock Volleys MTV Ludwigsburg",
+              "since": "2026-09-07",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782452237&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Luk Hansen",
+              "season": "2026/27",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2026-11-18",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782452113&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Malte Förster",
+              "season": "2026/27",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2026-07-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=785437666&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Arne Skreba",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2025-12-12",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782452129&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Kalle Matti Kreuzer",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2025-10-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782452237&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Kalle Matti Kreuzer",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2025-01-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782452237&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            20,
+            20
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781346154": {
           "name": "TERRA Tebu Volleys",
@@ -33453,7 +36139,13 @@
           "checked": "2026-12-06T12:10:46+00:00",
           "mvpSource": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/2_bundesliga_maenner_nord/mvp.xhtml",
           "mvp": [],
-          "history": []
+          "history": [],
+          "careerStations": [],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         }
       },
       "games": [
@@ -38614,7 +41306,30 @@
               "rank": 10,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=69338028#samsCmsComponent_208410"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Ben Bierwisch",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Männer",
+              "team": "United Volleys Frankfurt",
+              "since": "2020-09-21",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782362591&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Ben Bierwisch",
+              "season": "2019/20",
+              "competition": "1. Bundesliga Männer",
+              "team": "United Volleys Frankfurt",
+              "since": "2019-10-22",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782362591&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            12,
+            12
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781343434": {
           "name": "ASV Dachau",
@@ -38662,7 +41377,190 @@
               "rank": 8,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=166123#samsCmsComponent_208410"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Fabian Suck",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2025-08-26",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782238465&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Luca Russelmann",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2025-08-26",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782238121&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Luca Schwarz",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2025-08-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782238466&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Patrick Rupprecht",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2025-08-19",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782314627&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Tobias Besenböck",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2025-08-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782237977&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Yannick Quedzuweit",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2025-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782646225&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Fabian Suck",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2024-08-18",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782238465&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Luca Russelmann",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2024-08-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782238121&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Marvin Primus",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2024-08-19",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782238464&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Patrick Rupprecht",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2024-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782314627&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Tobias Besenböck",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2024-07-20",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782237977&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Yannick Quedzuweit",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2024-11-06",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782646225&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Fabian Suck",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2023-08-31",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782238465&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Luca Russelmann",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2023-09-04",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782238121&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Marvin Primus",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2023-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782238464&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Moritz Teichmann",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2023-08-31",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782238463&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Patrick Rupprecht",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2023-09-06",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782314627&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Tobias Besenböck",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2023-08-31",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782237977&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Patrick Rupprecht",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2022-08-09",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782314627&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Fabian Suck",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Männer",
+              "team": "WWK Volleys Herrsching",
+              "since": "2022-01-26",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782238465&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Patrick Rupprecht",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2021-10-05",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782314627&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Fabian Suck",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Unterhaching",
+              "since": "2020-09-10",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782238465&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344633": {
           "name": "CERATONIA Volleys Eltmann",
@@ -38706,7 +41604,102 @@
               "rank": 9,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=770581656#samsCmsComponent_208410"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Arshia Feizollahi",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "cerebricks VOLLEY GOATS Mitteldt.",
+              "since": "2025-08-21",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782766657&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Aaron Neumann",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "VC Bitterfeld-Wolfen",
+              "since": "2024-08-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782152223&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Arshia Feizollahi",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "BADEN VOLLEYS SSC Karlsruhe",
+              "since": "2024-08-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782766657&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Benedikt Gerken",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "VC Bitterfeld-Wolfen",
+              "since": "2024-08-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782136896&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Benedikt Gerken",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "VC Bitterfeld-Wolfen",
+              "since": "2023-08-17",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782136896&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Melf Urban",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Männer",
+              "team": "SWD powervolleys Düren",
+              "since": "2022-08-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782098748&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Melf Urban",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Männer",
+              "team": "SWD powervolleys Düren",
+              "since": "2021-09-24",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782098748&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Melf Urban",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Männer",
+              "team": "United Volleys Frankfurt",
+              "since": "2020-09-21",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782098748&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Tobias Werner",
+              "season": "2019/20",
+              "competition": "1. Bundesliga Männer",
+              "team": "HEITEC Volleys Eltmann",
+              "since": "2019-08-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782098892&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Alexander Duncan-Thibault",
+              "season": "2018/19",
+              "competition": "1. Bundesliga Männer",
+              "team": "TV Rottenburg",
+              "since": "2018-10-01",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782504619&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Johannes Engel",
+              "season": "2013/14",
+              "competition": "1. Bundesliga Männer",
+              "team": "VSG Coburg/Grub",
+              "since": "2013-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782098603&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344528": {
           "name": "TuS Kriftel",
@@ -38772,7 +41765,38 @@
               "rank": 11,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=741509832#samsCmsComponent_208410"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Lucas Alexander Eichborn",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2025-08-08",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781979415&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lucas Alexander Eichborn",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2024-09-20",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781979415&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Pascal Eichler",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "VC Bitterfeld-Wolfen",
+              "since": "2024-08-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781979396&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            17,
+            17
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344580": {
           "name": "L.E. Volleys",
@@ -38854,7 +41878,70 @@
               "rank": 1,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=166123#samsCmsComponent_208410"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Franz Hüther",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "VC Bitterfeld-Wolfen",
+              "since": "2024-08-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782333527&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Maxim Künitz",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "Energiequelle Netzhoppers KW",
+              "since": "2024-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782137100&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Maxim Künitz",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "Energiequelle Netzhoppers KW",
+              "since": "2023-08-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782137100&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Franz Hüther",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Männer",
+              "team": "Energiequelle Netzhoppers KW-Bestensee",
+              "since": "2021-11-14",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782333527&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Franz Hüther",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2020-07-17",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782333527&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Paul Lohrisch",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Männer",
+              "team": "NETZHOPPERS KW-Bestensee",
+              "since": "2014-09-17",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782137098&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Paul Lohrisch",
+              "season": "2013/14",
+              "competition": "1. Bundesliga Männer",
+              "team": "VSG Coburg/Grub",
+              "since": "2013-09-24",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782137098&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            14,
+            14
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344562": {
           "name": "TSV Grafing",
@@ -38939,7 +42026,150 @@
               "rank": 9,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=166123#samsCmsComponent_208410"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Florian Krenkel",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2025-08-19",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782041054&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lennart Wendt",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2025-09-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782256485&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Luis Großmann",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2025-10-17",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782426999&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Mark Gumenjuk",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2025-08-18",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782039817&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Matti Burmann",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2025-09-30",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782256454&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Florian Krenkel",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2024-07-16",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782041054&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lennart Wendt",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2024-09-19",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782256485&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Mark Gumenjuk",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2024-07-16",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782039817&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Matti Burmann",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2025-01-17",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782256454&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Florian Krenkel",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2023-08-01",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782041054&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Juro Petrusic",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2023-08-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781929460&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Mark Gumenjuk",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2023-08-01",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782039817&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Florian Krenkel",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2022-08-01",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782041054&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Juro Petrusic",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2022-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781929460&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Mark Gumenjuk",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2022-08-03",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782039817&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Juro Petrusic",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2021-09-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781929460&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Juro Petrusic",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Unterhaching",
+              "since": "2020-09-15",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781929460&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344596": {
           "name": "VC Dresden",
@@ -38979,7 +42209,38 @@
               "rank": 11,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=42703116#samsCmsComponent_208410"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Tobias Stemmler",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2025-06-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782416148&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Tobias Stemmler",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2024-08-01",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782416148&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Martin Merkel",
+              "season": "2013/14",
+              "competition": "1. Bundesliga Männer",
+              "team": "VC Dresden",
+              "since": "2013-09-02",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781899344&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            13,
+            13
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344436": {
           "name": "TSV Mühldorf",
@@ -39041,7 +42302,118 @@
               "rank": 8,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=741509832#samsCmsComponent_208410"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Iven Ferch",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2025-08-21",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782363532&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Patrick Pfeffer",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2025-09-18",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=784373821&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Iven Ferch",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2024-08-22",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782363532&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Iven Ferch",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "ASV Dachau",
+              "since": "2023-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782363532&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Iven Ferch",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Männer",
+              "team": "WWK Volleys Herrsching",
+              "since": "2022-07-24",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782363532&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Iven Ferch",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Männer",
+              "team": "WWK Volleys Herrsching",
+              "since": "2021-10-04",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782363532&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Iven Ferch",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Männer",
+              "team": "WWK Volleys Herrsching",
+              "since": "2020-08-25",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782363532&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Iven Ferch",
+              "season": "2018/19",
+              "competition": "1. Bundesliga Männer",
+              "team": "Netzhoppers SolWo Königspark KW",
+              "since": "2018-07-17",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782363532&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Iven Ferch",
+              "season": "2017/18",
+              "competition": "1. Bundesliga Männer",
+              "team": "Netzhoppers SolWo Königspark KW",
+              "since": "2017-08-08",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782363532&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Johannes Kessler",
+              "season": "2017/18",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Herrsching",
+              "since": "2017-08-16",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782369860&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Iven Ferch",
+              "season": "2016/17",
+              "competition": "1. Bundesliga Männer",
+              "team": "Netzhoppers SolWo Königspark KW",
+              "since": "2016-08-11",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782363532&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Johannes Kessler",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Herrsching",
+              "since": "2016-03-31",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782369860&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Iven Ferch",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2014-10-08",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782363532&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            15,
+            15
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781346139": {
           "name": "Keiler Volleys Stuttgart",
@@ -39070,7 +42442,22 @@
           "mvp": [
             "Moritz Rauber · 3 Auszeichnungen"
           ],
-          "history": []
+          "history": [],
+          "careerStations": [
+            {
+              "player": "Moritz Rauber",
+              "season": "2016/17",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2016-08-23",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782549649&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            16,
+            16
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344482": {
           "name": "SV Schwaig",
@@ -39163,7 +42550,22 @@
               "rank": 7,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=166123#samsCmsComponent_208410"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Felix Hemmer",
+              "season": "2022/23",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2022-10-25",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782116103&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            13,
+            13
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781346142": {
           "name": "Donau Volleys Regensburg",
@@ -39196,7 +42598,13 @@
             12.10161
           ],
           "pointBasis": "Ortsmitte",
-          "history": []
+          "history": [],
+          "careerStations": [],
+          "careerCoverage": [
+            16,
+            16
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781346126": {
           "name": "TV 1895 Mömlingen",
@@ -39229,7 +42637,70 @@
             9.0833
           ],
           "pointBasis": "Vereins-PLZ",
-          "history": []
+          "history": [],
+          "careerStations": [
+            {
+              "player": "Jason Lieb",
+              "season": "2020/21",
+              "competition": "1. Bundesliga Männer",
+              "team": "VCO Berlin",
+              "since": "2020-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=781986196&hideHistoryBackButton=true"
+            },
+            {
+              "player": "David Sossenheimer",
+              "season": "2018/19",
+              "competition": "1. Bundesliga Männer",
+              "team": "VfB Friedrichshafen",
+              "since": "2018-08-20",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782082907&hideHistoryBackButton=true"
+            },
+            {
+              "player": "David Sossenheimer",
+              "season": "2017/18",
+              "competition": "1. Bundesliga Männer",
+              "team": "VfB Friedrichshafen",
+              "since": "2017-08-08",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782082907&hideHistoryBackButton=true"
+            },
+            {
+              "player": "David Sossenheimer",
+              "season": "2016/17",
+              "competition": "1. Bundesliga Männer",
+              "team": "VfB Friedrichshafen",
+              "since": "2016-08-16",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782082907&hideHistoryBackButton=true"
+            },
+            {
+              "player": "David Sossenheimer",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Männer",
+              "team": "TV Ingersoll Bühl",
+              "since": "2015-08-26",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782082907&hideHistoryBackButton=true"
+            },
+            {
+              "player": "David Sossenheimer",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Männer",
+              "team": "TV Ingersoll Bühl",
+              "since": "2014-08-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782082907&hideHistoryBackButton=true"
+            },
+            {
+              "player": "David Sossenheimer",
+              "season": "2013/14",
+              "competition": "1. Bundesliga Männer",
+              "team": "Generali Haching",
+              "since": "2013-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782082907&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            13,
+            13
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344508": {
           "name": "Baden Volleys SSC Karlsruhe II",
@@ -39267,7 +42738,118 @@
               "rank": 8,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=776309863#samsCmsComponent_208410"
             }
-          ]
+          ],
+          "careerStations": [
+            {
+              "player": "Bartosz Treyde",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "BADEN VOLLEYS SSC Karlsruhe",
+              "since": "2026-04-14",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782441286&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lennart Heckel",
+              "season": "2025/26",
+              "competition": "1. Bundesliga Männer",
+              "team": "BADEN VOLLEYS SSC Karlsruhe",
+              "since": "2025-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782441290&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Felix Roos",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "BADEN VOLLEYS SSC Karlsruhe",
+              "since": "2024-08-29",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782441226&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Jens Sandmeier",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "BADEN VOLLEYS SSC Karlsruhe",
+              "since": "2024-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=788383901&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lennart Heckel",
+              "season": "2024/25",
+              "competition": "1. Bundesliga Männer",
+              "team": "BADEN VOLLEYS SSC Karlsruhe",
+              "since": "2024-09-04",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782441290&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Felix Roos",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "BADEN VOLLEYS SSC Karlsruhe",
+              "since": "2023-11-22",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782441226&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Jens Sandmeier",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "BADEN VOLLEYS SSC Karlsruhe",
+              "since": "2023-08-25",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=788383901&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lennart Heckel",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "FT 1844 Freiburg",
+              "since": "2023-10-19",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782441290&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Thorben Sandmeier",
+              "season": "2023/24",
+              "competition": "1. Bundesliga Männer",
+              "team": "BADEN VOLLEYS SSC Karlsruhe",
+              "since": "2023-08-25",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782441256&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Lennart Heckel",
+              "season": "2021/22",
+              "competition": "1. Bundesliga Männer",
+              "team": "TSV Haching München",
+              "since": "2021-08-09",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=782441290&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Jens Sandmeier",
+              "season": "2016/17",
+              "competition": "1. Bundesliga Männer",
+              "team": "TV Ingersoll Bühl",
+              "since": "2016-08-25",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=788383901&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Jens Sandmeier",
+              "season": "2015/16",
+              "competition": "1. Bundesliga Männer",
+              "team": "TV Ingersoll Bühl",
+              "since": "2015-08-27",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=788383901&hideHistoryBackButton=true"
+            },
+            {
+              "player": "Jens Sandmeier",
+              "season": "2014/15",
+              "competition": "1. Bundesliga Männer",
+              "team": "TV Ingersoll Bühl",
+              "since": "2014-08-28",
+              "url": "https://www.volleyball-bundesliga.de/popup/teamMember/teamMemberDetails.xhtml?teamMemberId=788383901&hideHistoryBackButton=true"
+            }
+          ],
+          "careerCoverage": [
+            18,
+            18
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         },
         "781344655": {
           "name": "Volley YoungStars Friedrichshafen",
@@ -39329,7 +42911,13 @@
               "rank": 15,
               "url": "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/archiv/2_bundesliga_maenner_sued/ergebnisse.xhtml?LeaguePresenter.view=resultTable&LeaguePresenter.matchSeriesId=741509832#samsCmsComponent_208410"
             }
-          ]
+          ],
+          "careerStations": [],
+          "careerCoverage": [
+            17,
+            17
+          ],
+          "careerChecked": "2026-12-06T12:52:01+00:00"
         }
       },
       "games": [

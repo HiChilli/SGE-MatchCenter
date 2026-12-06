@@ -88,6 +88,8 @@ def check(browser, url, snapshot):
         expect(page.locator('#matchInfo')).to_contain_text(league['name'])
         expect(page.locator('#matchInfo')).to_contain_text(f"Spiel {game['number']}")
         expect(page.locator('#compareTable tbody tr')).to_have_count(13)
+        expect(page.locator('#facts')).to_contain_text('Erster Zweitliga-Aufstieg oder Einstieg')
+        expect(page.locator('#facts')).to_contain_text('Höherklassige VBL-Kaderstationen')
         page.locator('#changeGame').click()
     page.locator('#league').select_option('sued')
     groups = page.locator('#fixture optgroup')
@@ -145,7 +147,7 @@ def check(browser, url, snapshot):
     for text in ['Erster Zweitliga-Aufstieg oder Einstieg', '2026/27 · Erster Aufstieg',
                  '2023/24 · Erste Zweitligasaison', 'Mia Anna Stauß', 'Zoe Neboh']:
         expect(page.locator('#facts')).to_contain_text(text)
-    expect(page.locator('#facts a').filter(has_text='Quelle').nth(3)).to_have_attribute('href', 'https://distributor.sams-score.de/scoresheet/pdf/06a1bb81-4f04-434e-836b-ee01b2e39283/2007')
+    expect(page.get_by_role('link', name='Quelle zu Zoe Neboh · 1. Bundesliga Frauen für Allianz MTV Stuttgart · Startaufstellung im dritten Satz am 13.10.2026 gegen TSV Flacht', exact=True)).to_have_attribute('href', 'https://distributor.sams-score.de/scoresheet/pdf/06a1bb81-4f04-434e-836b-ee01b2e39283/2007')
     stuttgart = next(game for game in snapshot['leagues']['sued']['games'] if game['number'] == '4646')
     if not stuttgart['result'] and not stuttgart.get('lineup'):
         expect(page.locator('#fieldSource')).to_contain_text('früheren Spielen')
@@ -153,6 +155,12 @@ def check(browser, url, snapshot):
         expect(page.locator('#homeCourt .player').first).not_to_have_text('–')
     verify_briefing(page, snapshot['leagues']['sued'], '4646')
     expect(page.locator('#matchTitle')).to_have_text('SG Erfurt electronic – Sparda BSP Stuttgart')
+    page.locator('#changeGame').click()
+    page.locator('#league').select_option('maenner-nord')
+    frankfurt = next(game for game in snapshot['leagues']['maenner-nord']['games'] if game['number'] == '5140')
+    page.locator('#fixture').select_option(frankfurt['id'])
+    page.locator('#openFixture').click()
+    expect(page.locator('#facts tr').filter(has_text='Belegte Einsätze in höheren Ligen')).to_contain_text('Luk Hansen')
     pro = next(game for game in snapshot['leagues']['pro']['games'] if game['tickerIds'])
     open_match(page, pro['tickerIds'][0])
     expect(page.locator('#matchInfo')).to_contain_text('Sparda 2. Liga Pro')

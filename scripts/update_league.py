@@ -13,6 +13,11 @@ from urllib.request import Request, urlopen
 
 from lxml import html
 
+if __package__:
+    from .career_history import refresh_careers
+else:
+    from career_history import refresh_careers
+
 ORIGIN = 'https://www.volleyball-bundesliga.de/'
 ROOT = urljoin(ORIGIN, 'cms/home/')
 DIVISIONS = {
@@ -492,6 +497,7 @@ def main():
         print(f'::warning::Retained older league snapshots: {", ".join(failures)}')
     add_points(leagues, previous)
     add_archive(leagues, previous, stamp)
+    refresh_careers(leagues, stamp, tree, ORIGIN)
     if args.ticker_capture:
         apply_ticker(leagues, json.loads(args.ticker_capture.read_text()), stamp)
     elif args.ticker:

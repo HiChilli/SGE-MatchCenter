@@ -84,3 +84,30 @@ export function previousTeamLineups(league, game) {
     };
   });
 }
+
+export function confirmedHigherAppearances(leagues, stations, cutoff) {
+  const appearances = new Map();
+  for (const station of stations) {
+    for (const league of Object.values(leagues)) {
+      if (league.season !== station.season) continue;
+      const team = Object.keys(league.teams).find(id => league.teams[id].name === station.team);
+      if (!team) continue;
+      for (const game of league.games) {
+        const date = game.date?.slice(0, 10);
+        if (!game.result || !date || date < station.since || date >= cutoff || !game.lineup?.finished) continue;
+        const side = game.home === team ? 0 : game.away === team ? 1 : -1;
+        const squad = game.lineup.teams?.[side];
+        if (!squad) continue;
+        const played = squad.court.some(player => player.name === station.player)
+          || squad.swaps?.some(change => change.incoming?.name === station.player);
+        const url = game.report || (game.tickerIds.length === 1 && `https://www.vbl-ticker.de/detail/${game.tickerIds[0]}`);
+        if (!played || !url || (appearances.get(station.player)?.date || '') >= date) continue;
+        appearances.set(station.player, {
+          player: station.player, date, url,
+          label: `${station.player} · ${league.name} für ${station.team} · ${date.split('-').reverse().join('.')}`,
+        });
+      }
+    }
+  }
+  return [...appearances.values()].sort((a, b) => a.player.localeCompare(b.player, 'de'));
+}

@@ -1,5 +1,5 @@
 import { teamBriefing } from './team-briefing.js';
-import { airDistance, findFixture, newestSnapshots, parseTickerLink, previousTeamLineups, teamSchedule } from './match-data.js';
+import { airDistance, confirmedHigherAppearances, findFixture, newestSnapshots, parseTickerLink, previousTeamLineups, teamSchedule } from './match-data.js';
 
 const el = id => document.getElementById(id);
 const read = (key, fallback = null) => {
@@ -328,12 +328,30 @@ function render() {
     ['Verein', ...teams.map(team => team.club)],
     ['MVP-Spitze (laufende Saison)', ...teams.map(team => team.mvp?.length ? team.mvp : null)],
     ['Größte im veröffentlichten Kader', ...teams.map(team => team.tallest?.length ? team.tallest : null)],
-    ['Erster Zweitliga-Aufstieg oder Einstieg', ...dossier.map(entry => entry?.promotion ? [entry.promotion] : null)],
-    ['Belegte Einsätze in höheren Ligen', ...dossier.map(entry => {
-      const appearances = entry?.higherLeague?.filter(item => item.date < cutoff);
-      return appearances?.length ? appearances : null;
+    ['Erster Zweitliga-Aufstieg oder Einstieg', ...teams.map((team, i) => {
+      if (dossier[i]?.promotion) return [dossier[i].promotion];
+      const earliest = team.history?.at(-1);
+      return earliest
+        ? [{ label: `Erster Aufstieg offen · Früheste belegte Archivteilnahme: ${earliest.title}`, url: earliest.url }]
+        : 'Erster Aufstieg bisher ohne belegtes Jahr';
     })],
-    ['Frühester Eintrag im Zweitliga-Archiv', ...teams.map(team => team.history?.at(-1)?.title)],
+    ['Belegte Einsätze in höheren Ligen', ...teams.map((team, i) => {
+      const confirmed = dossier[i]?.higherLeague?.filter(item => item.date < cutoff) || [];
+      const fromReports = confirmedHigherAppearances(snapshot.leagues, team.careerStations || [], cutoff)
+        .filter(item => !confirmed.some(entry => entry.player === item.player));
+      const entries = [...confirmed, ...fromReports];
+      return entries.length ? entries : 'Im ausgewerteten Material kein früherer höherklassiger VBL-Einsatz belegt';
+    })],
+    ['Höherklassige VBL-Kaderstationen', ...teams.map(team => {
+      if (/^(?:DEKRA )?1\./.test(league.name)) return 'Aktuell in der höchsten VBL-Spielklasse';
+      const entries = (team.careerStations || []).filter(item => item.since < cutoff);
+      const latest = new Map();
+      for (const item of entries) if (!latest.has(item.player)) latest.set(item.player, item);
+      if (!latest.size) return team.careerCoverage ? 'In den ausgewerteten Profilen keine höhere VBL-Kaderstation' : 'VBL-Spielerprofile noch ohne Auswertung';
+      return [...latest.values()].map(item => ({
+        label: `${item.player} · ${item.competition}, ${item.team} (${item.season})`, url: item.url,
+      }));
+    })],
     ['Zweitliga-Abschlussplätze im Archiv', ...teams.map(team => team.history?.length
       ? team.history.map(item => `${item.title} · Platz ${item.rank}`) : null)],
   ], 'facts');

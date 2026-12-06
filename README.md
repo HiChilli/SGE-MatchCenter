@@ -12,6 +12,8 @@ Die linke Spalte zeigt aus dem öffentlichen SAMS-Ticker erfasste Aufstellungen 
 
 Die linke Spalte zeigt Satz- und Punktestände, erfasste Auszeiten, Kapitänskennzeichen und Wechsel aus dem letzten bestätigten Stand. Neu eingetroffene Wechsel werden kurz eingeblendet. Das Briefing zeigt drei vergangene Spiele und zwei nächste Termine sowie die offizielle MVP-Wertung, veröffentlichte Kadergrößen und belegte Zweitliga-Abschlussplätze. Die Archivzuordnung verwendet nur exakt übereinstimmende Mannschaftsnamen. Der früheste Archivtreffer ist eine belegte Teilnahme.
 
+Für Teams unterhalb der 1. Bundesliga liest der Collector die öffentlichen VBL-Spielerprofile. Die Kaderstationen werden wöchentlich aktualisiert. Ein Eintrag im Spielerprofil belegt die Kaderzugehörigkeit. Für die Einsatzzeile braucht es zusätzlich eine bestätigte Aufstellung oder einen Spielbericht. Erste Aufstiege sind mit Primärquellen in `team-briefing.js` erfasst. Wenn nur eine Archivteilnahme belegt ist, wird sie entsprechend bezeichnet.
+
 ## Entwicklung
 
 - Lokal starten mit `python -m http.server 8750`.
