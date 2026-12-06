@@ -203,10 +203,16 @@ function updateTickerView() {
   const iframe = el('embeddedTicker');
   const toggle = el('liveToggle');
   const visible = Boolean(tickerAddress && showTicker);
+  const roster = el('matchRosters');
+  const source = el('rosterSource');
+  roster.classList.toggle('matchRostersLive', visible);
+  roster.hidden = !roster.dataset.available || (visible && !roster.dataset.current);
+  source.hidden = roster.hidden || !visible;
   toggle.hidden = !tickerAddress;
   toggle.textContent = visible ? 'Gesicherte Aufstellung' : 'Live-Ticker anzeigen';
   toggle.setAttribute('aria-pressed', String(visible));
   iframe.hidden = !visible;
+  el('liveLineupHint').hidden = !visible;
   el('savedField').hidden = visible;
   if (visible && iframe.getAttribute('src') !== tickerAddress) iframe.src = tickerAddress;
   if (!visible) iframe.removeAttribute('src');
@@ -230,7 +236,6 @@ function renderField(teams = [], field, previous = [], game) {
       && game.date >= localKickoff(now - 4 * 60 * 60 * 1000)
       && game.date <= localKickoff(now + 15 * 60 * 1000));
   }
-  updateTickerView();
   const score = el('matchScore');
   const sets = game?.result || field?.sets;
   const officialPoints = game?.setScores?.at(-1);
@@ -247,6 +252,11 @@ function renderField(teams = [], field, previous = [], game) {
     notice.hidden = true;
   }
   const changes = [];
+  const rosterPanel = el('matchRosters');
+  rosterPanel.dataset.available = field || previous.some(Boolean) ? 'yes' : '';
+  rosterPanel.dataset.current = field ? 'yes' : '';
+  el('rosterSource').textContent = field
+    ? `Spieltagskader · letzter bestätigter Stand ${formatter.format(new Date(field.at))} Uhr` : '';
   el('fieldSource').textContent = field
     ? `${field.finished ? 'Historische Aufstellung' : 'Gesicherte Aufstellung'} · SAMS Score · ${formatter.format(new Date(field.at))}`
     : previous.some(Boolean)
@@ -260,15 +270,21 @@ function renderField(teams = [], field, previous = [], game) {
     const swap = field?.teams?.[i]?.swaps?.[0];
     const change = swap?.id ? `↓ ${playerLabel(swap.outgoing)} · ↑ ${playerLabel(swap.incoming)}` : '';
     if (change) changes.push({ key: swap.id, text: change });
-    const details = [teams[i]?.name || (i ? 'Gast' : 'Heim'), squad?.staff?.join(' / ')];
+    const teamName = teams[i]?.name || (i ? 'Gast' : 'Heim');
+    el(side + 'RosterTitle').textContent = teamName + ' · Kader';
+    const details = [teamName];
     if (archive) details.push(`${dateLabel(archive.date)} gegen ${archive.opponent}`);
     const captain = [...(squad?.court || []), ...(squad?.bench || [])].find(player => player.captain);
     if (captain) details.push(`Kapitän: ${playerLabel(captain)}`);
     details.push(timeout, change || (typeof swap === 'string' ? swap : ''));
     el(side + 'Name').textContent = details.filter(Boolean).join(' · ');
-    for (const [part, players] of [['Court', squad?.court || Array(6).fill(null)], ['Bench', squad?.bench || []]]) {
+    const court = squad?.court || Array(6).fill(null);
+    const roster = squad ? [...squad.court.map(player => ({ ...player, onCourt: true })), ...squad.bench]
+      .sort((a, b) => Number(a.number) - Number(b.number)) : [];
+    for (const [part, players] of [['Court', court], ['Bench', roster]]) {
       const target = el(side + part);
       target.replaceChildren();
+      if (part === 'Bench' && !players.length) target.textContent = 'Kader noch nicht gemeldet';
       const ordered = part === 'Court' ? (i ? [0, 5, 4, 1, 2, 3] : [3, 2, 1, 4, 5, 0]).map(index => players[index]) : players;
       for (const player of ordered) {
         const card = document.createElement('div');
@@ -280,11 +296,20 @@ function renderField(teams = [], field, previous = [], game) {
         number.className = 'number';
         number.textContent = player?.number || '–';
         if (player?.captain) number.textContent += ' (K)';
-        card.append(number, player ? `${player.name}${player.libero ? ' (L)' : ''}${player.server && !archive ? ' · Aufschlag' : ''}` : '');
+        card.append(number, player ? `${player.name}${player.libero ? ' (L)' : ''}` : '');
+        if (player && part === 'Bench') {
+          const status = document.createElement('span');
+          status.className = 'rosterStatus';
+          status.textContent = player.onCourt ? 'Feld' : 'Bank';
+          card.append(status);
+        } else if (player?.server && !archive) {
+          card.append(' · Aufschlag');
+        }
         target.append(card);
       }
     }
   }
+  updateTickerView();
   const newChanges = sameMatch ? changes.filter(change => !shownChanges.keys.has(change.key)) : [];
   shownChanges = { id: game?.id, keys: new Set(changes.map(change => change.key)) };
   if (newChanges.length) {
@@ -365,6 +390,9 @@ function render() {
     return { label: `${results ? date.split(' · ')[0] : date} · ${other} (${home ? 'H' : 'A'})`,
       result: score?.join(':'), won: score?.[0] === 3 };
   }) : ['Keine weiteren Begegnungen im offiziellen Spielplan'];
+  const sportsHeading = document.createElement('h3');
+  sportsHeading.textContent = 'Tabelle, Form und Termine';
+  el('compareTable').append(sportsHeading);
   const distance = drawTable(teams, [
     ['Heimatort', ...teams.map(team => team.city)],
     ['Entfernung zum Spielort', null, null],
@@ -385,7 +413,7 @@ function render() {
     distanceLabel(team, league.locations[game.venueSource], distance.cells[i + 1], selection);
   }
   const heading = document.createElement('h3');
-  heading.textContent = 'Gesprächsstoff';
+  heading.textContent = 'Teamfakten und Gesprächsstoff';
   el('facts').append(heading);
   const dossier = ids.map(id => teamBriefing[league.season]?.[id]);
   const cutoff = [game.date?.slice(0, 10), berlinDay.format(new Date())].filter(Boolean).sort()[0];

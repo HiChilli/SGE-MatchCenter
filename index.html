@@ -39,19 +39,23 @@
         <button id="liveToggle" type="button" aria-controls="embeddedTicker" aria-pressed="false" hidden>Live-Ticker anzeigen</button>
         <a id="fieldTicker" target="_blank" rel="noopener noreferrer" hidden>Offizieller Live-Ticker ↗</a>
       </div>
+      <p id="liveLineupHint" class="fieldHint" hidden>Im VBL-Ticker „Aufstellung“ wählen. Der Live-Spielstand steht oben.</p>
       <iframe id="embeddedTicker" title="Offizieller VBL-Live-Ticker zum gewählten Spiel" hidden></iframe>
       <div id="savedField">
-        <p id="fieldSource" role="status"></p>
         <p id="matchScore" class="courtScore" hidden></p>
+        <p id="fieldSource" role="status"></p>
         <div id="substitutionNotice" class="substitutionNotice" role="status" hidden></div>
         <div class="field">
           <div class="teamBand" id="homeName">Heim</div>
-          <div class="bench" id="homeBench"></div>
           <div class="court" id="homeCourt"></div>
           <div class="court" id="awayCourt"></div>
-          <div class="bench" id="awayBench"></div>
           <div class="teamBand" id="awayName">Gast</div>
         </div>
+      </div>
+      <p id="rosterSource" class="fieldHint" hidden></p>
+      <div id="matchRosters" class="matchRosters" hidden>
+          <div><h3 id="homeRosterTitle">Spieltagskader Heim</h3><div id="homeBench" class="bench"></div></div>
+          <div><h3 id="awayRosterTitle">Spieltagskader Gast</h3><div id="awayBench" class="bench"></div></div>
       </div>
     </section>
     <div class="ticker" tabindex="0" aria-label="Kommentatoren-Briefing">

@@ -33,7 +33,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .fieldPanel { margin: 0; overflow: hidden; display: flex; flex-direction: column; color: #163451; background: white; padding: 8px; }
 .fieldPanel h2 { font-size: 16px; margin-bottom: 4px; }
 #fieldSource { font-size: 12px; }
-.field { display: grid; flex: 1; min-height: 0; grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1fr) auto auto; }
+.field { display: grid; flex: 1; min-height: 0; grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) auto; }
 .teamBand { text-align: center; padding: 4px; font-weight: 700; background: #adc2d1; font-size: 12px; }
 .bench, .court { display: grid; padding: 4px; gap: 3px; align-items: center; text-align: center; }
 .bench { grid-template-columns: repeat(6, minmax(0, 1fr)); font-size: 10px; }
@@ -62,3 +62,13 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 #savedField { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 #embeddedTicker { flex: 1; width: 100%; min-height: 0; border: 0; }
 #liveToggle { background: #e7eef9; color: #163451; border-color: #9eb4cf; font-size: 13px; min-height: 38px; padding: 5px 8px; }
+
+.fieldHint { margin: 4px 0; color: #355572; font-size: 12px; }
+.matchRosters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 34%; overflow: auto; margin-top: 6px; }
+.matchRosters h3 { margin: 0 0 3px; font-size: 12px; }
+.matchRosters .bench { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 2px; }
+.matchRosters .player { display: flex; gap: 4px; flex-wrap: wrap; align-items: baseline; text-align: left; }
+.matchRosters .number { display: inline; width: auto; height: auto; margin: 0; background: none; }
+.rosterStatus { color: #355572; font-size: 0.9em; }
+
+.matchRostersLive .rosterStatus { display: none; }
