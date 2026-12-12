@@ -129,17 +129,27 @@ def check(browser, url, snapshot):
     verify_briefing(page, snapshot['leagues']['sued'], '4543')
     expect(page.locator('#compareTable h3')).to_have_text('Tabelle und Saisonbilanz')
     expect(page.locator('#facts h3')).to_have_text('Spielplan und Gesprächsstoff')
+    roster = page.locator('.ticker #rosterPanel')
+    expect(roster).to_be_visible()
+    expect(page.locator('.fieldPanel #matchRosters')).to_have_count(0)
+    assert roster.bounding_box()['y'] < page.locator('#compareTable').bounding_box()['y']
     expect(page.locator('#homeBench')).to_contain_text('Christel Fröhlich')
     expect(page.locator('#homeBench').get_by_text('7 (K)', exact=True)).to_be_visible()
     iframe = page.locator('#embeddedTicker')
     expect(iframe).to_be_visible()
     expect(iframe).to_have_attribute('src', f'https://www.vbl-ticker.de/detail/{FREISEN}')
     expect(page.locator('#liveLineupHint')).to_contain_text('„Aufstellung“')
+    regular_height = iframe.bounding_box()['height']
     assert iframe.bounding_box()['width'] < 569
     page.locator('#fieldOnly').click()
     expect(page.locator('#fieldOnly')).to_have_attribute('aria-pressed', 'true')
     expect(page.locator('.ticker')).to_be_hidden()
+    page.wait_for_function(
+        "document.querySelector('#embeddedTicker').getBoundingClientRect().height > " + str(regular_height)
+    )
     assert iframe.bounding_box()['width'] < 569
+    viewport = page.locator('#tickerViewport').bounding_box()
+    assert iframe.bounding_box()['height'] <= viewport['height'] + 1
     page.reload()
     expect(page.locator('#fieldOnly')).to_have_attribute('aria-pressed', 'true')
     expect(iframe).to_have_attribute('src', f'https://www.vbl-ticker.de/detail/{FREISEN}')

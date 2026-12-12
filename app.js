@@ -224,6 +224,18 @@ const berlinTime = new Intl.DateTimeFormat('sv-SE', {
 });
 const localKickoff = time => berlinTime.format(new Date(time)).replace(' ', 'T');
 
+const tickerViewport = el('tickerViewport');
+const tickerFrame = el('embeddedTicker');
+
+function fitTicker() {
+  if (!tickerViewport.clientWidth || !tickerViewport.clientHeight) return;
+  const scale = Math.min(1, tickerViewport.clientWidth / tickerFrame.offsetWidth,
+    tickerViewport.clientHeight / tickerFrame.offsetHeight);
+  tickerViewport.style.setProperty('--ticker-scale', scale);
+}
+
+new ResizeObserver(fitTicker).observe(tickerViewport);
+
 function updateFieldMode() {
   const full = Boolean(fieldOnly && tickerAddress);
   el('dashboard').classList.toggle('fieldOnly', full);
@@ -241,14 +253,13 @@ function renderField(teams = [], field, game, report) {
   const tickerUrl = tickerAddress || selection?.url;
   ticker.hidden = !tickerUrl;
   if (tickerUrl) ticker.href = tickerUrl;
-  const iframe = el('embeddedTicker');
-  iframe.hidden = !tickerAddress;
+  tickerViewport.hidden = !tickerAddress;
   el('liveLineupHint').hidden = !tickerAddress;
   const status = el('fieldSource');
   status.hidden = Boolean(tickerAddress);
   status.textContent = 'Für diese Begegnung ist keine eingebettete VBL-Aufstellung verfügbar.';
-  if (tickerAddress && iframe.getAttribute('src') !== tickerAddress) iframe.src = tickerAddress;
-  if (!tickerAddress) iframe.removeAttribute('src');
+  if (tickerAddress && tickerFrame.getAttribute('src') !== tickerAddress) tickerFrame.src = tickerAddress;
+  if (!tickerAddress) tickerFrame.removeAttribute('src');
   updateFieldMode();
 
   const notice = el('substitutionNotice');
@@ -258,8 +269,7 @@ function renderField(teams = [], field, game, report) {
     shownChanges = { id: game?.id, ready: false, keys: new Set() };
   }
   const changes = [];
-  el('matchRosters').hidden = !game;
-  el('rosterSource').hidden = !game;
+  el('rosterPanel').hidden = !game;
   el('rosterSource').textContent = report ? 'Spieltagskader · von SAMS Score gemeldet'
     : field ? `Spieltagskader · bestätigt am ${formatter.format(new Date(field.at))} Uhr`
       : 'Spieltagskader wird angezeigt, sobald die Meldung vorliegt.';
@@ -267,7 +277,7 @@ function renderField(teams = [], field, game, report) {
     const reported = report?.teams?.[i];
     const squad = field?.teams?.[i];
     const teamName = teams[i]?.name || (i ? 'Gast' : 'Heim');
-    el(side + 'RosterTitle').textContent = teamName + ' · Kader';
+    el(side + 'RosterTitle').textContent = teamName;
     for (const event of reported?.swaps || squad?.swaps || []) {
       if (event.id && Number.isFinite(event.at)) changes.push({ ...event, teamName });
     }
@@ -507,7 +517,7 @@ el('changeGame').onclick = () => {
   el('substitutionNotice').hidden = true;
   shownChanges = { id: null, ready: false, keys: new Set() };
   fieldOnly = false;
-  el('embeddedTicker').removeAttribute('src');
+  tickerFrame.removeAttribute('src');
   updateFieldMode();
   selection = null;
   rememberMatch(null);

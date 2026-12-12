@@ -1,4 +1,4 @@
-const cacheName = 'sge-shell-v20';
+const cacheName = 'sge-shell-v21';
 const shell = ['./', './index.html', './style.css', './app.js', './match-data.js', './team-briefing.js'];
 
 self.addEventListener('install', event => {

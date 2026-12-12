@@ -32,14 +32,8 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .links { display: flex; flex-wrap: wrap; gap: 10px; padding: 6px 0; font-size: 14px; }
 .fieldPanel { margin: 0; overflow: hidden; display: flex; flex-direction: column; color: #163451; background: white; padding: 8px; }
 .fieldPanel h2 { font-size: 16px; margin-bottom: 4px; }
-.bench { display: grid; padding: 4px; gap: 3px; align-items: center; text-align: center; }
-.bench { grid-template-columns: repeat(6, minmax(0, 1fr)); font-size: 10px; }
-.player { min-width: 0; overflow-wrap: anywhere; font-size: clamp(9px, 1.65vh, 13px); }
-.bench .player { font-size: clamp(8px, 1.25vh, 11px); }
-.number { display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%; margin: 0 auto 2px; background: #edf3f8; font-weight: bold; }
 @media (max-width: 600px) {
   main { grid-template-columns: 1fr; grid-template-rows: minmax(0, 48%) minmax(0, 1fr); }
-  .fieldPanel .player { font-size: 9px; }
 }
 .fieldPanel { position: relative; }
 .substitutionNotice { position: absolute; z-index: 1; inset: 45px 8px auto; padding: 8px; border-radius: 6px; background: #163b68; color: white; font-size: 13px; pointer-events: none; }
@@ -47,17 +41,28 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .formLoss { color: #ffb6b6; }
 .fieldHeading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
 .fieldHeading a { color: #174b81; font-size: 12px; }
-#embeddedTicker { flex: 1; align-self: center; width: min(100%, 560px); min-height: 0; border: 0; }
+#tickerViewport { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+#embeddedTicker {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 560px;
+  height: 1200px;
+  border: 0;
+  transform-origin: center top;
+  transform: translateX(-50%) scale(var(--ticker-scale, 0.5));
+}
 #fieldOnly { background: #e7eef9; color: #163451; border-color: #9eb4cf; font-size: 13px; min-height: 44px; margin: 0; }
 main.fieldOnly { position: fixed; inset: 0; z-index: 3; grid-template: minmax(0, 1fr) / minmax(0, 1fr); background: white; }
-main.fieldOnly .ticker, main.fieldOnly #matchRosters, main.fieldOnly #rosterSource { display: none; }
+main.fieldOnly .ticker { display: none; }
 main.fieldOnly .fieldPanel { border: 0; padding: 4px; }
 main.fieldOnly .fieldHeading, main.fieldOnly #liveLineupHint { width: min(100%, 560px); align-self: center; }
 
-
 .fieldHint { margin: 4px 0; color: #355572; font-size: 12px; }
-.matchRosters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 34%; overflow: auto; margin-top: 6px; }
-.matchRosters h3 { margin: 0 0 3px; font-size: 12px; }
-.matchRosters .bench { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 2px; }
-.matchRosters .player { display: flex; gap: 4px; flex-wrap: wrap; align-items: baseline; text-align: left; }
-.matchRosters .number { display: inline; width: auto; height: auto; margin: 0; background: none; }
+#rosterPanel { margin: 14px 0; padding: 10px 0; border-top: 1px solid #354760; border-bottom: 1px solid #354760; }
+#rosterPanel h3 { margin-bottom: 4px; }
+.matchRosters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.matchRosters h4 { margin: 0 0 6px; font-size: 13px; overflow-wrap: anywhere; }
+.matchRosters .bench { display: grid; gap: 4px; font-size: 13px; }
+.matchRosters .player { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; align-items: baseline; overflow-wrap: anywhere; }
+.matchRosters .number { min-width: 1.5em; font-weight: 700; color: #b9c9de; }
