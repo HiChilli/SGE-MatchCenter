@@ -41,25 +41,37 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .formLoss { color: #ffb6b6; }
 .fieldHeading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
 .fieldHeading a { color: #174b81; font-size: 12px; }
-#tickerViewport { position: relative; flex: 1; min-height: 0; overflow: hidden; }
-#embeddedTicker {
+#tickerViewport { display: grid; place-items: center; flex: 1; min-height: 0; overflow: hidden; }
+#courtWindow { position: relative; overflow: hidden; width: var(--crop-width, 0px); height: var(--crop-height, 0px); }
+#embeddedTicker, #scoreTicker {
   position: absolute;
-  top: 0;
-  left: 50%;
-  width: 560px;
-  height: 1200px;
+  inset: 0 auto auto 0;
   border: 0;
-  transform-origin: center top;
-  transform: translateX(-50%) scale(var(--ticker-scale, 0.5));
+  transform-origin: top left;
+  pointer-events: none;
 }
+#embeddedTicker {
+  width: 1250px;
+  height: 1700px;
+  transform: scale(var(--ticker-scale, 1)) translate(-20px, calc(-1 * var(--court-top, 418px)));
+}
+#scoreViewport {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 550px);
+  aspect-ratio: 550 / 370;
+  margin: 0 auto 8px;
+  border-radius: 12px;
+  background: #163b68;
+}
+#scoreTicker { width: 550px; height: 480px; transform: scale(var(--score-scale, 1)); }
 #fieldOnly { background: #e7eef9; color: #163451; border-color: #9eb4cf; font-size: 13px; min-height: 44px; margin: 0; }
 main.fieldOnly { position: fixed; inset: 0; z-index: 3; grid-template: minmax(0, 1fr) / minmax(0, 1fr); background: white; }
 main.fieldOnly .ticker { display: none; }
 main.fieldOnly .fieldPanel { border: 0; padding: 4px; }
-main.fieldOnly .fieldHeading, main.fieldOnly #liveLineupHint { width: min(100%, 560px); align-self: center; }
+main.fieldOnly .fieldHeading { width: min(100%, 560px); align-self: center; }
 
-.fieldHint { margin: 4px 0; color: #355572; font-size: 12px; }
-#rosterPanel { margin: 14px 0; padding: 10px 0; border-top: 1px solid #354760; border-bottom: 1px solid #354760; }
+#rosterPanel { margin: 0 0 14px; padding: 0 0 10px; border-bottom: 1px solid #354760; }
 #rosterPanel h3 { margin-bottom: 4px; }
 .matchRosters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .matchRosters h4 { margin: 0 0 6px; font-size: 13px; overflow-wrap: anywhere; }

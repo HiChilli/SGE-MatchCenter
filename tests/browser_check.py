@@ -138,18 +138,20 @@ def check(browser, url, snapshot):
     iframe = page.locator('#embeddedTicker')
     expect(iframe).to_be_visible()
     expect(iframe).to_have_attribute('src', f'https://www.vbl-ticker.de/detail/{FREISEN}')
-    expect(page.locator('#liveLineupHint')).to_contain_text('„Aufstellung“')
-    regular_height = iframe.bounding_box()['height']
-    assert iframe.bounding_box()['width'] < 569
+    score_frame = page.locator('#scoreTicker')
+    expect(score_frame).to_have_attribute('src', f'https://www.vbl-ticker.de/detail/{FREISEN}')
+    assert page.locator('#scoreViewport').bounding_box()['y'] < roster.bounding_box()['y']
+    assert roster.bounding_box()['y'] < page.locator('#matchTitle').bounding_box()['y']
+    crop = page.locator('#courtWindow')
+    regular_height = crop.bounding_box()['height']
     page.locator('#fieldOnly').click()
     expect(page.locator('#fieldOnly')).to_have_attribute('aria-pressed', 'true')
     expect(page.locator('.ticker')).to_be_hidden()
     page.wait_for_function(
-        "document.querySelector('#embeddedTicker').getBoundingClientRect().height > " + str(regular_height)
+        "document.querySelector('#courtWindow').getBoundingClientRect().height > " + str(regular_height)
     )
-    assert iframe.bounding_box()['width'] < 569
     viewport = page.locator('#tickerViewport').bounding_box()
-    assert iframe.bounding_box()['height'] <= viewport['height'] + 1
+    assert crop.bounding_box()['height'] <= viewport['height'] + 1
     page.reload()
     expect(page.locator('#fieldOnly')).to_have_attribute('aria-pressed', 'true')
     expect(iframe).to_have_attribute('src', f'https://www.vbl-ticker.de/detail/{FREISEN}')

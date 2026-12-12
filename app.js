@@ -226,15 +226,37 @@ const localKickoff = time => berlinTime.format(new Date(time)).replace(' ', 'T')
 
 const tickerViewport = el('tickerViewport');
 const tickerFrame = el('embeddedTicker');
+const scoreViewport = el('scoreViewport');
+const scoreFrame = el('scoreTicker');
+// The official desktop page puts its court before the text feed in a separate column.
+const courtWidth = 390;
+let courtHeight = 1110;
 
 function fitTicker() {
-  if (!tickerViewport.clientWidth || !tickerViewport.clientHeight) return;
-  const scale = Math.min(1, tickerViewport.clientWidth / tickerFrame.offsetWidth,
-    tickerViewport.clientHeight / tickerFrame.offsetHeight);
+  const { clientWidth: width, clientHeight: height } = tickerViewport;
+  if (!width || !height) return;
+  const scale = Math.min(1, width / courtWidth, height / courtHeight);
   tickerViewport.style.setProperty('--ticker-scale', scale);
+  tickerViewport.style.setProperty('--crop-width', `${courtWidth * scale}px`);
+  tickerViewport.style.setProperty('--crop-height', `${courtHeight * scale}px`);
 }
 
-new ResizeObserver(fitTicker).observe(tickerViewport);
+const fitViews = new ResizeObserver(() => {
+  fitTicker();
+  if (scoreViewport.clientWidth) {
+    scoreViewport.style.setProperty('--score-scale', scoreViewport.clientWidth / scoreFrame.offsetWidth);
+  }
+});
+fitViews.observe(tickerViewport);
+fitViews.observe(scoreViewport);
+
+function showTickerFrames() {
+  tickerViewport.hidden = scoreViewport.hidden = !tickerAddress;
+  for (const frame of [tickerFrame, scoreFrame]) {
+    if (tickerAddress && frame.getAttribute('src') !== tickerAddress) frame.src = tickerAddress;
+    if (!tickerAddress) frame.removeAttribute('src');
+  }
+}
 
 function updateFieldMode() {
   const full = Boolean(fieldOnly && tickerAddress);
@@ -253,13 +275,18 @@ function renderField(teams = [], field, game, report) {
   const tickerUrl = tickerAddress || selection?.url;
   ticker.hidden = !tickerUrl;
   if (tickerUrl) ticker.href = tickerUrl;
-  tickerViewport.hidden = !tickerAddress;
-  el('liveLineupHint').hidden = !tickerAddress;
+  showTickerFrames();
+  const knownSets = Math.min(5, Math.max(1, game?.setScores?.length || field?.setNumber || 1));
+  const benchRows = [0, 1].reduce((rows, i) => {
+    const count = report?.teams?.[i]?.players?.length || (field?.teams?.[i]?.bench?.length ?? 8) + 6;
+    return rows + Math.max(1, Math.ceil((count - 6) / 6));
+  }, 0);
+  tickerViewport.style.setProperty('--court-top', `${390 + knownSets * 28}px`);
+  courtHeight = 672 + benchRows * 93 + (game?.result || field?.finished || report?.finished ? 0 : (5 - knownSets) * 28);
+  fitTicker();
   const status = el('fieldSource');
   status.hidden = Boolean(tickerAddress);
   status.textContent = 'Für diese Begegnung ist keine eingebettete VBL-Aufstellung verfügbar.';
-  if (tickerAddress && tickerFrame.getAttribute('src') !== tickerAddress) tickerFrame.src = tickerAddress;
-  if (!tickerAddress) tickerFrame.removeAttribute('src');
   updateFieldMode();
 
   const notice = el('substitutionNotice');
@@ -517,7 +544,7 @@ el('changeGame').onclick = () => {
   el('substitutionNotice').hidden = true;
   shownChanges = { id: null, ready: false, keys: new Set() };
   fieldOnly = false;
-  tickerFrame.removeAttribute('src');
+  showTickerFrames();
   updateFieldMode();
   selection = null;
   rememberMatch(null);
