@@ -5,8 +5,10 @@ import http.server
 import json
 import re
 import socket
+from datetime import datetime, timedelta
 from pathlib import Path
 from threading import Event, Thread
+from zoneinfo import ZoneInfo
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -122,9 +124,7 @@ def check(browser, url, snapshot):
     open_match(page, FREISEN)
     expect(page.locator('#matchTitle')).to_have_text('SG Erfurt electronic – SSC Freisen')
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4543')
-    report = next(game for game in snapshot['leagues']['sued']['games'] if game['number'] == '4543')
-    expect(page.locator('#venueAttendance')).to_have_text(str(report['attendance']))
-    expect(page.locator('#audienceSource')).to_contain_text('VBL-Spielplan')
+    expect(page.locator('#audience')).to_have_count(0)
     expect(page.locator('#matchInfo')).to_contain_text('3:1')
     verify_briefing(page, snapshot['leagues']['sued'], '4543')
     expect(page.locator('#homeCourt .player')).to_have_count(6)
@@ -156,9 +156,8 @@ def check(browser, url, snapshot):
     swaps.append(swaps.pop(0))
     page.route('**/league-data.json?*', lambda route: route.fulfill(json=refreshed))
     page.locator('#refresh').click()
-    expect(page.locator('#substitutionNotice')).to_be_visible()
-    expect(page.locator('#substitutionNotice')).to_contain_text('↓')
-    expect(page.locator('#substitutionNotice')).to_contain_text('↑')
+    expect(page.locator('#homeName')).to_contain_text(swaps[0]['incoming']['name'])
+    expect(page.locator('#substitutionNotice')).to_be_hidden()
     page.unroute('**/league-data.json?*')
     expect(page.locator('#venue')).to_contain_text('Pierre de Coubertin')
     page.locator('#notes').fill('Freisen-Notiz')
@@ -172,9 +171,7 @@ def check(browser, url, snapshot):
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4646')
     if page.locator('#embeddedTicker').is_visible():
         page.locator('#liveToggle').click()
-    expect(page.locator('#youtubeAudience a')).to_have_attribute('href', 'https://www.youtube.com/watch?v=_5rl0EwCoak')
-    if not any(game.get('attendance') is not None for game in snapshot['leagues']['sued']['games'] if game['number'] == '4646'):
-        expect(page.locator('#venueAttendance')).to_have_text('Noch nicht gemeldet')
+    expect(page.get_by_role('link', name='Dyn-Stream öffnen ↗')).to_have_attribute('href', 'https://www.youtube.com/watch?v=_5rl0EwCoak')
     for text in ['Erster Zweitliga-Aufstieg oder Einstieg', '2026/27 · Erster Aufstieg',
                  '2023/24 · Erste Zweitligasaison', 'Mia Anna Stauß', 'Zoe Neboh']:
         expect(page.locator('#facts')).to_contain_text(text)
@@ -233,6 +230,40 @@ def check(browser, url, snapshot):
     context.close()
 
 
+def check_matchday_squad(browser, url, snapshot):
+    data = json.loads(json.dumps(snapshot))
+    game = next(game for game in data['leagues']['sued']['games'] if FREISEN in game['tickerIds'])
+    lineup = game.pop('lineup')
+    game['result'] = None
+    now = datetime.fromisoformat(game['date']).replace(tzinfo=ZoneInfo('Europe/Berlin')) + timedelta(minutes=45)
+    teams = [dict(players=team['court'] + team['bench'], swaps=[]) for team in lineup['teams']]
+    entry = dict(gameId=game['id'], checked=(now - timedelta(minutes=1)).isoformat(), finished=False, teams=teams)
+    context = browser.new_context(viewport={'width': 1180, 'height': 820}, has_touch=True)
+    context.route('https://**/*', lambda route: route.abort())
+    page = context.new_page()
+    page.clock.set_fixed_time(now)
+    page.route('**/league-data.json?*', lambda route: route.fulfill(json=data))
+    page.route('**/match-squads.json?*', lambda route: route.fulfill(json={'matches': {FREISEN: entry}}))
+    page.goto(url)
+    open_match(page, FREISEN)
+    expect(page.locator('#embeddedTicker')).to_be_visible()
+    expect(page.locator('#rosterSource')).to_contain_text('von SAMS Score gemeldet')
+    expect(page.locator('#homeBench')).to_contain_text('Christel Fröhlich')
+    expect(page.locator('#substitutionNotice')).to_be_hidden()
+    swap = next(event for event in lineup['teams'][0]['swaps'] if isinstance(event, dict))
+    teams[0]['swaps'] = [dict(swap, at=int((now - timedelta(seconds=30)).timestamp() * 1000))]
+    entry['checked'] = now.isoformat()
+    page.locator('#refresh').click()
+    notice = page.locator('#substitutionNotice')
+    expect(notice).to_be_visible()
+    expect(notice).to_contain_text(f"↓ Nr. {swap['outgoing']['number']} {swap['outgoing']['name']}")
+    expect(notice).to_contain_text(f"↑ Nr. {swap['incoming']['number']} {swap['incoming']['name']}")
+    open_match(page, BONN)
+    expect(notice).to_be_hidden()
+    expect(page.locator('#homeBench')).not_to_contain_text('Christel Fröhlich')
+    context.close()
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--browser', choices=['chromium', 'webkit'], action='append')
@@ -246,5 +277,6 @@ if __name__ == '__main__':
                 driver = getattr(pw, name)
                 with driver.launch() as browser:
                     check(browser, f'http://127.0.0.1:{server.server_port}/', data)
+                    check_matchday_squad(browser, f'http://127.0.0.1:{server.server_port}/', data)
                 print(f'{driver.name}: MatchCenter checks passed')
         server.shutdown()

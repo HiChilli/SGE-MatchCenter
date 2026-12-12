@@ -1,0 +1,44 @@
+name: Update official matchday squads
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3,13,23,33,43,53 8-22 * * *'
+
+concurrency:
+  group: official-vbl-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - id: fixtures
+        run: echo "active=$(python3 scripts/update_match_squads.py --check)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v6
+        if: steps.fixtures.outputs.active == 'true'
+        with:
+          python-version: '3.12'
+          cache: pip
+      - if: steps.fixtures.outputs.active == 'true'
+        run: |
+          python -m pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          python scripts/update_match_squads.py
+      - if: steps.fixtures.outputs.active == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add match-squads.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh official matchday squads'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

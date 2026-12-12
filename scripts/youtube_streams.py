@@ -60,9 +60,7 @@ def update_streams(leagues, key, stamp, fetch=youtube_json):
                           if abs((kickoff - start).total_seconds()) <= 60 * 60]
             if len(candidates) != 1:
                 continue
-            viewers = detail.get('concurrentViewers')
-            stream = dict(id=video['id'], checked=stamp,
-                          viewers=int(viewers) if status == 'live' and str(viewers).isdecimal() else None)
+            stream = dict(id=video['id'], checked=stamp)
             game = candidates[0]
             matches.setdefault(game['id'], []).append((game, stream))
     for candidates in matches.values():

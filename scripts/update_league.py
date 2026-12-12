@@ -118,9 +118,7 @@ def parse_schedule(page, csv_text):
         set_scores = [[int(a), int(b)] for n in range(1, 6)
                       if (a := (data.get(f'Satz {n} - Ballpunkte 1') or '')).isdigit()
                       and (b := (data.get(f'Satz {n} - Ballpunkte 2') or '')).isdigit()]
-        audience = (data.get('Zuschauerzahl') or '').strip()
-        games.append(dict(attendance=int(audience) if audience.isdecimal() else None,
-                          setScores=set_scores if result and len(set_scores) == sum(result) else [], id=param(details, 'matchId'), number=number, date=date, home=team_ids[0], away=team_ids[1],
+        games.append(dict(setScores=set_scores if result and len(set_scores) == sum(result) else [], id=param(details, 'matchId'), number=number, date=date, home=team_ids[0], away=team_ids[1],
                           result=result, venue=venue, venueSource=venue_url, source=details,
                           tickerIds=sorted({report_id(link, number) for link in reports}),
                           report=reports[0] if reports else None, season=data['Saison']))
@@ -258,16 +256,10 @@ def collect(division, old, stamp):
             game['report'] = previous['report']
         if game['date'] == previous.get('date') or game['report']:
             game['tickerIds'] = sorted(set(game['tickerIds'] + previous.get('tickerIds', [])))
-            if game['attendance'] is None and previous.get('attendance') is not None:
-                game['attendance'] = previous['attendance']
-                game['attendanceChecked'] = previous.get('attendanceChecked', old.get('fetched'))
             if previous.get('youtube'):
-                game['youtube'] = previous['youtube']
+                game['youtube'] = {key: previous['youtube'][key] for key in ('id', 'checked') if key in previous['youtube']}
             if previous.get('lineup'):
                 game['lineup'] = previous['lineup']
-    for game in games:
-        if game['attendance'] is not None:
-            game.setdefault('attendanceChecked', stamp)
     for team_id, team in teams.items():
         finished = [g for g in games if g['result'] and team_id in (g['home'], g['away'])]
         wins = sum(g['result'][int(g['away'] == team_id)] == 3 for g in finished)
@@ -420,45 +412,57 @@ def apply_ticker(leagues, feed, stamp):
     print(f'Public VBL ticker: {matches} confirmed lineups')
 
 
-def extract_lineup(state, stamp):
-    lineups = state.get('teamLineups', {})
+def confirmed_squads(state):
+    """Use the latest confirmed squad per team and reported substitutions."""
+    history = state.get('eventHistory', [])
     squads = {}
     substitutions = {}
-    history = state.get('eventHistory', [])
-    start = max((event.get('timestamp', 0) for event in history
-                 if event.get('type') in ('START_MATCH', 'START_SET')), default=None)
-    for event in state.get('eventHistory', []):
+    for event in sorted(history, key=lambda event: event.get('timestamp') or 0, reverse=True):
         team = event.get('teamCode')
-        if event.get('type') == 'CONFIRM_TEAMSQUAD':
+        if event.get('type') == 'CONFIRM_TEAMSQUAD' and event.get('teamSquad', {}).get('players'):
             squads.setdefault(team, event['teamSquad'])
         if event.get('type') == 'SUBSTITUTION':
             substitutions.setdefault(team, []).append(event)
-    teams = []
+
+    result = []
     for side in ('team1', 'team2'):
         squad = squads.get(side, {})
+        players = {
+            person['uuid']: dict(
+                name=' '.join(filter(None, (person.get('firstName'), person.get('lastName')))),
+                number=person.get('jerseyNumber'), libero=person.get('position') == 'LIBERO',
+                captain=person['uuid'] == (squad.get('captain') or {}).get('uuid'),
+            ) for person in squad.get('players', [])
+        }
+        swaps = [
+            dict(id=event['uuid'], at=event['timestamp'],
+                 incoming=players[event['playerInUuid']], outgoing=players[event['playerOutUuid']])
+            for event in substitutions.get(side, [])
+            if event.get('uuid') and isinstance(event.get('timestamp'), int)
+            and event.get('playerInUuid') in players and event.get('playerOutUuid') in players
+        ][:12]
+        staff = [' '.join(filter(None, (p.get('firstName'), p.get('lastName'))))
+                 for p in squad.get('officials', []) if p.get('function', '').startswith('TRAINER')]
+        result.append((players, swaps, staff))
+    return result
+
+
+def extract_lineup(state, stamp):
+    lineups = state.get('teamLineups', {})
+    history = state.get('eventHistory', [])
+    start = max((event.get('timestamp', 0) for event in history
+                 if event.get('type') in ('START_MATCH', 'START_SET')), default=None)
+    teams = []
+    for side, (players, swaps, staff) in zip(('team1', 'team2'), confirmed_squads(state)):
         on_court = lineups.get(side, {}).get('playerUuids', [])
-        players = {p['uuid']: p for p in squad.get('players', [])}
         if len(on_court) != 6 or len(set(on_court)) != 6 or not set(on_court) <= players.keys():
             return None
-
-        def name(person):
-            return ' '.join(filter(None, (person.get('firstName'), person.get('lastName'))))
-
-        def player(uuid, serving=False):
-            person = players[uuid]
-            return dict(name=name(person), number=person.get('jerseyNumber'), libero=person.get('position') == 'LIBERO',
-                        server=serving, captain=uuid == (squad.get('captain') or {}).get('uuid'))
-
-        swaps = [dict(id=event.get('uuid'), at=event.get('timestamp'),
-                      incoming=player(event['playerInUuid']), outgoing=player(event['playerOutUuid']))
-                 for event in sorted(substitutions.get(side, []), key=lambda item: item.get('timestamp', 0), reverse=True)[:3]
-                 if event['playerInUuid'] in players and event['playerOutUuid'] in players]
         timeouts = sum(event.get('type') == 'START_TIMEOUT' and event.get('teamCode') == side
                        and event.get('timestamp', 0) >= start for event in history) if start is not None else None
-        teams.append(dict(court=[player(uuid, index == 0 and state.get('serving') == side and not state.get('finished'))
-                                 for index, uuid in enumerate(on_court)],
-                          bench=[player(uuid) for uuid in players if uuid not in on_court], swaps=swaps, timeouts=timeouts if timeouts in (0, 1, 2) else None,
-                          staff=[name(p) for p in squad.get('officials', []) if p.get('function', '').startswith('TRAINER')]))
+        teams.append(dict(court=[dict(players[uuid], server=index == 0 and state.get('serving') == side
+                                      and not state.get('finished')) for index, uuid in enumerate(on_court)],
+                          bench=[players[uuid] for uuid in players if uuid not in on_court], swaps=swaps[:3],
+                          timeouts=timeouts if timeouts in (0, 1, 2) else None, staff=staff))
     events = [event['timestamp'] for event in state.get('eventHistory', []) if isinstance(event.get('timestamp'), int)]
     at = datetime.fromtimestamp(max(events) / 1000, timezone.utc).isoformat() if events else stamp
     def score_pair(value):

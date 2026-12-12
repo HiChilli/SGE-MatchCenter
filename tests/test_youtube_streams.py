@@ -21,5 +21,5 @@ class YouTubeStreamTests(unittest.TestCase):
             return {'items': [{'id': '_5rl0EwCoak', 'snippet': snippet, 'liveStreamingDetails': details}]}
 
         self.assertEqual(update_streams({'sued': league}, 'test', '2026-12-06T14:10:00+00:00', fetch), 1)
-        self.assertEqual(league['games'][0]['youtube']['viewers'], 42)
+        self.assertNotIn('viewers', league['games'][0]['youtube'])
         self.assertNotIn('youtube', league['games'][1])
