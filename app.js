@@ -53,21 +53,22 @@ let squadRequest;
 function refreshMatchSquads() {
   const match = selection && findFixture(snapshot, selection)?.game;
   if (squadRequest || match?.tickerIds.length !== 1) return;
-  const name = 'match-squads.json';
+  const paths = ['./match-squads.json'];
+  if (location.origin === 'https://hichilli.github.io') {
+    paths.push('https://raw.githubusercontent.com/HiChilli/SGE-MatchCenter/main/match-squads.json');
+  }
   const query = `?ts=${Date.now()}`;
-  const source = location.origin === 'https://hichilli.github.io'
-    ? `https://raw.githubusercontent.com/HiChilli/SGE-MatchCenter/main/${name}` : `./${name}`;
-  squadRequest = download(source + query)
-    .catch(error => source.startsWith('./') ? Promise.reject(error) : download(`./${name}${query}`))
-    .then(data => {
-      for (const [id, entry] of Object.entries(data.matches || {})) {
+  squadRequest = Promise.allSettled(paths.map(path => download(path + query))).then(results => {
+    for (const result of results) {
+      for (const [id, entry] of Object.entries(result.value?.matches || {})) {
         const previous = squadEntries[id];
         if (previous?.finished && !entry.finished) continue;
         if (!previous || Date.parse(entry.checked) > Date.parse(previous.checked)) squadEntries[id] = entry;
       }
-      const active = selection && findFixture(snapshot, selection);
-      if (active) renderFixtureField(active.league, active.game);
-    }).catch(() => {}).finally(() => { squadRequest = null; });
+    }
+    const active = selection && findFixture(snapshot, selection);
+    if (active) renderFixtureField(active.league, active.game);
+  }).catch(() => {}).finally(() => { squadRequest = null; });
 }
 
 function updateLeagueOptions() {
@@ -547,7 +548,10 @@ el('notes').oninput = () => {
   if (!notesKey) return;
   el('notesStatus').textContent = save(notesKey, el('notes').value) ? 'Lokal gespeichert.' : 'Lokale Speicherung ist in diesem Browser nicht verfügbar.';
 };
-el('refresh').onclick = refreshSnapshot;
+el('refresh').onclick = () => {
+  refreshMatchSquads();
+  refreshSnapshot();
+};
 updateFixtureList();
 refreshSnapshot();
 setInterval(refreshSnapshot, 5 * 60 * 1000);
