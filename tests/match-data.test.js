@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { findFixture, newestSnapshots, parseTickerLink, teamSchedule } from '../match-data.js';
+import { findFixture, matchConfirmation, newestSnapshots, parseTickerLink, teamSchedule } from '../match-data.js';
 
 const snapshot = JSON.parse(readFileSync(new URL('../league-data.json', import.meta.url)));
 const url = id => `https://www.vbl-ticker.de/detail/${id}`;
@@ -82,4 +82,27 @@ test('Dyn YouTube watch, share and live links resolve by video ID', async () => 
   assert.equal(findFixture(snapshot, parseMatchLink('https://youtu.be/00000000000')), null);
   assert.throws(() => parseMatchLink('https://www.youtube.com/@dynvolleyball'));
   assert.throws(() => parseMatchLink(`https://youtu.be.example.com/${id}`));
+});
+
+test('official final results outrank stale start or incomplete ticker details', () => {
+  const league = snapshot.leagues.sued;
+  const game = league.games.find(game => game.number === '4550');
+  const stale = { ...game, liveStatus: 'SAMS meldete Spielbeginn' };
+  const confirmation = matchConfirmation(stale, league.fetched, null);
+  assert.deepEqual(confirmation.final.value, [3, 1]);
+  assert.deepEqual(confirmation.score.rows, [[24, 26], [25, 20], [25, 22], [26, 24]]);
+
+  const missing = { ...stale, result: null, lineup: null, setScores: [] };
+  const fromTicker = {
+    gameId: game.id, checked: league.fetched, finished: true, teams: [],
+    score: { at: league.fetched, finished: true, points: [26, 24], sets: [2, 1] },
+  };
+  const incomplete = matchConfirmation(missing, league.fetched, fromTicker);
+  assert.ok(incomplete.endedAt);
+  assert.equal(incomplete.final, undefined);
+  assert.deepEqual(matchConfirmation(missing, league.fetched, fromTicker, confirmation).final.value, [3, 1]);
+
+  const different = league.games.find(candidate => candidate.id !== game.id);
+  const other = { ...missing, id: different.id };
+  assert.equal(matchConfirmation(other, league.fetched, fromTicker, confirmation).final, undefined);
 });

@@ -41,26 +41,34 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .formLoss { color: #ffb6b6; }
 .fieldHeading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
 .fieldHeading a { color: #174b81; font-size: 12px; }
-#tickerViewport { display: grid; place-items: center; flex: 1; min-height: 0; overflow: hidden; }
+#tickerViewport { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow: hidden; }
+#courtStage { display: grid; place-items: center; flex: 1; min-height: 0; overflow: hidden; }
 #courtWindow { position: relative; overflow: hidden; width: var(--crop-width, 0px); height: var(--crop-height, 0px); }
-#embeddedTicker, #scoreTicker {
+#tickerBenches { display: flex; justify-content: center; align-items: flex-start; gap: 8px; flex: none; }
+.benchWindow { position: relative; overflow: hidden; }
+#embeddedTicker, .benchWindow iframe, #scoreTicker {
   position: absolute;
   inset: 0 auto auto 0;
   border: 0;
   transform-origin: top left;
   pointer-events: none;
 }
-#embeddedTicker {
+#embeddedTicker, .benchWindow iframe {
   width: 1250px;
-  height: 1700px;
+  height: 1800px;
+}
+#embeddedTicker {
   transform: scale(var(--ticker-scale, 1)) translate(-20px, calc(-1 * var(--court-top, 418px)));
+}
+.benchWindow iframe {
+  transform: scale(var(--bench-scale, 1)) translate(-20px, calc(-1 * var(--bench-top, 0px)));
 }
 #scoreViewport {
   position: relative;
   overflow: hidden;
   width: min(100%, 550px);
-  aspect-ratio: 550 / 370;
-  margin: 0 auto 8px;
+  aspect-ratio: 550 / var(--score-height, 370);
+  margin: 0 0 8px auto;
   border-radius: 12px;
   background: #163b68;
 }
@@ -78,3 +86,14 @@ main.fieldOnly .fieldHeading { width: min(100%, 560px); align-self: center; }
 .matchRosters .bench { display: grid; gap: 4px; font-size: 13px; }
 .matchRosters .player { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; align-items: baseline; overflow-wrap: anywhere; }
 .matchRosters .number { min-width: 1.5em; font-weight: 700; color: #b9c9de; }
+
+#scoreCard { background: #163b68; padding: 10px; width: min(100%, 440px); margin-left: auto; }
+#scoreCard h2 { font-size: 15px; margin: 0 0 6px; }
+#scoreFinal { font-size: clamp(20px, 3.5vw, 42px); font-weight: 700; margin: 0 0 8px; }
+#finalSetRows { display: grid; gap: 2px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 14px; }
+#finalSetRows li { display: grid; grid-template-columns: 1fr 4em; margin: 0; }
+#finalSetRows strong { font-variant-numeric: tabular-nums; }
+#confirmedScore { margin: 0; }
+#confirmedDetails { margin: 14px 0; }
+#confirmedDetails h4 { margin: 8px 0 4px; }
+#swapsSource { margin-top: 6px; }

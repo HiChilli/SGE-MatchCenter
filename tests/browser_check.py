@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FREISEN = '620ad730-62b1-4037-a777-732874ef9023'
 BONN = '41bdd8e5-f151-4307-bd2f-ec09522bde59'
 STUTTGART = '5be0d945-4378-44d9-a39b-cbd7d7447bc1'
+FREISEN_STUTTGART = 'b4f1b01c-f015-4d2e-8a20-2eaaa0f06ec3'
 UNREACHABLE = Event()
 
 
@@ -37,6 +38,36 @@ def open_match(page, uuid):
     page.locator('#startForm button').click()
 
 
+def check_bench_crop(browser, url):
+    context = browser.new_context(viewport={'width': 1180, 'height': 820}, has_touch=True)
+    # These are the measured bench bounds in the official pre-match ticker.
+    ticker = '''<style>body{margin:0}.bench{position:absolute;left:37px;width:345px;height:186px}</style>
+        <div class="bench" style="top:363px">Heim</div>
+        <div class="bench" style="top:1153px">Gast</div>'''
+    context.route('https://www.vbl-ticker.de/detail/' + FREISEN_STUTTGART,
+                  lambda route: route.fulfill(content_type='text/html', body=ticker))
+    page = context.new_page()
+    page.clock.set_fixed_time(datetime(2026, 12, 13, 14, tzinfo=ZoneInfo('Europe/Berlin')))
+    page.goto(url)
+    open_match(page, FREISEN_STUTTGART)
+    expect(page.locator('#matchInfo')).to_contain_text('Spiel 4650')
+    expect(page.locator('#tickerBenches')).to_be_visible()
+    expect(page.locator('#homeBench')).to_contain_text('Dewes')
+    expect(page.locator('#awayBench')).to_contain_text('Baur')
+    for full in (False, True):
+        if full:
+            page.locator('#fieldOnly').click()
+        court = page.locator('#courtWindow').bounding_box()
+        for i, side in enumerate(('home', 'away')):
+            bench = page.frame_locator('#' + side + 'BenchTicker').locator('.bench').nth(i)
+            crop = page.locator('#' + side + 'BenchWindow').bounding_box()
+            box = bench.bounding_box()
+            assert court['y'] + court['height'] <= crop['y']
+            assert box['y'] >= crop['y'] - 1
+            assert box['y'] + box['height'] <= crop['y'] + crop['height'] + 1
+    context.close()
+
+
 def verify_briefing(page, league, number):
     game = next(game for game in league['games'] if game['number'] == number)
     expect(page.locator('#compareTable tbody tr')).to_have_count(11)
@@ -49,11 +80,11 @@ def verify_briefing(page, league, number):
             scores = [item['result'][record_side == 'away'] for item in fixtures
                       if item['result'] and item[record_side] == team_id]
             bilanz.append(f'{scores.count(3)} S / {len(scores) - scores.count(3)} N')
-        values = [team['city'], 'km · Luftlinie', team['rank'], team['points'], team['played'], team['wins'],
+        values = [team['city'], re.compile(r'km · (Luftlinie|Straße)'), team['rank'], team['points'], team['played'], team['wins'],
                   team['played'] - team['wins'], ' %', *bilanz]
         rows = page.locator('#compareTable tbody tr')
         for index, value in enumerate(values):
-            expect(rows.nth(index).locator('td').nth(i)).to_contain_text(str(value))
+            expect(rows.nth(index).locator('td').nth(i)).to_contain_text(str(value) if isinstance(value, int) else value)
         past = sorted((item for item in fixtures if item['result'] and item['date'] < game['date']),
                       key=lambda item: item['date'], reverse=True)[:3]
         future = sorted((item for item in fixtures if item['date'] and item['date'] > game['date']),
@@ -135,13 +166,15 @@ def check(browser, url, snapshot):
     assert roster.bounding_box()['y'] < page.locator('#compareTable').bounding_box()['y']
     expect(page.locator('#homeBench')).to_contain_text('Christel Fröhlich')
     expect(page.locator('#homeBench').get_by_text('7 (K)', exact=True)).to_be_visible()
+    expect(page.locator('#scoreHeading')).to_have_text('Spielstand beendet')
+    expect(page.locator('#scoreFinal')).to_have_text('3:1')
+    expect(page.locator('#scoreViewport')).to_be_hidden()
+    assert page.locator('#scoreCard').bounding_box()['y'] < roster.bounding_box()['y']
+    assert roster.bounding_box()['y'] < page.locator('#matchTitle').bounding_box()['y']
+    expect(page.locator('#compareTable [data-trainerteam]')).to_contain_text('Spieltagsmeldung · SAMS Score')
     iframe = page.locator('#embeddedTicker')
     expect(iframe).to_be_visible()
     expect(iframe).to_have_attribute('src', f'https://www.vbl-ticker.de/detail/{FREISEN}')
-    score_frame = page.locator('#scoreTicker')
-    expect(score_frame).to_have_attribute('src', f'https://www.vbl-ticker.de/detail/{FREISEN}')
-    assert page.locator('#scoreViewport').bounding_box()['y'] < roster.bounding_box()['y']
-    assert roster.bounding_box()['y'] < page.locator('#matchTitle').bounding_box()['y']
     crop = page.locator('#courtWindow')
     regular_height = crop.bounding_box()['height']
     page.locator('#fieldOnly').click()
@@ -235,10 +268,12 @@ def check_matchday_squad(browser, url, snapshot):
     data = json.loads(json.dumps(snapshot))
     game = next(game for game in data['leagues']['sued']['games'] if FREISEN in game['tickerIds'])
     lineup = game.pop('lineup')
-    game['result'] = None
+    game.update(result=None, setScores=[])
     now = datetime.fromisoformat(game['date']).replace(tzinfo=ZoneInfo('Europe/Berlin')) + timedelta(minutes=45)
     teams = [dict(players=team['court'] + team['bench'], swaps=[]) for team in lineup['teams']]
-    entry = dict(gameId=game['id'], checked=(now - timedelta(minutes=1)).isoformat(), finished=False, teams=teams)
+    checked = (now - timedelta(minutes=1)).isoformat()
+    entry = dict(gameId=game['id'], checked=checked, started=True, finished=False, teams=teams,
+                 score=dict(at=checked, finished=False, sets=[1, 0], points=[14, 12], setNumber=2))
     context = browser.new_context(viewport={'width': 1180, 'height': 820}, has_touch=True)
     context.route('https://**/*', lambda route: route.abort())
     page = context.new_page()
@@ -248,20 +283,97 @@ def check_matchday_squad(browser, url, snapshot):
     page.goto(url)
     open_match(page, FREISEN)
     expect(page.locator('#embeddedTicker')).to_be_visible()
-    expect(page.locator('#rosterSource')).to_contain_text('von SAMS Score gemeldet')
+    expect(page.locator('#scoreHeading')).to_have_text('Spielstand live')
+    expect(page.locator('#scoreViewport')).to_be_visible()
+    expect(page.locator('#confirmedScore')).to_contain_text('Letzter bestätigter Stand · Sätze 1:0 · Satz 2 14:12')
+    expect(page.locator('#rosterSource')).to_contain_text('Letzter bestätigter Stand')
     expect(page.locator('#homeBench')).to_contain_text('Christel Fröhlich')
     expect(page.locator('#substitutionNotice')).to_be_hidden()
-    swap = next(event for event in lineup['teams'][0]['swaps'] if isinstance(event, dict))
-    teams[0]['swaps'] = [dict(swap, at=int((now - timedelta(seconds=30)).timestamp() * 1000))]
+    original = lineup['teams'][0]
+    outgoing, incoming = original['court'][0], original['bench'][0]
+    swap = dict(id='confirmed-test-swap', at=int((now - timedelta(seconds=30)).timestamp() * 1000),
+                outgoing=outgoing, incoming=incoming)
+    teams[0]['swaps'] = [swap]
     entry['checked'] = now.isoformat()
+    entry['lineup'] = dict(lineup, finished=False, at=entry['checked'],
+                          teams=[dict(original, court=[incoming, *original['court'][1:]],
+                                      bench=[outgoing, *original['bench']]), lineup['teams'][1]])
     page.locator('#refresh').click()
     notice = page.locator('#substitutionNotice')
     expect(notice).to_be_visible()
-    expect(notice).to_contain_text(f"↓ Nr. {swap['outgoing']['number']} {swap['outgoing']['name']}")
-    expect(notice).to_contain_text(f"↑ Nr. {swap['incoming']['number']} {swap['incoming']['name']}")
+    expect(notice).to_contain_text(f"↓ Nr. {outgoing['number']} {outgoing['name']}")
+    expect(notice).to_contain_text(f"↑ Nr. {incoming['number']} {incoming['name']}")
+    expect(page.locator('#scoreViewport')).to_be_visible()
+    expect(page.locator('#embeddedTicker')).to_be_visible()
+    expect(page.locator('#scoreViewport')).to_be_visible()
+    expect(page.locator('#confirmedSwaps')).to_contain_text(incoming['name'])
+    crop = page.locator('#courtWindow').bounding_box()
+    outer = page.locator('#tickerViewport').bounding_box()
+    assert crop['width'] <= outer['width'] + 1
+    assert page.locator('#embeddedTicker').evaluate('''node => {
+      const matrix = new DOMMatrix(getComputedStyle(node).transform);
+      return Math.abs(matrix.a - matrix.d) < 0.001;
+    }''')
+    assert crop['height'] <= outer['height'] + 1
     open_match(page, BONN)
     expect(notice).to_be_hidden()
     expect(page.locator('#homeBench')).not_to_contain_text('Christel Fröhlich')
+    context.close()
+
+
+def check_final_and_outage(browser, url, snapshot):
+    match_id = '38efaf20-3f24-40ca-9388-d1b562e0495b'
+    data = json.loads(json.dumps(snapshot))
+    league = data['leagues']['sued']
+    game = next(game for game in league['games'] if match_id in game['tickerIds'])
+    result, rows, lineup = game['result'], game['setScores'], game.pop('lineup')
+    assert result == [3, 1]
+    stale = datetime.fromisoformat('2026-12-12T18:35:00+00:00')
+    game.update(result=None, setScores=[], liveStatus='SAMS meldete Spielbeginn', liveChecked=stale.isoformat())
+    payload = {}
+    outage = [False]
+    context = browser.new_context(viewport={'width': 1024, 'height': 768}, has_touch=True)
+    context.route('https://**/*', lambda route: route.abort())
+    page = context.new_page()
+    page.route('**/league-data.json?*', lambda route: route.fulfill(json=data))
+    page.route('**/match-squads.json?*', lambda route: route.abort() if outage[0] else route.fulfill(json={'matches': payload}))
+    page.goto(url)
+    outage[0] = True
+    open_match(page, match_id)
+    expect(page.locator('#matchInfo')).to_contain_text('SAMS meldete Spielbeginn')
+    expect(page.locator('#scoreHeading')).to_have_text('Spielstand noch nicht bestätigt')
+    expect(page.locator('#rosterSource')).to_contain_text('noch kein bestätigter Spieltagskader')
+    expect(page.locator('#confirmedScore')).to_contain_text('noch keine bestätigten Satzstände')
+    expect(page.locator('#compareTable table')).to_be_visible()
+    expect(page.locator('#facts table')).to_be_visible()
+    outage[0] = False
+    payload[match_id] = dict(gameId=game['id'], finished=True, checked=lineup['at'], teams=[])
+    page.locator('#refresh').click()
+    expect(page.locator('#matchInfo')).to_contain_text('Beendet – Ergebnis noch nicht verfügbar')
+    expect(page.locator('#scoreHeading')).to_have_text('Spielstand beendet')
+    expect(page.locator('#scoreFinal')).to_have_text('Ergebnis noch nicht verfügbar')
+    payload[match_id].update(
+        checked=(datetime.fromisoformat(lineup['at']) + timedelta(seconds=1)).isoformat(),
+        lineup=lineup, score=dict(at=lineup['at'], finished=True, sets=result, setScores=rows),
+        teams=[dict(players=team['court']+team['bench'], swaps=team['swaps']) for team in lineup['teams']])
+    page.locator('#refresh').click()
+    expect(page.locator('#matchInfo')).to_contain_text('Beendet · 3:1')
+    expect(page.locator('#finalSetRows')).to_contain_text('Satz 4 26:24')
+    expect(page.locator('#confirmedSwaps li').first).to_be_visible()
+    outage[0] = True
+    page.reload()
+    expect(page.locator('#matchInfo')).to_contain_text('Beendet · 3:1')
+    expect(page.locator('#scoreFinal')).to_have_text('3:1')
+    expect(page.locator('#rosterSource')).to_contain_text('SAMS Score')
+    expect(page.locator('#finalSetRows')).to_contain_text('Satz 4 26:24')
+    expect(page.locator('#confirmedSwaps li').first).to_be_visible()
+    expect(page.locator('#compareTable table')).to_be_visible()
+    open_match(page, BONN)
+    expect(page.locator('#matchInfo')).to_contain_text('Spiel 4043')
+    expect(page.locator('#finalSetRows')).not_to_contain_text('Satz 4 26:24')
+    open_match(page, match_id)
+    expect(page.locator('#matchInfo')).to_contain_text('Beendet · 3:1')
+    expect(page.locator('#finalSetRows')).to_contain_text('Satz 4 26:24')
     context.close()
 
 
@@ -278,6 +390,8 @@ if __name__ == '__main__':
                 driver = getattr(pw, name)
                 with driver.launch() as browser:
                     check(browser, f'http://127.0.0.1:{server.server_port}/', data)
+                    check_bench_crop(browser, f'http://127.0.0.1:{server.server_port}/')
                     check_matchday_squad(browser, f'http://127.0.0.1:{server.server_port}/', data)
+                    check_final_and_outage(browser, f'http://127.0.0.1:{server.server_port}/', data)
                 print(f'{driver.name}: MatchCenter checks passed')
         server.shutdown()

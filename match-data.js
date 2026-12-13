@@ -128,3 +128,71 @@ export function confirmedHigherAppearances(leagues, stations, cutoff) {
   }
   return [...appearances.values()].sort((a, b) => a.player.localeCompare(b.player, 'de'));
 }
+
+const isScore = value => Array.isArray(value) && value.length === 2
+  && value.every(n => Number.isInteger(n) && n >= 0);
+const isFinal = value => isScore(value) && Math.max(...value) === 3 && Math.min(...value) < 3;
+const stamp = value => Number.isFinite(Date.parse(value));
+const vbl = 'Offizieller VBL-Spielplan';
+const sams = 'Offizieller VBL-Ticker / SAMS Score';
+
+export function matchConfirmation(game, fetched, incoming, stored = {}) {
+  const identity = JSON.stringify([game.id, game.season, game.home, game.away, game.tickerIds]);
+  const old = stored?.identity === identity ? stored : {};
+  const newest = (before, next) => {
+    if (!next || !stamp(next.at)) return before;
+    if (!before || (next.finished && !before.finished)
+      || ((!before.finished || next.finished) && Date.parse(next.at) > Date.parse(before.at))) return next;
+    return before;
+  };
+  const entry = game.tickerIds.length === 1 && incoming?.gameId === game.id && stamp(incoming.checked)
+    ? incoming : null;
+  const reported = newest(old.reported, entry && { ...entry, at: entry.checked });
+  const field = game.lineup;
+  const tickerField = entry?.lineup;
+  const complete = value => value?.teams?.length === 2 && value.teams.every(courtAndBench) ? value : null;
+  const lineup = newest(newest(old.lineup, complete(field)), complete(tickerField));
+  const fromField = value => value && (isScore(value.sets) || isScore(value.points)) ? {
+    at: value.at, finished: Boolean(value.finished), sets: value.sets, points: value.points,
+    setNumber: value.setNumber, rows: value.setScores, source: sams,
+  } : null;
+  const tickerScores = fromField(entry?.score);
+  let score = newest(newest(old.score, fromField(field)), tickerScores);
+
+  const verifiedResult = (value, at, source) => isFinal(value) && stamp(at)
+    ? { value, at, source, finished: true } : null;
+  const official = verifiedResult(game.result, fetched, vbl);
+  const reportedFinal = (value, at) => value?.finished ? verifiedResult(value.sets, at, sams) : null;
+  const tickerFinal = reportedFinal(entry?.score, entry?.score?.at);
+  const vblFinal = newest(old.final?.source === vbl ? old.final : null, official);
+  const final = vblFinal || newest(newest(old.final, reportedFinal(field, field?.at)), tickerFinal);
+  if (final?.source === vbl) {
+    const rows = game.setScores;
+    if (official?.at === final.at && Array.isArray(rows) && rows.length === final.value[0] + final.value[1] && rows.every(isScore)) {
+      score = { at: final.at, finished: true, sets: final.value, rows, source: vbl };
+    }
+  }
+  const endedAt = [old.endedAt, final?.at, game.liveStatus === 'SAMS meldete Spielende' ? game.liveChecked : null,
+    lineup?.finished ? lineup.at : null, reported?.finished ? reported.at : null]
+    .filter(stamp).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+  return { identity, lineup, reported, score, final, endedAt };
+}
+
+function playerId(player) {
+  return player.number != null && String(player.number).trim()
+    ? `number:${String(player.number).trim()}` : `name:${player.name?.trim().toLowerCase()}`;
+}
+
+export function courtAndBench(team) {
+  if (!Array.isArray(team?.court) || !Array.isArray(team?.bench)) return null;
+  const court = team.court;
+  if (court.length !== 6 || !court.every(player => player?.name)
+    || new Set(court.map(playerId)).size !== 6) return null;
+  const placed = new Set(court.map(playerId));
+  const bench = team.bench.filter(player => {
+    if (!player?.name || placed.has(playerId(player))) return false;
+    placed.add(playerId(player));
+    return true;
+  });
+  return { court, bench };
+}

@@ -40,17 +40,30 @@
         <a id="fieldTicker" target="_blank" rel="noopener noreferrer" hidden>Offizieller Ticker ↗</a>
       </div>
       <div id="tickerViewport" hidden>
-        <div id="courtWindow">
-          <iframe id="embeddedTicker" title="Offizielles VBL-Spielfeld mit Spielerbänken" tabindex="-1"></iframe>
+        <div id="courtStage">
+          <div id="courtWindow">
+            <iframe id="embeddedTicker" title="Offizielles VBL-Spielfeld" tabindex="-1"></iframe>
+          </div>
+        </div>
+        <div id="tickerBenches" hidden>
+          <div class="benchWindow" id="homeBenchWindow"><iframe id="homeBenchTicker" title="Offizielle Heimbank" tabindex="-1"></iframe></div>
+          <div class="benchWindow" id="awayBenchWindow"><iframe id="awayBenchTicker" title="Offizielle Gastbank" tabindex="-1"></iframe></div>
         </div>
       </div>
       <p id="fieldSource" role="status" hidden></p>
       <div id="substitutionNotice" class="substitutionNotice" role="status" hidden></div>
     </section>
     <div class="ticker" tabindex="0" aria-label="Kommentatoren-Briefing">
-      <div id="scoreViewport" hidden>
-        <iframe id="scoreTicker" title="Offizieller VBL-Spielstand mit Punkten und Sätzen" tabindex="-1"></iframe>
-      </div>
+      <section id="scoreCard" hidden aria-labelledby="scoreHeading">
+        <h2 id="scoreHeading" role="status">Spielstand</h2>
+        <div id="scoreViewport" hidden>
+          <iframe id="scoreTicker" title="Offizieller VBL-Spielstand mit Punkten und Sätzen" tabindex="-1"></iframe>
+        </div>
+        <p id="scoreFinalFixture" class="muted" hidden></p>
+        <p id="scoreFinal" hidden></p>
+        <ol id="finalSetRows" aria-label="Offizielle Satzstände" hidden></ol>
+        <p id="confirmedScore" class="muted"></p>
+      </section>
       <section>
         <div id="rosterPanel" hidden>
           <h3>Spieltagskader</h3>
@@ -62,8 +75,15 @@
         </div>
         <h2 id="matchTitle">Kommentatoren-Briefing</h2>
         <p id="matchInfo" role="status"></p>
+        <p id="resultSource" class="muted" hidden></p>
         <p id="venue"></p>
         <p id="dataStatus" class="muted"></p>
+        <div id="confirmedDetails" hidden>
+          <h3>Letzter bestätigter Stand</h3>
+          <h4>Gemeldete Wechsel</h4>
+          <ul id="confirmedSwaps"></ul>
+          <p id="swapsSource" class="muted"></p>
+        </div>
         <div id="compareTable"></div>
         <div id="facts"></div>
         <div id="sources" class="links"></div>
