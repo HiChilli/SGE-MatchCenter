@@ -300,7 +300,7 @@ def check_matchday_squad(browser, url, snapshot):
                 outgoing=outgoing, incoming=incoming)
     teams[0]['swaps'] = [swap]
     entry['checked'] = now.isoformat()
-    entry['lineup'] = dict(lineup, finished=False, at=entry['checked'],
+    entry['lineup'] = dict(lineup, finished=False, at=entry['checked'], setNumber=2,
                           teams=[dict(original, court=[incoming, *original['court'][1:]],
                                       bench=[outgoing, *original['bench']]), lineup['teams'][1]])
     page.locator('#refresh').click()
@@ -312,6 +312,9 @@ def check_matchday_squad(browser, url, snapshot):
     expect(page.locator('#embeddedTicker')).to_be_visible()
     expect(page.locator('#scoreViewport')).to_be_visible()
     expect(page.locator('#confirmedSwaps')).to_contain_text(incoming['name'])
+    expect(page.locator('#tickerBenches')).to_be_visible()
+    assert page.locator('#homeBenchWindow').evaluate(
+        'node => node.style.getPropertyValue("--bench-top")') == '478px'
     crop = page.locator('#courtWindow').bounding_box()
     outer = page.locator('#tickerViewport').bounding_box()
     assert crop['width'] <= outer['width'] + 1

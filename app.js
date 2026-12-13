@@ -234,6 +234,7 @@ const scoreFrame = el('scoreTicker');
 const courtWidth = 380;
 const courtWithTeamBars = 562;
 const benchRowHeight = 93;
+const setRowHeight = 28;
 let courtCrop = { top: 350, height: 1404 };
 let benchCrops = [];
 
@@ -298,13 +299,17 @@ function setTickerCrops(game, { lineup, reported, score, endedAt }) {
     benchCrops = [];
     return;
   }
-  const homeTop = beforeKickoff ? 363 : 404 + setCount * 28;
+  // The live header is 18px taller than the finished header at the same set count.
+  const live = !beforeKickoff && !endedAt;
+  const homeTop = beforeKickoff ? 363 : (live ? 422 : 404) + setCount * setRowHeight;
   const [homeHeight, awayHeight] = benchSizes.map(size => Math.ceil(size / 6) * benchRowHeight);
   const courtTop = homeTop + homeHeight + 21;
-  courtCrop = { top: courtTop, height: courtWithTeamBars };
+  // The original frame can add its next set row before our score snapshot catches up.
+  const liveSetSpace = live && setCount < 5 ? setRowHeight : 0;
+  courtCrop = { top: courtTop, height: courtWithTeamBars + liveSetSpace };
   benchCrops = [
-    { top: homeTop, height: homeHeight },
-    { top: courtTop + courtWithTeamBars + 21, height: awayHeight },
+    { top: homeTop, height: homeHeight ? homeHeight + liveSetSpace : 0 },
+    { top: courtTop + courtWithTeamBars + 21, height: awayHeight ? awayHeight + liveSetSpace : 0 },
   ];
 }
 
