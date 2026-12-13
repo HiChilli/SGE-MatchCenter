@@ -9,7 +9,6 @@ const save = (key, value) => {
   try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
 };
 const formatter = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin' });
-const clock = new Intl.DateTimeFormat('de-DE', { timeStyle: 'short', timeZone: 'Europe/Berlin' });
 const berlinDay = new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeZone: 'Europe/Berlin' });
 const headerDate = new Intl.DateTimeFormat('de-DE', { dateStyle: 'full', timeZone: 'Europe/Berlin' });
 const dateLabel = value => value ? `${value.slice(8, 10)}.${value.slice(5, 7)}.${value.slice(0, 4)} · ${value.slice(11)} Uhr` : 'Termin offen';
@@ -214,9 +213,6 @@ function distanceLabel(team, venue, cell, capturedSelection) {
   }).catch(() => {}).then(() => new Promise(resolve => setTimeout(resolve, 1200)));
 }
 
-let shownChanges = { id: null, ready: false, keys: new Set() };
-let changeTimer;
-const playerLabel = player => [player.number ? 'Nr. ' + player.number : '', player.name].filter(Boolean).join(' ');
 
 let tickerAddress;
 let fieldOnly = false;
@@ -242,8 +238,9 @@ function fitTicker() {
   const { clientWidth: width, clientHeight: height } = tickerViewport;
   if (!width || !height) return;
   const maxBenchHeight = Math.max(0, ...benchCrops.map(bench => bench.height));
-  const benchScale = maxBenchHeight ? Math.min((width - 8) / 2 / courtWidth, height * 0.30 / maxBenchHeight, 1) : 0;
-  const benchHeight = maxBenchHeight * benchScale;
+  const benchSlotHeight = maxBenchHeight ? Math.max(2 * benchRowHeight, maxBenchHeight) : 0;
+  const benchScale = benchSlotHeight ? Math.min(Math.max(0, width - 8) / 2 / courtWidth, height * 0.30 / benchSlotHeight, 1) : 0;
+  const benchHeight = benchSlotHeight * benchScale;
   const availableHeight = height - (benchHeight ? benchHeight + 8 : 0);
   const scale = Math.min(width / courtWidth, availableHeight / courtCrop.height);
   tickerViewport.style.setProperty('--ticker-scale', scale);
@@ -339,7 +336,6 @@ function renderField(teams = [], game, confirmation = {}) {
   status.textContent = navigator.onLine
     ? 'Für diese Begegnung ist kein eingebettetes VBL-Spielfeld verfügbar.'
     : 'Das offizielle VBL-Spielfeld braucht eine Internetverbindung. Der letzte bestätigte Spielstand steht im Briefing.';
-  el('confirmedDetails').hidden = !game;
   el('scoreCard').hidden = !game && !tickerAddress;
   if (!game) {
     el('scoreHeading').textContent = 'Offizieller Spielstand';
@@ -350,13 +346,6 @@ function renderField(teams = [], game, confirmation = {}) {
   }
   updateFieldMode();
 
-  const notice = el('substitutionNotice');
-  if (shownChanges.id !== game?.id) {
-    clearTimeout(changeTimer);
-    notice.hidden = true;
-    shownChanges = { id: game?.id, ready: false, keys: new Set() };
-  }
-  const changes = [];
   el('rosterPanel').hidden = !game;
   const rosterLink = el('rosterTickerLink');
   rosterLink.hidden = !tickerAddress;
@@ -371,9 +360,6 @@ function renderField(teams = [], game, confirmation = {}) {
     const squad = field?.teams?.[i];
     const teamName = teams[i]?.name || (i ? 'Gast' : 'Heim');
     el(side + 'RosterTitle').textContent = teamName;
-    for (const event of [...(reported?.swaps || []), ...(squad?.swaps || [])]) {
-      if (event.id && Number.isFinite(event.at)) changes.push({ ...event, teamName });
-    }
     const players = reported?.players?.length ? reported.players : [...(squad?.court || []), ...(squad?.bench || [])];
     const target = el(side + 'Bench');
     target.replaceChildren();
@@ -393,27 +379,7 @@ function renderField(teams = [], game, confirmation = {}) {
       target.append(card);
     }
   }
-  const now = Date.now();
-  const uniqueChanges = [...new Map(changes.map(event => [event.id, event])).values()];
-  if (game) renderConfirmationDetails(confirmation, uniqueChanges);
-  const recent = uniqueChanges.filter(event => event.at <= now && now - event.at < 20 * 60 * 1000)
-    .sort((a, b) => b.at - a.at);
-  const added = shownChanges.ready && !tickerViewport.hidden && !endedAt
-    ? recent.find(event => !shownChanges.keys.has(event.id)) : null;
-  if (report || field) shownChanges.ready = true;
-  for (const event of uniqueChanges) shownChanges.keys.add(event.id);
-  if (added) {
-    const label = document.createElement('strong');
-    label.textContent = `${added.teamName} · Gemeldeter Wechsel um ${clock.format(new Date(added.at))} Uhr`;
-    const outgoing = document.createElement('div');
-    outgoing.textContent = `↓ ${playerLabel(added.outgoing)}`;
-    const incoming = document.createElement('div');
-    incoming.textContent = `↑ ${playerLabel(added.incoming)}`;
-    notice.replaceChildren(label, outgoing, incoming);
-    notice.hidden = false;
-    clearTimeout(changeTimer);
-    changeTimer = setTimeout(() => { notice.hidden = true; }, 7000);
-  }
+  if (game) renderConfirmedScore(confirmation.score);
 }
 
 function scoreText(score) {
@@ -425,20 +391,11 @@ function scoreText(score) {
   return parts.join(' · ');
 }
 
-function renderConfirmationDetails({ score }, changes) {
+function renderConfirmedScore(score) {
   el('confirmedScore').textContent = score
     ? `Letzter bestätigter Stand · ${score.finished && score.rows?.length ? '' : scoreText(score) + ' · '}${score.source} · ${formatter.format(new Date(score.at))} Uhr`
     : 'Für diese Begegnung wurden noch keine bestätigten Satzstände geladen.';
-  const list = el('confirmedSwaps');
-  list.replaceChildren();
-  const recent = [...changes].sort((a, b) => b.at - a.at).slice(0, 6);
-  for (const event of recent) {
-    const row = document.createElement('li');
-    row.textContent = `${formatter.format(new Date(event.at))} Uhr · ${event.teamName} · ↓ ${playerLabel(event.outgoing)} · ↑ ${playerLabel(event.incoming)}`;
-    list.append(row);
-  }
-  el('swapsSource').textContent = recent.length ? 'Quelle: Offizieller VBL-Ticker / SAMS Score.'
-    : 'Für diese Begegnung wurden noch keine bestätigten Wechsel geladen.';
+
 }
 
 function showScoreState(game, league, teams, { final, endedAt, reported, score }) {
@@ -704,9 +661,6 @@ document.addEventListener('keydown', event => {
 });
 el('changeGame').onclick = () => {
   tickerAddress = null;
-  clearTimeout(changeTimer);
-  el('substitutionNotice').hidden = true;
-  shownChanges = { id: null, ready: false, keys: new Set() };
   fieldOnly = false;
   showTickerFrames();
   updateFieldMode();

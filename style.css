@@ -30,22 +30,24 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .ticker li + li { margin-top: 6px; }
 .muted { font-size: 13px; }
 .links { display: flex; flex-wrap: wrap; gap: 10px; padding: 6px 0; font-size: 14px; }
-.fieldPanel { margin: 0; overflow: hidden; display: flex; flex-direction: column; color: #163451; background: white; padding: 8px; }
+.fieldPanel { margin: 0; min-height: 0; display: flex; flex-direction: column; color: #163451; background: white; padding: 8px; touch-action: pinch-zoom; }
 .fieldPanel h2 { font-size: 16px; margin-bottom: 4px; }
 @media (max-width: 600px) {
   main { grid-template-columns: 1fr; grid-template-rows: minmax(0, 48%) minmax(0, 1fr); }
 }
-.fieldPanel { position: relative; }
-.substitutionNotice { position: absolute; z-index: 1; inset: 45px 8px auto; padding: 8px; border-radius: 6px; background: #163b68; color: white; font-size: 13px; pointer-events: none; }
 .formWin { color: #9de8ad; }
 .formLoss { color: #ffb6b6; }
 .fieldHeading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
 .fieldHeading a { color: #174b81; font-size: 12px; }
-#tickerViewport { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow: hidden; }
-#courtStage { display: grid; place-items: center; flex: 1; min-height: 0; overflow: hidden; }
-#courtWindow { position: relative; overflow: hidden; width: var(--crop-width, 0px); height: var(--crop-height, 0px); }
+.fieldPanel, #tickerViewport, #courtStage, #courtWindow, .benchWindow {
+  overflow: hidden;
+  overflow: clip;
+}
+#tickerViewport { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; }
+#courtStage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; flex: 1; min-height: 0; }
+#courtWindow { position: relative; width: var(--crop-width, 0px); height: var(--crop-height, 0px); }
 #tickerBenches { display: flex; justify-content: center; align-items: flex-start; gap: 8px; flex: none; }
-.benchWindow { position: relative; overflow: hidden; }
+.benchWindow { position: relative; }
 #embeddedTicker, .benchWindow iframe, #scoreTicker {
   position: absolute;
   inset: 0 auto auto 0;
@@ -96,6 +98,3 @@ main.fieldOnly .fieldHeading { width: min(100%, 560px); align-self: center; }
 #finalSetRows li { display: grid; grid-template-columns: 1fr 4em; margin: 0; }
 #finalSetRows strong { font-variant-numeric: tabular-nums; }
 #confirmedScore { margin: 0; }
-#confirmedDetails { margin: 14px 0; }
-#confirmedDetails h4 { margin: 8px 0 4px; }
-#swapsSource { margin-top: 6px; }

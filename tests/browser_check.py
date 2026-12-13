@@ -46,6 +46,10 @@ def check_bench_crop(browser, url):
         <div class="bench" style="top:1153px">Gast</div>'''
     context.route('https://www.vbl-ticker.de/detail/' + FREISEN_STUTTGART,
                   lambda route: route.fulfill(content_type='text/html', body=ticker))
+    snapshot = json.loads((ROOT / 'match-squads.json').read_text())
+    entry = snapshot['matches'][FREISEN_STUTTGART]
+    entry.update(started=False, finished=False, lineup=None, score=None)
+    context.route('**/match-squads.json?*', lambda route: route.fulfill(json=snapshot))
     page = context.new_page()
     page.clock.set_fixed_time(datetime(2026, 12, 13, 14, tzinfo=ZoneInfo('Europe/Berlin')))
     page.goto(url)
@@ -65,6 +69,16 @@ def check_bench_crop(browser, url):
             assert court['y'] + court['height'] <= crop['y']
             assert box['y'] >= crop['y'] - 1
             assert box['y'] + box['height'] <= crop['y'] + crop['height'] + 1
+        for id in ('embeddedTicker', 'homeBenchTicker', 'awayBenchTicker'):
+            frame = page.locator('#' + id)
+            expect(frame).to_have_attribute('scrolling', 'no')
+            assert frame.evaluate('''element => {
+                const container = element.parentElement;
+                container.scrollTop = 100;
+                const {x, y, width, height} = container.getBoundingClientRect();
+                return container.scrollTop === 0 && element.inert
+                    && document.elementFromPoint(x + width / 2, y + height / 2) === container;
+            }''')
     context.close()
 
 
@@ -191,7 +205,7 @@ def check(browser, url, snapshot):
     page.locator('#fieldOnly').click()
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4543')
     expect(page.locator('#compareTable tbody tr')).to_have_count(11)
-    expect(page.locator('#substitutionNotice')).to_be_hidden()
+    expect(page.locator('#substitutionNotice, #confirmedSwaps')).to_have_count(0)
     expect(page.locator('#facts')).to_contain_text('MVP-Spitze')
     expect(page.locator('#facts')).to_contain_text('Zweitliga-Abschlussplätze')
     expect(page.locator('#venue')).to_contain_text('Pierre de Coubertin')
@@ -230,7 +244,7 @@ def check(browser, url, snapshot):
     expect(page.locator('#notesSection')).to_be_hidden()
     open_match(page, FREISEN)
     expect(page.locator('#notes')).to_have_value('Freisen-Notiz')
-    assert page.locator('.fieldPanel').evaluate('(p) => getComputedStyle(p).overflowY') == 'hidden'
+    assert page.locator('.fieldPanel').evaluate('(panel) => getComputedStyle(panel).overflowY') == 'clip'
     assert page.locator('.ticker').evaluate('(p) => p.scrollHeight > p.clientHeight')
     page.evaluate('navigator.serviceWorker.ready')
     page.reload()
@@ -293,7 +307,6 @@ def check_matchday_squad(browser, url, snapshot):
     expect(page.locator('#scoreCard + #rosterPanel')).to_be_visible()
     expect(roster.get_by_role('link', name='Offizieller Ticker')).to_have_attribute(
         'href', f'https://www.vbl-ticker.de/detail/{FREISEN}')
-    expect(page.locator('#substitutionNotice')).to_be_hidden()
     original = lineup['teams'][0]
     outgoing, incoming = original['court'][0], original['bench'][0]
     swap = dict(id='confirmed-test-swap', at=int((now - timedelta(seconds=30)).timestamp() * 1000),
@@ -304,14 +317,10 @@ def check_matchday_squad(browser, url, snapshot):
                           teams=[dict(original, court=[incoming, *original['court'][1:]],
                                       bench=[outgoing, *original['bench']]), lineup['teams'][1]])
     page.locator('#refresh').click()
-    notice = page.locator('#substitutionNotice')
-    expect(notice).to_be_visible()
-    expect(notice).to_contain_text(f"↓ Nr. {outgoing['number']} {outgoing['name']}")
-    expect(notice).to_contain_text(f"↑ Nr. {incoming['number']} {incoming['name']}")
     expect(page.locator('#scoreViewport')).to_be_visible()
     expect(page.locator('#embeddedTicker')).to_be_visible()
     expect(page.locator('#scoreViewport')).to_be_visible()
-    expect(page.locator('#confirmedSwaps')).to_contain_text(incoming['name'])
+    expect(page.locator('#substitutionNotice, #confirmedSwaps')).to_have_count(0)
     expect(page.locator('#tickerBenches')).to_be_visible()
     assert page.locator('#homeBenchWindow').evaluate(
         'node => node.style.getPropertyValue("--bench-top")') == '478px'
@@ -329,7 +338,6 @@ def check_matchday_squad(browser, url, snapshot):
     expect(page.locator('#homeBench')).to_contain_text('Nachgemeldete Testspielerin')
     expect(page.locator('#awayBench')).not_to_contain_text('Nachgemeldete Testspielerin')
     open_match(page, BONN)
-    expect(notice).to_be_hidden()
     expect(page.locator('#homeBench')).not_to_contain_text('Christel Fröhlich')
     expect(page.locator('#homeBench')).not_to_contain_text('Nachgemeldete Testspielerin')
     context.close()
@@ -373,14 +381,12 @@ def check_final_and_outage(browser, url, snapshot):
     page.locator('#refresh').click()
     expect(page.locator('#matchInfo')).to_contain_text('Beendet · 3:1')
     expect(page.locator('#finalSetRows')).to_contain_text('Satz 4 26:24')
-    expect(page.locator('#confirmedSwaps li').first).to_be_visible()
     outage[0] = True
     page.reload()
     expect(page.locator('#matchInfo')).to_contain_text('Beendet · 3:1')
     expect(page.locator('#scoreFinal')).to_have_text('3:1')
     expect(page.locator('#rosterSource')).to_contain_text('SAMS Score')
     expect(page.locator('#finalSetRows')).to_contain_text('Satz 4 26:24')
-    expect(page.locator('#confirmedSwaps li').first).to_be_visible()
     expect(page.locator('#compareTable table')).to_be_visible()
     open_match(page, BONN)
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4043')

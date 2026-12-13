@@ -42,16 +42,15 @@
       <div id="tickerViewport" hidden>
         <div id="courtStage">
           <div id="courtWindow">
-            <iframe id="embeddedTicker" title="Offizielles VBL-Spielfeld" tabindex="-1"></iframe>
+            <iframe id="embeddedTicker" title="Offizielles VBL-Spielfeld" scrolling="no" tabindex="-1" inert></iframe>
           </div>
         </div>
         <div id="tickerBenches" hidden>
-          <div class="benchWindow" id="homeBenchWindow"><iframe id="homeBenchTicker" title="Offizielle Heimbank" tabindex="-1"></iframe></div>
-          <div class="benchWindow" id="awayBenchWindow"><iframe id="awayBenchTicker" title="Offizielle Gastbank" tabindex="-1"></iframe></div>
+          <div class="benchWindow" id="homeBenchWindow"><iframe id="homeBenchTicker" title="Offizielle Heimbank" scrolling="no" tabindex="-1" inert></iframe></div>
+          <div class="benchWindow" id="awayBenchWindow"><iframe id="awayBenchTicker" title="Offizielle Gastbank" scrolling="no" tabindex="-1" inert></iframe></div>
         </div>
       </div>
       <p id="fieldSource" role="status" hidden></p>
-      <div id="substitutionNotice" class="substitutionNotice" role="status" hidden></div>
     </section>
     <div class="ticker" tabindex="0" aria-label="Kommentatoren-Briefing">
       <section id="scoreCard" hidden aria-labelledby="scoreHeading">
@@ -87,12 +86,6 @@
         <p id="resultSource" class="muted" hidden></p>
         <p id="venue"></p>
         <p id="dataStatus" class="muted"></p>
-        <div id="confirmedDetails" hidden>
-          <h3>Letzter bestätigter Stand</h3>
-          <h4>Gemeldete Wechsel</h4>
-          <ul id="confirmedSwaps"></ul>
-          <p id="swapsSource" class="muted"></p>
-        </div>
         <div id="compareTable"></div>
         <div id="facts"></div>
         <div id="sources" class="links"></div>
