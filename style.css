@@ -79,11 +79,13 @@ main.fieldOnly .ticker { display: none; }
 main.fieldOnly .fieldPanel { border: 0; padding: 4px; }
 main.fieldOnly .fieldHeading { width: min(100%, 560px); align-self: center; }
 
-#rosterPanel { margin: 0 0 14px; padding: 0 0 10px; border-bottom: 1px solid #354760; }
-#rosterPanel h3 { margin-bottom: 4px; }
+.rosterHeading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.rosterHeading h2 { margin-bottom: 4px; }
+.rosterHeading a { font-size: 13px; }
 .matchRosters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.matchRosters h4 { margin: 0 0 6px; font-size: 13px; overflow-wrap: anywhere; }
+.matchRosters h3 { margin: 0 0 6px; font-size: 13px; overflow-wrap: anywhere; }
 .matchRosters .bench { display: grid; gap: 4px; font-size: 13px; }
+.matchRosters .bench li { margin: 0; }
 .matchRosters .player { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; align-items: baseline; overflow-wrap: anywhere; }
 .matchRosters .number { min-width: 1.5em; font-weight: 700; color: #b9c9de; }
 

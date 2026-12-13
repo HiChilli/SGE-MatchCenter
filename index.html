@@ -64,15 +64,24 @@
         <ol id="finalSetRows" aria-label="Offizielle Satzstände" hidden></ol>
         <p id="confirmedScore" class="muted"></p>
       </section>
-      <section>
-        <div id="rosterPanel" hidden>
-          <h3>Spieltagskader</h3>
-          <p id="rosterSource" class="muted"></p>
-          <div id="matchRosters" class="matchRosters">
-            <div><h4 id="homeRosterTitle">Heim</h4><div id="homeBench" class="bench"></div></div>
-            <div><h4 id="awayRosterTitle">Gast</h4><div id="awayBench" class="bench"></div></div>
+      <section id="rosterPanel" aria-labelledby="rosterHeading" hidden>
+        <div class="rosterHeading">
+          <h2 id="rosterHeading">Spieltagskader</h2>
+          <a id="rosterTickerLink" target="_blank" rel="noopener noreferrer" hidden>Offizieller Ticker ↗</a>
+        </div>
+        <p id="rosterSource" class="muted"></p>
+        <div id="matchRosters" class="matchRosters">
+          <div role="group" aria-labelledby="homeRosterTitle">
+            <h3 id="homeRosterTitle">Heim</h3>
+            <ul id="homeBench" class="bench"></ul>
+          </div>
+          <div role="group" aria-labelledby="awayRosterTitle">
+            <h3 id="awayRosterTitle">Gast</h3>
+            <ul id="awayBench" class="bench"></ul>
           </div>
         </div>
+      </section>
+      <section>
         <h2 id="matchTitle">Kommentatoren-Briefing</h2>
         <p id="matchInfo" role="status"></p>
         <p id="resultSource" class="muted" hidden></p>

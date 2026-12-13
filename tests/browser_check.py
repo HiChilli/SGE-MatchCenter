@@ -277,7 +277,7 @@ def check_matchday_squad(browser, url, snapshot):
     context = browser.new_context(viewport={'width': 1180, 'height': 820}, has_touch=True)
     context.route('https://**/*', lambda route: route.abort())
     page = context.new_page()
-    page.clock.set_fixed_time(now)
+    page.clock.install(time=now)
     page.route('**/league-data.json?*', lambda route: route.fulfill(json=data))
     page.route('**/match-squads.json?*', lambda route: route.fulfill(json={'matches': {FREISEN: entry}}))
     page.goto(url)
@@ -288,6 +288,11 @@ def check_matchday_squad(browser, url, snapshot):
     expect(page.locator('#confirmedScore')).to_contain_text('Letzter bestätigter Stand · Sätze 1:0 · Satz 2 14:12')
     expect(page.locator('#rosterSource')).to_contain_text('Letzter bestätigter Stand')
     expect(page.locator('#homeBench')).to_contain_text('Christel Fröhlich')
+    roster = page.get_by_role('region', name='Spieltagskader')
+    expect(roster.get_by_role('group')).to_have_count(2)
+    expect(page.locator('#scoreCard + #rosterPanel')).to_be_visible()
+    expect(roster.get_by_role('link', name='Offizieller Ticker')).to_have_attribute(
+        'href', f'https://www.vbl-ticker.de/detail/{FREISEN}')
     expect(page.locator('#substitutionNotice')).to_be_hidden()
     original = lineup['teams'][0]
     outgoing, incoming = original['court'][0], original['bench'][0]
@@ -315,9 +320,15 @@ def check_matchday_squad(browser, url, snapshot):
       return Math.abs(matrix.a - matrix.d) < 0.001;
     }''')
     assert crop['height'] <= outer['height'] + 1
+    entry['checked'] = (now + timedelta(seconds=30)).isoformat()
+    teams[0]['players'].append(dict(name='Nachgemeldete Testspielerin', number=99))
+    page.clock.fast_forward(61_000)
+    expect(page.locator('#homeBench')).to_contain_text('Nachgemeldete Testspielerin')
+    expect(page.locator('#awayBench')).not_to_contain_text('Nachgemeldete Testspielerin')
     open_match(page, BONN)
     expect(notice).to_be_hidden()
     expect(page.locator('#homeBench')).not_to_contain_text('Christel Fröhlich')
+    expect(page.locator('#homeBench')).not_to_contain_text('Nachgemeldete Testspielerin')
     context.close()
 
 

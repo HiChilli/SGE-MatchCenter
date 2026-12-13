@@ -353,6 +353,10 @@ function renderField(teams = [], game, confirmation = {}) {
   }
   const changes = [];
   el('rosterPanel').hidden = !game;
+  const rosterLink = el('rosterTickerLink');
+  rosterLink.hidden = !tickerAddress;
+  if (tickerAddress) rosterLink.href = tickerAddress;
+  else rosterLink.removeAttribute('href');
   const rosterAt = report?.teams?.some(team => team.players?.length) ? report.at : field?.at;
   el('rosterSource').textContent = rosterAt
     ? `Letzter bestätigter Stand · Offizieller VBL-Ticker / SAMS Score · ${formatter.format(new Date(rosterAt))} Uhr`
@@ -368,9 +372,13 @@ function renderField(teams = [], game, confirmation = {}) {
     const players = reported?.players?.length ? reported.players : [...(squad?.court || []), ...(squad?.bench || [])];
     const target = el(side + 'Bench');
     target.replaceChildren();
-    if (!players.length) target.textContent = 'Kader noch nicht gemeldet';
+    if (!players.length) {
+      const empty = document.createElement('li');
+      empty.textContent = 'Kader noch nicht gemeldet';
+      target.append(empty);
+    }
     for (const player of [...players].sort((a, b) => Number(a.number) - Number(b.number))) {
-      const card = document.createElement('div');
+      const card = document.createElement('li');
       card.className = 'player';
       const number = document.createElement('span');
       number.className = 'number';
