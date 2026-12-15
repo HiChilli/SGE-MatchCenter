@@ -9,7 +9,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/tabellespielplan/tabelle.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781345538"
       ],
-      "fetched": "2026-12-15T17:02:47+00:00",
+      "fetched": "2026-12-15T19:48:41+00:00",
       "teams": {
         "781345439": {
           "name": "TV Dingolfing",
@@ -9661,7 +9661,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_nord/tabellespielplan/tabelle.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781344722"
       ],
-      "fetched": "2026-12-15T17:02:47+00:00",
+      "fetched": "2026-12-15T19:48:41+00:00",
       "teams": {
         "781344772": {
           "name": "USC Münster II",
@@ -21506,7 +21506,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_pro/tabellespielplan/tabelle.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781345076"
       ],
-      "fetched": "2026-12-15T17:02:47+00:00",
+      "fetched": "2026-12-15T19:48:41+00:00",
       "teams": {
         "781345272": {
           "name": "NawaRo Straubing",
@@ -23361,39 +23361,6 @@
         {
           "setScores": [
             [
-              21,
-              25
-            ],
-            [
-              17,
-              25
-            ],
-            [
-              22,
-              25
-            ]
-          ],
-          "id": "781910789",
-          "number": "3008",
-          "date": "2026-10-03T18:00",
-          "home": "781345201",
-          "away": "781345125",
-          "result": [
-            0,
-            3
-          ],
-          "venue": "SH Gymnasium Antonianum Vechta (49377 Vechta)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9981&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781910789&hideHistoryBackButton=true",
-          "tickerIds": [
-            "0cd5a5a2-452d-4ab0-ac04-bc7c16a7e052"
-          ],
-          "report": "https://distributor.sams-score.de/scoresheet/pdf/0cd5a5a2-452d-4ab0-ac04-bc7c16a7e052/3008",
-          "season": "2026/27"
-        },
-        {
-          "setScores": [
-            [
               19,
               25
             ],
@@ -23426,6 +23393,39 @@
             "a5f643eb-aa18-41e1-b935-fd7e84bad555"
           ],
           "report": "https://distributor.sams-score.de/scoresheet/pdf/a5f643eb-aa18-41e1-b935-fd7e84bad555/3009",
+          "season": "2026/27"
+        },
+        {
+          "setScores": [
+            [
+              21,
+              25
+            ],
+            [
+              17,
+              25
+            ],
+            [
+              22,
+              25
+            ]
+          ],
+          "id": "781910789",
+          "number": "3008",
+          "date": "2026-10-03T18:00",
+          "home": "781345201",
+          "away": "781345125",
+          "result": [
+            0,
+            3
+          ],
+          "venue": "SH Gymnasium Antonianum Vechta (49377 Vechta)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9981&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781910789&hideHistoryBackButton=true",
+          "tickerIds": [
+            "0cd5a5a2-452d-4ab0-ac04-bc7c16a7e052"
+          ],
+          "report": "https://distributor.sams-score.de/scoresheet/pdf/0cd5a5a2-452d-4ab0-ac04-bc7c16a7e052/3008",
           "season": "2026/27"
         },
         {
@@ -23855,39 +23855,6 @@
         {
           "setScores": [
             [
-              25,
-              19
-            ],
-            [
-              25,
-              17
-            ],
-            [
-              25,
-              14
-            ]
-          ],
-          "id": "781910863",
-          "number": "3020",
-          "date": "2026-10-31T18:00",
-          "home": "781345201",
-          "away": "781345807",
-          "result": [
-            3,
-            0
-          ],
-          "venue": "SH Gymnasium Antonianum Vechta (49377 Vechta)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9981&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781910863&hideHistoryBackButton=true",
-          "tickerIds": [
-            "a30d97e0-2f85-4118-ac29-afe498043bde"
-          ],
-          "report": "https://distributor.sams-score.de/scoresheet/pdf/a30d97e0-2f85-4118-ac29-afe498043bde/3020",
-          "season": "2026/27"
-        },
-        {
-          "setScores": [
-            [
               22,
               25
             ],
@@ -23924,6 +23891,39 @@
             "ea149016-801a-4b2f-b84f-fd7cb0958087"
           ],
           "report": "https://distributor.sams-score.de/scoresheet/pdf/ea149016-801a-4b2f-b84f-fd7cb0958087/3024",
+          "season": "2026/27"
+        },
+        {
+          "setScores": [
+            [
+              25,
+              19
+            ],
+            [
+              25,
+              17
+            ],
+            [
+              25,
+              14
+            ]
+          ],
+          "id": "781910863",
+          "number": "3020",
+          "date": "2026-10-31T18:00",
+          "home": "781345201",
+          "away": "781345807",
+          "result": [
+            3,
+            0
+          ],
+          "venue": "SH Gymnasium Antonianum Vechta (49377 Vechta)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9981&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781910863&hideHistoryBackButton=true",
+          "tickerIds": [
+            "a30d97e0-2f85-4118-ac29-afe498043bde"
+          ],
+          "report": "https://distributor.sams-score.de/scoresheet/pdf/a30d97e0-2f85-4118-ac29-afe498043bde/3020",
           "season": "2026/27"
         },
         {
@@ -24374,43 +24374,6 @@
           "setScores": [
             [
               25,
-              16
-            ],
-            [
-              12,
-              25
-            ],
-            [
-              19,
-              25
-            ],
-            [
-              23,
-              25
-            ]
-          ],
-          "id": "781910937",
-          "number": "3032",
-          "date": "2026-11-21T18:00",
-          "home": "781345201",
-          "away": "781345315",
-          "result": [
-            1,
-            3
-          ],
-          "venue": "SH Gymnasium Antonianum Vechta (49377 Vechta)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9981&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781910937&hideHistoryBackButton=true",
-          "tickerIds": [
-            "eaa8a129-8aa8-4851-a7fc-580c8d7f2cf3"
-          ],
-          "report": "https://distributor.sams-score.de/scoresheet/pdf/eaa8a129-8aa8-4851-a7fc-580c8d7f2cf3/3032",
-          "season": "2026/27"
-        },
-        {
-          "setScores": [
-            [
-              25,
               18
             ],
             [
@@ -24442,6 +24405,43 @@
             "967f98ed-904c-416a-9b8c-54d7738190b5"
           ],
           "report": "https://distributor.sams-score.de/scoresheet/pdf/967f98ed-904c-416a-9b8c-54d7738190b5/3033",
+          "season": "2026/27"
+        },
+        {
+          "setScores": [
+            [
+              25,
+              16
+            ],
+            [
+              12,
+              25
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              23,
+              25
+            ]
+          ],
+          "id": "781910937",
+          "number": "3032",
+          "date": "2026-11-21T18:00",
+          "home": "781345201",
+          "away": "781345315",
+          "result": [
+            1,
+            3
+          ],
+          "venue": "SH Gymnasium Antonianum Vechta (49377 Vechta)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9981&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781910937&hideHistoryBackButton=true",
+          "tickerIds": [
+            "eaa8a129-8aa8-4851-a7fc-580c8d7f2cf3"
+          ],
+          "report": "https://distributor.sams-score.de/scoresheet/pdf/eaa8a129-8aa8-4851-a7fc-580c8d7f2cf3/3032",
           "season": "2026/27"
         },
         {
@@ -26631,361 +26631,6 @@
           "setScores": [
             [
               25,
-              21
-            ],
-            [
-              13,
-              25
-            ],
-            [
-              25,
-              22
-            ],
-            [
-              25,
-              17
-            ]
-          ],
-          "id": "781911005",
-          "number": "3043",
-          "date": "2026-12-06T16:00",
-          "home": "781345162",
-          "away": "781345470",
-          "result": [
-            3,
-            1
-          ],
-          "venue": "Deutsche Sporthochschule Köln, Halle 22 (50933 Köln)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=12180&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911005&hideHistoryBackButton=true",
-          "tickerIds": [
-            "9e9e92b6-d85c-4d09-9f18-6e7faeaa12bd"
-          ],
-          "report": "https://distributor.sams-score.de/scoresheet/pdf/9e9e92b6-d85c-4d09-9f18-6e7faeaa12bd/3043",
-          "season": "2026/27",
-          "lineup": {
-            "teams": [
-              {
-                "court": [
-                  {
-                    "name": "Hannah Mörke",
-                    "number": "6",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Emelie Siegner",
-                    "number": "7",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Rieke Niemeyer",
-                    "number": "17",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Betty Lange",
-                    "number": "3",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Annika Stenchly",
-                    "number": "11",
-                    "libero": false,
-                    "server": false,
-                    "captain": true
-                  },
-                  {
-                    "name": "Marina Müller",
-                    "number": "1",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  }
-                ],
-                "bench": [
-                  {
-                    "name": "Hannah Zoe Bolsius",
-                    "number": "2",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Sina Bruder",
-                    "number": "8",
-                    "libero": true,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Maike Brönhorst",
-                    "number": "5",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Milena Geist",
-                    "number": "10",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Maike Zöllig",
-                    "number": "4",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  }
-                ],
-                "swaps": [
-                  {
-                    "id": "a84f24fe-fc22-438a-8b07-8539d7ecee56",
-                    "at": 1796574237700,
-                    "incoming": {
-                      "name": "Milena Geist",
-                      "number": "10",
-                      "libero": false,
-                      "server": false,
-                      "captain": false
-                    },
-                    "outgoing": {
-                      "name": "Hannah Mörke",
-                      "number": "6",
-                      "libero": false,
-                      "server": false,
-                      "captain": false
-                    }
-                  },
-                  {
-                    "id": "b72e3368-3186-44b0-9272-d122269c78a8",
-                    "at": 1796572155731,
-                    "incoming": {
-                      "name": "Maike Brönhorst",
-                      "number": "5",
-                      "libero": false,
-                      "server": false,
-                      "captain": false
-                    },
-                    "outgoing": {
-                      "name": "Annika Stenchly",
-                      "number": "11",
-                      "libero": false,
-                      "server": false,
-                      "captain": true
-                    }
-                  },
-                  {
-                    "id": "3e970f2a-c1df-4e5c-a986-30f634ccc249",
-                    "at": 1796571851199,
-                    "incoming": {
-                      "name": "Hannah Mörke",
-                      "number": "6",
-                      "libero": false,
-                      "server": false,
-                      "captain": false
-                    },
-                    "outgoing": {
-                      "name": "Maike Zöllig",
-                      "number": "4",
-                      "libero": false,
-                      "server": false,
-                      "captain": false
-                    }
-                  }
-                ],
-                "timeouts": 2,
-                "staff": [
-                  "Jimmy Czimek",
-                  "Lasse Wittmüss",
-                  "Melanie Gosmann"
-                ]
-              },
-              {
-                "court": [
-                  {
-                    "name": "Bianka Werner",
-                    "number": "15",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Franziska Nitsche",
-                    "number": "11",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Anne Kurzetz",
-                    "number": "3",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Steffi Martha Kuhn",
-                    "number": "6",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Emily Langguth",
-                    "number": "8",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Salome Seidel",
-                    "number": "2",
-                    "libero": true,
-                    "server": false,
-                    "captain": false
-                  }
-                ],
-                "bench": [
-                  {
-                    "name": "Meghan Barthel",
-                    "number": "12",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Thora Bauer",
-                    "number": "7",
-                    "libero": true,
-                    "server": false,
-                    "captain": true
-                  },
-                  {
-                    "name": "Tabea-Éliane Dreiack",
-                    "number": "16",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Maja Felber",
-                    "number": "1",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Nele Fickenwirth",
-                    "number": "13",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Pauline Meyer",
-                    "number": "4",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Nina Schindler",
-                    "number": "9",
-                    "libero": false,
-                    "server": false,
-                    "captain": false
-                  }
-                ],
-                "swaps": [
-                  {
-                    "id": "844de02a-a4cf-4b27-b520-2a93f10ff555",
-                    "at": 1796575761096,
-                    "incoming": {
-                      "name": "Bianka Werner",
-                      "number": "15",
-                      "libero": false,
-                      "server": false,
-                      "captain": false
-                    },
-                    "outgoing": {
-                      "name": "Meghan Barthel",
-                      "number": "12",
-                      "libero": false,
-                      "server": false,
-                      "captain": false
-                    }
-                  },
-                  {
-                    "id": "67d178fc-5935-431c-b462-b090fb6c5abe",
-                    "at": 1796575609277,
-                    "incoming": {
-                      "name": "Steffi Martha Kuhn",
-                      "number": "6",
-                      "libero": false,
-                      "server": false,
-                      "captain": false
-                    },
-                    "outgoing": {
-                      "name": "Tabea-Éliane Dreiack",
-                      "number": "16",
-                      "libero": false,
-                      "server": false,
-                      "captain": false
-                    }
-                  },
-                  {
-                    "id": "7d6645ab-f2fd-4996-b7e0-f76e14f1cb44",
-                    "at": 1796575387648,
-                    "incoming": {
-                      "name": "Tabea-Éliane Dreiack",
-                      "number": "16",
-                      "libero": false,
-                      "server": false,
-                      "captain": false
-                    },
-                    "outgoing": {
-                      "name": "Steffi Martha Kuhn",
-                      "number": "6",
-                      "libero": false,
-                      "server": false,
-                      "captain": false
-                    }
-                  }
-                ],
-                "timeouts": 2,
-                "staff": [
-                  "Tim Reichenbach",
-                  "Timo Domschke"
-                ]
-              }
-            ],
-            "at": "2026-12-06T16:54:00.612000+00:00",
-            "finished": true,
-            "sets": [
-              3,
-              1
-            ],
-            "setNumber": 4,
-            "points": [
-              25,
-              17
-            ]
-          }
-        },
-        {
-          "setScores": [
-            [
-              25,
               16
             ],
             [
@@ -27347,6 +26992,361 @@
               0
             ],
             "setNumber": 3,
+            "points": [
+              25,
+              17
+            ]
+          }
+        },
+        {
+          "setScores": [
+            [
+              25,
+              21
+            ],
+            [
+              13,
+              25
+            ],
+            [
+              25,
+              22
+            ],
+            [
+              25,
+              17
+            ]
+          ],
+          "id": "781911005",
+          "number": "3043",
+          "date": "2026-12-06T16:00",
+          "home": "781345162",
+          "away": "781345470",
+          "result": [
+            3,
+            1
+          ],
+          "venue": "Deutsche Sporthochschule Köln, Halle 22 (50933 Köln)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=12180&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911005&hideHistoryBackButton=true",
+          "tickerIds": [
+            "9e9e92b6-d85c-4d09-9f18-6e7faeaa12bd"
+          ],
+          "report": "https://distributor.sams-score.de/scoresheet/pdf/9e9e92b6-d85c-4d09-9f18-6e7faeaa12bd/3043",
+          "season": "2026/27",
+          "lineup": {
+            "teams": [
+              {
+                "court": [
+                  {
+                    "name": "Hannah Mörke",
+                    "number": "6",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Emelie Siegner",
+                    "number": "7",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Rieke Niemeyer",
+                    "number": "17",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Betty Lange",
+                    "number": "3",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Annika Stenchly",
+                    "number": "11",
+                    "libero": false,
+                    "server": false,
+                    "captain": true
+                  },
+                  {
+                    "name": "Marina Müller",
+                    "number": "1",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  }
+                ],
+                "bench": [
+                  {
+                    "name": "Hannah Zoe Bolsius",
+                    "number": "2",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Sina Bruder",
+                    "number": "8",
+                    "libero": true,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Maike Brönhorst",
+                    "number": "5",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Milena Geist",
+                    "number": "10",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Maike Zöllig",
+                    "number": "4",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  }
+                ],
+                "swaps": [
+                  {
+                    "id": "a84f24fe-fc22-438a-8b07-8539d7ecee56",
+                    "at": 1796574237700,
+                    "incoming": {
+                      "name": "Milena Geist",
+                      "number": "10",
+                      "libero": false,
+                      "server": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Hannah Mörke",
+                      "number": "6",
+                      "libero": false,
+                      "server": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "b72e3368-3186-44b0-9272-d122269c78a8",
+                    "at": 1796572155731,
+                    "incoming": {
+                      "name": "Maike Brönhorst",
+                      "number": "5",
+                      "libero": false,
+                      "server": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Annika Stenchly",
+                      "number": "11",
+                      "libero": false,
+                      "server": false,
+                      "captain": true
+                    }
+                  },
+                  {
+                    "id": "3e970f2a-c1df-4e5c-a986-30f634ccc249",
+                    "at": 1796571851199,
+                    "incoming": {
+                      "name": "Hannah Mörke",
+                      "number": "6",
+                      "libero": false,
+                      "server": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Maike Zöllig",
+                      "number": "4",
+                      "libero": false,
+                      "server": false,
+                      "captain": false
+                    }
+                  }
+                ],
+                "timeouts": 2,
+                "staff": [
+                  "Jimmy Czimek",
+                  "Lasse Wittmüss",
+                  "Melanie Gosmann"
+                ]
+              },
+              {
+                "court": [
+                  {
+                    "name": "Bianka Werner",
+                    "number": "15",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Franziska Nitsche",
+                    "number": "11",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Anne Kurzetz",
+                    "number": "3",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Steffi Martha Kuhn",
+                    "number": "6",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Emily Langguth",
+                    "number": "8",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Salome Seidel",
+                    "number": "2",
+                    "libero": true,
+                    "server": false,
+                    "captain": false
+                  }
+                ],
+                "bench": [
+                  {
+                    "name": "Meghan Barthel",
+                    "number": "12",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Thora Bauer",
+                    "number": "7",
+                    "libero": true,
+                    "server": false,
+                    "captain": true
+                  },
+                  {
+                    "name": "Tabea-Éliane Dreiack",
+                    "number": "16",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Maja Felber",
+                    "number": "1",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Nele Fickenwirth",
+                    "number": "13",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Pauline Meyer",
+                    "number": "4",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Nina Schindler",
+                    "number": "9",
+                    "libero": false,
+                    "server": false,
+                    "captain": false
+                  }
+                ],
+                "swaps": [
+                  {
+                    "id": "844de02a-a4cf-4b27-b520-2a93f10ff555",
+                    "at": 1796575761096,
+                    "incoming": {
+                      "name": "Bianka Werner",
+                      "number": "15",
+                      "libero": false,
+                      "server": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Meghan Barthel",
+                      "number": "12",
+                      "libero": false,
+                      "server": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "67d178fc-5935-431c-b462-b090fb6c5abe",
+                    "at": 1796575609277,
+                    "incoming": {
+                      "name": "Steffi Martha Kuhn",
+                      "number": "6",
+                      "libero": false,
+                      "server": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Tabea-Éliane Dreiack",
+                      "number": "16",
+                      "libero": false,
+                      "server": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "7d6645ab-f2fd-4996-b7e0-f76e14f1cb44",
+                    "at": 1796575387648,
+                    "incoming": {
+                      "name": "Tabea-Éliane Dreiack",
+                      "number": "16",
+                      "libero": false,
+                      "server": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Steffi Martha Kuhn",
+                      "number": "6",
+                      "libero": false,
+                      "server": false,
+                      "captain": false
+                    }
+                  }
+                ],
+                "timeouts": 2,
+                "staff": [
+                  "Tim Reichenbach",
+                  "Timo Domschke"
+                ]
+              }
+            ],
+            "at": "2026-12-06T16:54:00.612000+00:00",
+            "finished": true,
+            "sets": [
+              3,
+              1
+            ],
+            "setNumber": 4,
             "points": [
               25,
               17
@@ -28676,332 +28676,6 @@
         {
           "setScores": [
             [
-              26,
-              28
-            ],
-            [
-              19,
-              25
-            ],
-            [
-              17,
-              25
-            ]
-          ],
-          "id": "781911042",
-          "number": "3050",
-          "date": "2026-12-12T18:00",
-          "home": "781345201",
-          "away": "781345162",
-          "result": [
-            0,
-            3
-          ],
-          "venue": "SH Gymnasium Antonianum Vechta (49377 Vechta)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9981&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911042&hideHistoryBackButton=true",
-          "tickerIds": [
-            "8f3d0b11-43b5-4d0d-89d1-ee6607dd7a88"
-          ],
-          "report": "https://distributor.sams-score.de/scoresheet/pdf/8f3d0b11-43b5-4d0d-89d1-ee6607dd7a88/3050",
-          "season": "2026/27",
-          "lineup": {
-            "teams": [
-              {
-                "court": [
-                  {
-                    "name": "Sarah Nur Kayadibi",
-                    "number": "3",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Olivia Grace Heidel",
-                    "number": "11",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Henrike Frilling",
-                    "number": "12",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Mariele Meyer",
-                    "number": "10",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Zoe Marie Gibbs",
-                    "number": "14",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Samara Cruz",
-                    "number": "5",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  }
-                ],
-                "bench": [
-                  {
-                    "name": "Malin Griesel",
-                    "number": "7",
-                    "libero": true,
-                    "captain": false
-                  },
-                  {
-                    "name": "Mia Mercedes Kettner",
-                    "number": "15",
-                    "libero": true,
-                    "captain": false
-                  },
-                  {
-                    "name": "Aleah Liilii",
-                    "number": "4",
-                    "libero": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Makena Smith",
-                    "number": "9",
-                    "libero": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Annelis Lotte Denise Tyws",
-                    "number": "13",
-                    "libero": false,
-                    "captain": true
-                  },
-                  {
-                    "name": "Dominika Zoltanska",
-                    "number": "2",
-                    "libero": false,
-                    "captain": false
-                  }
-                ],
-                "swaps": [
-                  {
-                    "id": "19519a61-8077-44f0-b295-1fcdef41c8b6",
-                    "at": 1797099657539,
-                    "incoming": {
-                      "name": "Zoe Marie Gibbs",
-                      "number": "14",
-                      "libero": false,
-                      "captain": false
-                    },
-                    "outgoing": {
-                      "name": "Annelis Lotte Denise Tyws",
-                      "number": "13",
-                      "libero": false,
-                      "captain": true
-                    }
-                  },
-                  {
-                    "id": "ec16e774-78e0-4b01-a035-f9eac41688f5",
-                    "at": 1797099557490,
-                    "incoming": {
-                      "name": "Henrike Frilling",
-                      "number": "12",
-                      "libero": false,
-                      "captain": false
-                    },
-                    "outgoing": {
-                      "name": "Aleah Liilii",
-                      "number": "4",
-                      "libero": false,
-                      "captain": false
-                    }
-                  },
-                  {
-                    "id": "14636e36-6fa3-4fa7-8898-3f9be97870e2",
-                    "at": 1797098053468,
-                    "incoming": {
-                      "name": "Henrike Frilling",
-                      "number": "12",
-                      "libero": false,
-                      "captain": false
-                    },
-                    "outgoing": {
-                      "name": "Samara Cruz",
-                      "number": "5",
-                      "libero": false,
-                      "captain": false
-                    }
-                  }
-                ],
-                "timeouts": 2,
-                "staff": [
-                  "Paulina Brys",
-                  "Marian Butkiewicz"
-                ]
-              },
-              {
-                "court": [
-                  {
-                    "name": "Sina Bruder",
-                    "number": "8",
-                    "libero": true,
-                    "captain": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Annika Stenchly",
-                    "number": "11",
-                    "libero": false,
-                    "captain": true,
-                    "server": false
-                  },
-                  {
-                    "name": "Hannah Zoe Bolsius",
-                    "number": "2",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Hannah Mörke",
-                    "number": "6",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Emelie Siegner",
-                    "number": "7",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Malou Da Silva Freitas",
-                    "number": "14",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  }
-                ],
-                "bench": [
-                  {
-                    "name": "Maike Brönhorst",
-                    "number": "5",
-                    "libero": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Milena Geist",
-                    "number": "10",
-                    "libero": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Betty Lange",
-                    "number": "3",
-                    "libero": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Rieke Niemeyer",
-                    "number": "17",
-                    "libero": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Anna Selle",
-                    "number": "13",
-                    "libero": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Maike Zöllig",
-                    "number": "4",
-                    "libero": false,
-                    "captain": false
-                  }
-                ],
-                "swaps": [
-                  {
-                    "id": "1acdbeef-5bc5-480e-8319-5e5182cc5179",
-                    "at": 1797100015905,
-                    "incoming": {
-                      "name": "Malou Da Silva Freitas",
-                      "number": "14",
-                      "libero": false,
-                      "captain": false
-                    },
-                    "outgoing": {
-                      "name": "Rieke Niemeyer",
-                      "number": "17",
-                      "libero": false,
-                      "captain": false
-                    }
-                  },
-                  {
-                    "id": "08b37a4a-59ed-4897-9d07-f4c9fc106790",
-                    "at": 1797097650692,
-                    "incoming": {
-                      "name": "Hannah Mörke",
-                      "number": "6",
-                      "libero": false,
-                      "captain": false
-                    },
-                    "outgoing": {
-                      "name": "Anna Selle",
-                      "number": "13",
-                      "libero": false,
-                      "captain": false
-                    }
-                  },
-                  {
-                    "id": "834603fc-35e1-4b55-a408-e5f8d06a0679",
-                    "at": 1797097602268,
-                    "incoming": {
-                      "name": "Anna Selle",
-                      "number": "13",
-                      "libero": false,
-                      "captain": false
-                    },
-                    "outgoing": {
-                      "name": "Hannah Mörke",
-                      "number": "6",
-                      "libero": false,
-                      "captain": false
-                    }
-                  }
-                ],
-                "timeouts": 1,
-                "staff": [
-                  "Jimmy Czimek",
-                  "Lasse Wittmüss"
-                ]
-              }
-            ],
-            "at": "2026-12-12T18:32:57.159000+00:00",
-            "finished": true,
-            "sets": [
-              0,
-              3
-            ],
-            "setNumber": 3,
-            "points": [
-              17,
-              25
-            ]
-          }
-        },
-        {
-          "setScores": [
-            [
               25,
               19
             ],
@@ -29347,6 +29021,332 @@
             "points": [
               25,
               22
+            ]
+          }
+        },
+        {
+          "setScores": [
+            [
+              26,
+              28
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              17,
+              25
+            ]
+          ],
+          "id": "781911042",
+          "number": "3050",
+          "date": "2026-12-12T18:00",
+          "home": "781345201",
+          "away": "781345162",
+          "result": [
+            0,
+            3
+          ],
+          "venue": "SH Gymnasium Antonianum Vechta (49377 Vechta)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9981&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911042&hideHistoryBackButton=true",
+          "tickerIds": [
+            "8f3d0b11-43b5-4d0d-89d1-ee6607dd7a88"
+          ],
+          "report": "https://distributor.sams-score.de/scoresheet/pdf/8f3d0b11-43b5-4d0d-89d1-ee6607dd7a88/3050",
+          "season": "2026/27",
+          "lineup": {
+            "teams": [
+              {
+                "court": [
+                  {
+                    "name": "Sarah Nur Kayadibi",
+                    "number": "3",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Olivia Grace Heidel",
+                    "number": "11",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Henrike Frilling",
+                    "number": "12",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Mariele Meyer",
+                    "number": "10",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Zoe Marie Gibbs",
+                    "number": "14",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Samara Cruz",
+                    "number": "5",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  }
+                ],
+                "bench": [
+                  {
+                    "name": "Malin Griesel",
+                    "number": "7",
+                    "libero": true,
+                    "captain": false
+                  },
+                  {
+                    "name": "Mia Mercedes Kettner",
+                    "number": "15",
+                    "libero": true,
+                    "captain": false
+                  },
+                  {
+                    "name": "Aleah Liilii",
+                    "number": "4",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Makena Smith",
+                    "number": "9",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Annelis Lotte Denise Tyws",
+                    "number": "13",
+                    "libero": false,
+                    "captain": true
+                  },
+                  {
+                    "name": "Dominika Zoltanska",
+                    "number": "2",
+                    "libero": false,
+                    "captain": false
+                  }
+                ],
+                "swaps": [
+                  {
+                    "id": "19519a61-8077-44f0-b295-1fcdef41c8b6",
+                    "at": 1797099657539,
+                    "incoming": {
+                      "name": "Zoe Marie Gibbs",
+                      "number": "14",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Annelis Lotte Denise Tyws",
+                      "number": "13",
+                      "libero": false,
+                      "captain": true
+                    }
+                  },
+                  {
+                    "id": "ec16e774-78e0-4b01-a035-f9eac41688f5",
+                    "at": 1797099557490,
+                    "incoming": {
+                      "name": "Henrike Frilling",
+                      "number": "12",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Aleah Liilii",
+                      "number": "4",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "14636e36-6fa3-4fa7-8898-3f9be97870e2",
+                    "at": 1797098053468,
+                    "incoming": {
+                      "name": "Henrike Frilling",
+                      "number": "12",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Samara Cruz",
+                      "number": "5",
+                      "libero": false,
+                      "captain": false
+                    }
+                  }
+                ],
+                "timeouts": 2,
+                "staff": [
+                  "Paulina Brys",
+                  "Marian Butkiewicz"
+                ]
+              },
+              {
+                "court": [
+                  {
+                    "name": "Sina Bruder",
+                    "number": "8",
+                    "libero": true,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Annika Stenchly",
+                    "number": "11",
+                    "libero": false,
+                    "captain": true,
+                    "server": false
+                  },
+                  {
+                    "name": "Hannah Zoe Bolsius",
+                    "number": "2",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Hannah Mörke",
+                    "number": "6",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Emelie Siegner",
+                    "number": "7",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Malou Da Silva Freitas",
+                    "number": "14",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  }
+                ],
+                "bench": [
+                  {
+                    "name": "Maike Brönhorst",
+                    "number": "5",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Milena Geist",
+                    "number": "10",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Betty Lange",
+                    "number": "3",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Rieke Niemeyer",
+                    "number": "17",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Anna Selle",
+                    "number": "13",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Maike Zöllig",
+                    "number": "4",
+                    "libero": false,
+                    "captain": false
+                  }
+                ],
+                "swaps": [
+                  {
+                    "id": "1acdbeef-5bc5-480e-8319-5e5182cc5179",
+                    "at": 1797100015905,
+                    "incoming": {
+                      "name": "Malou Da Silva Freitas",
+                      "number": "14",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Rieke Niemeyer",
+                      "number": "17",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "08b37a4a-59ed-4897-9d07-f4c9fc106790",
+                    "at": 1797097650692,
+                    "incoming": {
+                      "name": "Hannah Mörke",
+                      "number": "6",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Anna Selle",
+                      "number": "13",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "834603fc-35e1-4b55-a408-e5f8d06a0679",
+                    "at": 1797097602268,
+                    "incoming": {
+                      "name": "Anna Selle",
+                      "number": "13",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Hannah Mörke",
+                      "number": "6",
+                      "libero": false,
+                      "captain": false
+                    }
+                  }
+                ],
+                "timeouts": 1,
+                "staff": [
+                  "Jimmy Czimek",
+                  "Lasse Wittmüss"
+                ]
+              }
+            ],
+            "at": "2026-12-12T18:32:57.159000+00:00",
+            "finished": true,
+            "sets": [
+              0,
+              3
+            ],
+            "setNumber": 3,
+            "points": [
+              17,
+              25
             ]
           }
         },
@@ -30081,21 +30081,6 @@
         },
         {
           "setScores": [],
-          "id": "781911122",
-          "number": "3062",
-          "date": "2027-01-09T18:00",
-          "home": "781345201",
-          "away": "781344876",
-          "result": null,
-          "venue": "SH Gymnasium Antonianum Vechta (49377 Vechta)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9981&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911122&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
-          "setScores": [],
           "id": "781911128",
           "number": "3063",
           "date": "2027-01-09T18:00",
@@ -30105,6 +30090,21 @@
           "venue": "Neuseenlandhalle (04416 Markkleeberg)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=762010222&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911128&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "setScores": [],
+          "id": "781911122",
+          "number": "3062",
+          "date": "2027-01-09T18:00",
+          "home": "781345201",
+          "away": "781344876",
+          "result": null,
+          "venue": "SH Gymnasium Antonianum Vechta (49377 Vechta)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9981&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911122&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -30231,21 +30231,6 @@
         },
         {
           "setScores": [],
-          "id": "781911153",
-          "number": "3067",
-          "date": "2027-01-16T19:00",
-          "home": "781345224",
-          "away": "781345303",
-          "result": null,
-          "venue": "Feodor-Lynen-Gymnasium (82152 Planegg)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=70012456&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911153&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
-          "setScores": [],
           "id": "781911177",
           "number": "3071",
           "date": "2027-01-16T19:00",
@@ -30276,6 +30261,21 @@
         },
         {
           "setScores": [],
+          "id": "781911153",
+          "number": "3067",
+          "date": "2027-01-16T19:00",
+          "home": "781345224",
+          "away": "781345303",
+          "result": null,
+          "venue": "Feodor-Lynen-Gymnasium (82152 Planegg)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=70012456&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911153&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "setScores": [],
           "id": "781911190",
           "number": "3073",
           "date": "2027-01-22T20:00",
@@ -30291,21 +30291,6 @@
         },
         {
           "setScores": [],
-          "id": "781911208",
-          "number": "3076",
-          "date": "2027-01-23T19:00",
-          "home": "781345807",
-          "away": "781345315",
-          "result": null,
-          "venue": "Sporthalle der FOS/BOS Unterschleißheim (85716 Unterschleißheim)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9646350&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911208&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
-          "setScores": [],
           "id": "781911220",
           "number": "3077",
           "date": "2027-01-23T19:00",
@@ -30315,6 +30300,21 @@
           "venue": "Sporthalle Luisengymnasium (40221 Düsseldorf)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=781901379&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911220&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "setScores": [],
+          "id": "781911208",
+          "number": "3076",
+          "date": "2027-01-23T19:00",
+          "home": "781345807",
+          "away": "781345315",
+          "result": null,
+          "venue": "Sporthalle der FOS/BOS Unterschleißheim (85716 Unterschleißheim)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9646350&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911208&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -30396,21 +30396,6 @@
         },
         {
           "setScores": [],
-          "id": "781911233",
-          "number": "3080",
-          "date": "2027-01-30T18:00",
-          "home": "781345201",
-          "away": "781345359",
-          "result": null,
-          "venue": "SH Gymnasium Antonianum Vechta (49377 Vechta)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9981&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911233&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
-          "setScores": [],
           "id": "781911257",
           "number": "3084",
           "date": "2027-01-30T18:00",
@@ -30420,6 +30405,21 @@
           "venue": "Neuseenlandhalle (04416 Markkleeberg)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=762010222&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911257&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "setScores": [],
+          "id": "781911233",
+          "number": "3080",
+          "date": "2027-01-30T18:00",
+          "home": "781345201",
+          "away": "781345359",
+          "result": null,
+          "venue": "SH Gymnasium Antonianum Vechta (49377 Vechta)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9981&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911233&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -30456,21 +30456,6 @@
         },
         {
           "setScores": [],
-          "id": "781911227",
-          "number": "3079",
-          "date": "2027-01-31T16:00",
-          "home": "781344876",
-          "away": "781345303",
-          "result": null,
-          "venue": "Vechtetalhalle (49824 Emlichheim)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10390&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911227&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
-          "setScores": [],
           "id": "781911239",
           "number": "3081",
           "date": "2027-01-31T16:00",
@@ -30480,6 +30465,21 @@
           "venue": "Deutsche Sporthochschule Köln, Halle 22 (50933 Köln)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=12180&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911239&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "setScores": [],
+          "id": "781911227",
+          "number": "3079",
+          "date": "2027-01-31T16:00",
+          "home": "781344876",
+          "away": "781345303",
+          "result": null,
+          "venue": "Vechtetalhalle (49824 Emlichheim)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10390&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911227&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -30666,15 +30666,15 @@
         },
         {
           "setScores": [],
-          "id": "781911307",
-          "number": "3092",
+          "id": "781911331",
+          "number": "3096",
           "date": "2027-02-14T16:00",
-          "home": "781345224",
-          "away": "781345359",
+          "home": "781345162",
+          "away": "781345807",
           "result": null,
-          "venue": "Feodor-Lynen-Gymnasium (82152 Planegg)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=70012456&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911307&hideHistoryBackButton=true",
+          "venue": "Deutsche Sporthochschule Köln, Halle 22 (50933 Köln)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=12180&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911331&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -30696,15 +30696,15 @@
         },
         {
           "setScores": [],
-          "id": "781911331",
-          "number": "3096",
+          "id": "781911307",
+          "number": "3092",
           "date": "2027-02-14T16:00",
-          "home": "781345162",
-          "away": "781345807",
+          "home": "781345224",
+          "away": "781345359",
           "result": null,
-          "venue": "Deutsche Sporthochschule Köln, Halle 22 (50933 Köln)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=12180&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911331&hideHistoryBackButton=true",
+          "venue": "Feodor-Lynen-Gymnasium (82152 Planegg)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=70012456&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911307&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -30996,21 +30996,6 @@
         },
         {
           "setScores": [],
-          "id": "781910992",
-          "number": "3042",
-          "date": "2027-03-20T19:00",
-          "home": "781345807",
-          "away": "781344876",
-          "result": null,
-          "venue": "Sporthalle der FOS/BOS Unterschleißheim (85716 Unterschleißheim)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9646350&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781910992&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
-          "setScores": [],
           "id": "781911442",
           "number": "3110",
           "date": "2027-03-20T19:00",
@@ -31020,6 +31005,21 @@
           "venue": "Sporthalle Luisengymnasium (40221 Düsseldorf)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=781901379&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911442&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "setScores": [],
+          "id": "781910992",
+          "number": "3042",
+          "date": "2027-03-20T19:00",
+          "home": "781345807",
+          "away": "781344876",
+          "result": null,
+          "venue": "Sporthalle der FOS/BOS Unterschleißheim (85716 Unterschleißheim)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9646350&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781910992&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -31056,21 +31056,6 @@
         },
         {
           "setScores": [],
-          "id": "781911048",
-          "number": "3051",
-          "date": "2027-03-27T18:00",
-          "home": "781345470",
-          "away": "781345224",
-          "result": null,
-          "venue": "Neuseenlandhalle (04416 Markkleeberg)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=762010222&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911048&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
-          "setScores": [],
           "id": "781911449",
           "number": "3115",
           "date": "2027-03-27T18:00",
@@ -31080,6 +31065,21 @@
           "venue": "Muldentalhalle (04668 Grimma)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=12305&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911449&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "setScores": [],
+          "id": "781911048",
+          "number": "3051",
+          "date": "2027-03-27T18:00",
+          "home": "781345470",
+          "away": "781345224",
+          "result": null,
+          "venue": "Neuseenlandhalle (04416 Markkleeberg)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=762010222&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911048&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -31221,21 +31221,6 @@
         },
         {
           "setScores": [],
-          "id": "781911492",
-          "number": "3122",
-          "date": "2027-04-10T19:00",
-          "home": "781345807",
-          "away": "781345359",
-          "result": null,
-          "venue": "Sporthalle der FOS/BOS Unterschleißheim (85716 Unterschleißheim)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9646350&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911492&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
-          "setScores": [],
           "id": "781911498",
           "number": "3123",
           "date": "2027-04-10T19:00",
@@ -31245,6 +31230,21 @@
           "venue": "turmair Volleyballarena (94315 Straubing)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=12233&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911498&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "setScores": [],
+          "id": "781911492",
+          "number": "3122",
+          "date": "2027-04-10T19:00",
+          "home": "781345807",
+          "away": "781345359",
+          "result": null,
+          "venue": "Sporthalle der FOS/BOS Unterschleißheim (85716 Unterschleißheim)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9646350&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911492&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -31281,36 +31281,6 @@
         },
         {
           "setScores": [],
-          "id": "781911523",
-          "number": "3127",
-          "date": "2027-04-24T19:00",
-          "home": "781345224",
-          "away": "781345162",
-          "result": null,
-          "venue": "Feodor-Lynen-Gymnasium (82152 Planegg)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=70012456&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911523&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
-          "setScores": [],
-          "id": "781911529",
-          "number": "3128",
-          "date": "2027-04-24T19:00",
-          "home": "781344876",
-          "away": "781345201",
-          "result": null,
-          "venue": "Vechtetalhalle (49824 Emlichheim)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10390&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911529&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
-          "setScores": [],
           "id": "781911535",
           "number": "3129",
           "date": "2027-04-24T19:00",
@@ -31320,21 +31290,6 @@
           "venue": "Ostermann-Arena (51373 Leverkusen)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=11203&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911535&hideHistoryBackButton=true",
-          "tickerIds": [],
-          "report": null,
-          "season": "2026/27"
-        },
-        {
-          "setScores": [],
-          "id": "781911541",
-          "number": "3130",
-          "date": "2027-04-24T19:00",
-          "home": "781345125",
-          "away": "781345315",
-          "result": null,
-          "venue": "Sporthalle der Lahntalschule Atzbach (35633 Lahnau)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=8844461&showVolleyballFields=true&hideHistoryBackButton=true",
-          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911541&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -31365,6 +31320,51 @@
           "venue": "Sporthalle Luisengymnasium (40221 Düsseldorf)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=781901379&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911553&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "setScores": [],
+          "id": "781911529",
+          "number": "3128",
+          "date": "2027-04-24T19:00",
+          "home": "781344876",
+          "away": "781345201",
+          "result": null,
+          "venue": "Vechtetalhalle (49824 Emlichheim)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10390&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911529&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "setScores": [],
+          "id": "781911523",
+          "number": "3127",
+          "date": "2027-04-24T19:00",
+          "home": "781345224",
+          "away": "781345162",
+          "result": null,
+          "venue": "Feodor-Lynen-Gymnasium (82152 Planegg)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=70012456&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911523&hideHistoryBackButton=true",
+          "tickerIds": [],
+          "report": null,
+          "season": "2026/27"
+        },
+        {
+          "setScores": [],
+          "id": "781911541",
+          "number": "3130",
+          "date": "2027-04-24T19:00",
+          "home": "781345125",
+          "away": "781345315",
+          "result": null,
+          "venue": "Sporthalle der Lahntalschule Atzbach (35633 Lahnau)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=8844461&showVolleyballFields=true&hideHistoryBackButton=true",
+          "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911541&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
           "season": "2026/27"
@@ -31558,7 +31558,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/1_bundesliga_frauen/statistik/hauptrunde/tabelle_hauptrunde.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781343569"
       ],
-      "fetched": "2026-12-15T17:02:47+00:00",
+      "fetched": "2026-12-15T19:48:41+00:00",
       "teams": {
         "781343925": {
           "name": "SSC Palmberg Schwerin",
@@ -38712,7 +38712,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/1_bundesliga_maenner/statistik/tabelle/tabelle_hauptrunde.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781342965"
       ],
-      "fetched": "2026-12-15T17:02:47+00:00",
+      "fetched": "2026-12-15T19:48:41+00:00",
       "teams": {
         "781343459": {
           "name": "BERLIN RECYCLING Volleys",
@@ -50494,7 +50494,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/2_bundesliga_maenner_nord/tabellespielplan/tabelle.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781344003"
       ],
-      "fetched": "2026-12-15T17:02:47+00:00",
+      "fetched": "2026-12-15T19:48:41+00:00",
       "teams": {
         "781344075": {
           "name": "Rhein-Sieg Volleys / Mondorf",
@@ -60372,7 +60372,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/2_bundesliga_maenner_sued/tabellespielplan/tabelle.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781344363"
       ],
-      "fetched": "2026-12-15T17:02:47+00:00",
+      "fetched": "2026-12-15T19:48:41+00:00",
       "teams": {
         "781344413": {
           "name": "Blue Volleys Gotha",
