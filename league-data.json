@@ -9,7 +9,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_sued/tabellespielplan/tabelle.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781345538"
       ],
-      "fetched": "2026-12-15T04:59:18+00:00",
+      "fetched": "2026-12-15T08:21:13+00:00",
       "teams": {
         "781345439": {
           "name": "TV Dingolfing",
@@ -9661,7 +9661,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_nord/tabellespielplan/tabelle.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781344722"
       ],
-      "fetched": "2026-12-15T04:59:18+00:00",
+      "fetched": "2026-12-15T08:21:13+00:00",
       "teams": {
         "781344772": {
           "name": "USC Münster II",
@@ -21506,7 +21506,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_frauen/2_bundesliga_frauen_pro/tabellespielplan/tabelle.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781345076"
       ],
-      "fetched": "2026-12-15T04:59:18+00:00",
+      "fetched": "2026-12-15T08:21:13+00:00",
       "teams": {
         "781345272": {
           "name": "NawaRo Straubing",
@@ -30792,8 +30792,8 @@
           "home": "781345125",
           "away": "781345255",
           "result": null,
-          "venue": "Sporthalle der Lahntalschule Atzbach (35633 Lahnau)",
-          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=8844461&showVolleyballFields=true&hideHistoryBackButton=true",
+          "venue": "August-Bebel-Sporthalle (35576 Wetzlar)",
+          "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10770&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911350&hideHistoryBackButton=true",
           "tickerIds": [],
           "report": null,
@@ -31558,7 +31558,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/1_bundesliga_frauen/statistik/hauptrunde/tabelle_hauptrunde.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781343569"
       ],
-      "fetched": "2026-12-15T04:59:18+00:00",
+      "fetched": "2026-12-15T08:21:13+00:00",
       "teams": {
         "781343925": {
           "name": "SSC Palmberg Schwerin",
@@ -38712,7 +38712,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/1_bundesliga_maenner/statistik/tabelle/tabelle_hauptrunde.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781342965"
       ],
-      "fetched": "2026-12-15T04:59:18+00:00",
+      "fetched": "2026-12-15T08:21:13+00:00",
       "teams": {
         "781343459": {
           "name": "BERLIN RECYCLING Volleys",
@@ -38914,7 +38914,7 @@
             "Marcel Frisch (Co-Trainer (Scout))",
             "Sophie Martin (Co-Trainer (Scout))"
           ],
-          "checked": "2026-12-14T02:05:28+00:00",
+          "checked": "2026-12-15T08:21:13+00:00",
           "mvpSource": "https://www.volleyball-bundesliga.de/cms/home/1_bundesliga_maenner/statistik/mvprankings/mvp.xhtml",
           "mvp": [
             "Corey Mayotte · 3 Auszeichnungen"
@@ -38966,7 +38966,7 @@
             "Paul Stommel (Co-Trainer (Scout))",
             "Lukas Thielemann (Co-Trainer (Scout))"
           ],
-          "checked": "2026-12-14T02:05:28+00:00",
+          "checked": "2026-12-15T08:21:13+00:00",
           "mvpSource": "https://www.volleyball-bundesliga.de/cms/home/1_bundesliga_maenner/statistik/mvprankings/mvp.xhtml",
           "mvp": [
             "Tom Borchert · 3 Auszeichnungen"
@@ -38999,7 +38999,7 @@
             "Aitor Barreros (Co-Trainer)",
             "Roman Feiberg (Co-Trainer (Scout))"
           ],
-          "checked": "2026-12-14T02:05:28+00:00",
+          "checked": "2026-12-15T08:21:13+00:00",
           "mvpSource": "https://www.volleyball-bundesliga.de/cms/home/1_bundesliga_maenner/statistik/mvprankings/mvp.xhtml",
           "mvp": [
             "Lars Migge · 2 Auszeichnungen"
@@ -39032,7 +39032,7 @@
             "Jonas Faust (Co-Trainer)",
             "Christian Materne (Co-Trainer (Scout))"
           ],
-          "checked": "2026-12-14T02:05:28+00:00",
+          "checked": "2026-12-15T08:21:13+00:00",
           "mvpSource": "https://www.volleyball-bundesliga.de/cms/home/1_bundesliga_maenner/statistik/mvprankings/mvp.xhtml",
           "mvp": [
             "Theo Timmermann · 2 Auszeichnungen"
@@ -50494,7 +50494,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/2_bundesliga_maenner_nord/tabellespielplan/tabelle.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781344003"
       ],
-      "fetched": "2026-12-15T04:59:18+00:00",
+      "fetched": "2026-12-15T08:21:13+00:00",
       "teams": {
         "781344075": {
           "name": "Rhein-Sieg Volleys / Mondorf",
@@ -60372,7 +60372,7 @@
         "https://www.volleyball-bundesliga.de/cms/home/2_bundesliga_maenner/2_bundesliga_maenner_sued/tabellespielplan/tabelle.xhtml",
         "https://www.volleyball-bundesliga.de/servlet/league/PlayingScheduleCsvExport?matchSeriesId=781344363"
       ],
-      "fetched": "2026-12-15T04:59:18+00:00",
+      "fetched": "2026-12-15T08:21:13+00:00",
       "teams": {
         "781344413": {
           "name": "Blue Volleys Gotha",
