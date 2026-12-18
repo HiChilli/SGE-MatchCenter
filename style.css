@@ -29,6 +29,8 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .ticker th[scope="row"] { font-weight: normal; }
 .ticker ul { margin: 0; padding: 0; list-style: none; }
 .ticker li + li { margin-top: 6px; }
+.ticker tr[data-trainerteam] td { font-size: 13px; }
+.ticker tr[data-trainerteam] li + li { margin-top: 3px; }
 .muted { font-size: 13px; }
 .links { display: flex; flex-wrap: wrap; gap: 10px; padding: 6px 0; font-size: 14px; }
 .fieldPanel { margin: 0; min-height: 0; display: flex; flex-direction: column; color: #163451; background: white; padding: 8px; touch-action: pinch-zoom; }

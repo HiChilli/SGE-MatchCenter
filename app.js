@@ -256,25 +256,30 @@ function drawTable(teams, rows, target = 'compareTable') {
 
 function distanceLabel(team, venue, cell, capturedSelection) {
   if (!team.point || !venue?.point) return;
-  const from = team.pointBasis || 'Vereins-PLZ';
-  const fallback = `ca. ${airDistance(team.point, venue.point)} km · Luftlinie (${from} → Spielstätte)`;
+  const fallback = `ca. ${airDistance(team.point, venue.point)} km (Luftlinie)`;
   const coordinates = [team.point, venue.point].map(point => [...point].reverse().join(',')).join(';');
   const key = `sge-route-${coordinates}`;
   const cached = read(key);
-  const showRoad = km => { cell.textContent = `ca. ${km} km · Straße (${from} → Spielstätte)`; };
+  const showRoad = ({ km, minutes }) => {
+    const hours = Math.floor(minutes / 60);
+    const rest = minutes % 60;
+    const time = [hours ? `${hours} Std.` : '', !hours || rest ? `${rest} Min.` : ''].filter(Boolean).join(' ');
+    cell.textContent = `ca. ${km} km${Number.isFinite(minutes) ? ` (ca. ${time})` : ''}`;
+  };
   cell.textContent = fallback;
-  if (cached && Date.now() - cached.at < 30 * 86400000) {
-    showRoad(cached.km);
-    return;
+  if (cached && Number.isFinite(cached.km) && Date.now() - cached.at < 30 * 86400000) {
+    showRoad(cached);
+    if (Number.isFinite(cached.minutes)) return;
   }
   routes = routes.then(async () => {
     if (selection !== capturedSelection || !cell.isConnected) return;
     const value = await download(`https://routing.openstreetmap.de/routed-car/route/v1/driving/${coordinates}?overview=false&steps=false`);
-    const meters = value.routes?.[0]?.distance;
-    if (value.code === 'Ok' && Number.isFinite(meters) && meters >= 0) {
-      const km = Math.round(meters / 1000);
-      save(key, { km, at: Date.now() });
-      if (selection === capturedSelection && cell.isConnected) showRoad(km);
+    const { distance, duration } = value.routes?.[0] || {};
+    if (value.code === 'Ok' && Number.isFinite(distance) && distance >= 0) {
+      const route = { km: Math.round(distance / 1000), at: Date.now() };
+      if (Number.isFinite(duration) && duration >= 0) route.minutes = Math.round(duration / 60);
+      save(key, route);
+      if (selection === capturedSelection && cell.isConnected) showRoad(route);
     }
   }).catch(() => {}).then(() => new Promise(resolve => setTimeout(resolve, 1200)));
 }
@@ -532,23 +537,6 @@ function showScoreState(game, league, teams, { final, endedAt, reported, score }
   }
 }
 
-function updateMatchdayCoaches(teams, { lineup, reported }) {
-  const row = el('compareTable').querySelector('[data-trainerteam]');
-  if (!row) return;
-  for (const [i, team] of teams.entries()) {
-    const source = reported?.teams?.[i];
-    const current = source?.staff?.length ? source.staff : lineup?.teams?.[i]?.staff;
-    const at = source?.staff?.length ? reported.at : lineup?.at;
-    const cell = row.cells[i + 1];
-    cell.replaceChildren();
-    const matchday = current?.length ? [`Spieltagsmeldung · SAMS Score · ${formatter.format(new Date(at))} Uhr`, ...current] : [];
-    const profile = team.coaches?.length
-      ? [`VBL-Teamprofil · ${formatter.format(new Date(team.checked))}`, ...team.coaches] : [];
-    const values = [...matchday, ...profile];
-    listCell(cell, values.length ? values : null);
-  }
-}
-
 function renderFixtureField(league, game) {
   const teams = [league.teams[game.home], league.teams[game.away]];
   const report = game.tickerIds.length === 1 ? squadEntries[game.tickerIds[0]] : null;
@@ -558,7 +546,6 @@ function renderFixtureField(league, game) {
   if (JSON.stringify(confirmation) !== JSON.stringify(previous)) save(key, confirmation);
   renderField(teams, game, confirmation);
   showScoreState(game, league, teams, confirmation);
-  updateMatchdayCoaches(teams, confirmation);
   const { final, endedAt } = confirmation;
   const status = final ? `Beendet · ${final.value.join(':')}` : endedAt
     ? 'Beendet – Ergebnis noch nicht verfügbar'
@@ -602,7 +589,7 @@ function render() {
   const { league, game } = found;
   const ids = [game.home, game.away];
   const teams = ids.map(id => league.teams[id]);
-  const confirmation = renderFixtureField(league, game);
+  renderFixtureField(league, game);
   const videoId = confirmedStreamId(game);
   const stream = videoId && findFixture(snapshot, { videoId })?.game === game;
   const streamLink = el('streamLink');
@@ -646,14 +633,12 @@ function render() {
     ['Absolvierte Spiele', ...teams.map(team => team.played)],
     ['Siege', ...teams.map(team => team.wins)],
     ['Niederlagen', ...teams.map(team => Number.isInteger(team.played) && Number.isInteger(team.wins) ? team.played - team.wins : null)],
-    ['Siegquote', ...teams.map(team => Number.isInteger(team.wins) && Number.isInteger(team.played)
-      ? team.played ? `${(100 * team.wins / team.played).toLocaleString('de-DE', { maximumFractionDigits: 1 })} %` : 'Noch kein Spiel' : null)],
-    ['Heimbilanz', ...schedules.map(item => item.home)],
-    ['Auswärtsbilanz', ...schedules.map(item => item.away)],
-    ['Trainerteam', null, null],
+    ['Trainerteam', ...teams.map(team => {
+      const coaches = team.coaches?.filter(name => /\((?:Co-)?Trainer\)$/i.test(name));
+      return coaches?.length ? coaches : null;
+    })],
   ]);
   distance.parentElement.lastElementChild.dataset.trainerteam = '';
-  updateMatchdayCoaches(teams, confirmation);
   for (const [i, team] of teams.entries()) {
     distanceLabel(team, league.locations[game.venueSource], distance.cells[i + 1], selection);
   }
@@ -665,9 +650,10 @@ function render() {
   drawTable(teams, [
     ['Letzte fünf Ligaspiele', ...schedules.map((item, i) => gameLabels(item.past, i, true))],
     ['Nächste zwei Begegnungen', ...schedules.map((item, i) => gameLabels(item.next, i, false))],
-    ['Verein', ...teams.map(team => team.club)],
-    ['MVP-Spitze (laufende Saison)', ...teams.map(team => team.mvp?.length ? team.mvp : null)],
-    ['Größte im veröffentlichten Kader', ...teams.map(team => team.tallest?.length ? team.tallest : null)],
+    ['MVP-Spitze (zwei höchste Werte)', ...teams.map(team => {
+      if (!team.mvp?.length) return null;
+      return team.mvpChecked ? team.mvp : [...team.mvp, 'Gesicherter Stand · zweiter Wert nicht bestätigt'];
+    })],
     ['Erster Zweitliga-Aufstieg oder Einstieg', ...teams.map((team, i) => {
       if (dossier[i]?.promotion) return [dossier[i].promotion];
       const earliest = team.history?.at(-1);
@@ -708,7 +694,6 @@ function render() {
   for (const [url, title] of historySources) link(`VBL-Archiv ${title}`, url);
   for (const team of teams) {
     link(`Teamprofil ${team.name}`, team.source);
-    link(`Vereinsdaten ${team.name}`, team.contact);
     if (team.mvpSource && ![...el('sources').children].some(a => a.href === team.mvpSource)) link('Offizielle MVP-Wertung', team.mvpSource);
   }
   if (teams.some(team => team.point)) {

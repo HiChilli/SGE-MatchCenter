@@ -89,18 +89,13 @@ def check_bench_crop(browser, url):
 
 def verify_briefing(page, league, number):
     game = next(game for game in league['games'] if game['number'] == number)
-    expect(page.locator('#compareTable tbody tr')).to_have_count(11)
+    expect(page.locator('#compareTable tbody tr')).to_have_count(8)
     for i, side in enumerate(('home', 'away')):
         team_id = game[side]
         team = league['teams'][team_id]
         fixtures = [item for item in league['games'] if team_id in (item['home'], item['away'])]
-        bilanz = []
-        for record_side in ('home', 'away'):
-            scores = [item['result'][record_side == 'away'] for item in fixtures
-                      if item['result'] and item[record_side] == team_id]
-            bilanz.append(f'{scores.count(3)} S / {len(scores) - scores.count(3)} N')
-        values = [team['city'], re.compile(r'km · (Luftlinie|Straße)'), team['rank'], team['points'], team['played'], team['wins'],
-                  team['played'] - team['wins'], ' %', *bilanz]
+        values = [team['city'], re.compile(r'ca\. \d+ km'), team['rank'], team['points'], team['played'], team['wins'],
+                  team['played'] - team['wins']]
         rows = page.locator('#compareTable tbody tr')
         for index, value in enumerate(values):
             expect(rows.nth(index).locator('td').nth(i)).to_contain_text(str(value) if isinstance(value, int) else value)
@@ -124,7 +119,9 @@ def verify_briefing(page, league, number):
                     score = item['result'] if item['home'] == team_id else item['result'][::-1]
                     expect(entry).to_contain_text(':'.join(map(str, score)))
         for coach in team['coaches']:
-            expect(rows.last.locator('td').nth(i)).to_contain_text(coach)
+            if re.search(r'\((?:Co-)?Trainer\)$', coach):
+                expect(rows.last.locator('td').nth(i)).to_contain_text(coach)
+        expect(rows.last.locator('td').nth(i)).not_to_contain_text('Scout')
 
 
 def check(browser, url, snapshot):
@@ -143,7 +140,7 @@ def check(browser, url, snapshot):
         page.locator('#openLeagueFixture').click()
         expect(page.locator('#matchInfo')).to_contain_text(league['name'])
         expect(page.locator('#matchInfo')).to_contain_text(f"Spiel {game['number']}")
-        expect(page.locator('#compareTable tbody tr')).to_have_count(11)
+        expect(page.locator('#compareTable tbody tr')).to_have_count(8)
         expect(page.locator('#facts')).to_contain_text('Erster Zweitliga-Aufstieg oder Einstieg')
         expect(page.locator('#facts')).to_contain_text('Höherklassige VBL-Kaderstationen')
         page.locator('#changeGame').click()
@@ -194,7 +191,7 @@ def check(browser, url, snapshot):
     expect(page.locator('#scoreViewport')).to_be_hidden()
     assert page.locator('#scoreCard').bounding_box()['y'] < roster.bounding_box()['y']
     assert roster.bounding_box()['y'] < page.locator('#matchTitle').bounding_box()['y']
-    expect(page.locator('#compareTable [data-trainerteam]')).to_contain_text('Spieltagsmeldung · SAMS Score')
+    expect(page.locator('#compareTable [data-trainerteam]')).not_to_contain_text('Scout')
     iframe = page.locator('#embeddedTicker')
     expect(iframe).to_be_visible()
     expect(iframe).to_have_attribute('src', f'https://www.vbl-ticker.de/detail/{FREISEN}')
@@ -213,9 +210,11 @@ def check(browser, url, snapshot):
     expect(iframe).to_have_attribute('src', f'https://www.vbl-ticker.de/detail/{FREISEN}')
     page.locator('#fieldOnly').click()
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4543')
-    expect(page.locator('#compareTable tbody tr')).to_have_count(11)
+    expect(page.locator('#compareTable tbody tr')).to_have_count(8)
     expect(page.locator('#substitutionNotice, #confirmedSwaps')).to_have_count(0)
     expect(page.locator('#facts')).to_contain_text('MVP-Spitze')
+    for name in ('Verein', 'Heimbilanz', 'Auswärtsbilanz', 'Siegquote', 'Größte im veröffentlichten Kader'):
+        expect(page.get_by_role('rowheader', name=name, exact=True)).to_have_count(0)
     expect(page.locator('#facts')).to_contain_text('Zweitliga-Abschlussplätze')
     expect(page.locator('#venue')).to_contain_text('Pierre de Coubertin')
     page.locator('#notes').fill('Freisen-Notiz')
@@ -423,6 +422,9 @@ def check_package(browser, url, snapshot):
     context = browser.new_context(viewport={'width': 1180, 'height': 820}, has_touch=True, service_workers='block')
     context.route('https://**/*', lambda route: route.abort())
     context.route(altdorf['source'], lambda route: route.fulfill(body='Offizielle Spielseite'))
+    context.route('https://routing.openstreetmap.de/**', lambda route: route.fulfill(
+        headers={'access-control-allow-origin': '*'},
+        json={'code': 'Ok', 'routes': [{'distance': 505000, 'duration': 17100}]}))
     context.route('https://www.youtube.com/watch?v=_5rl0EwCoak',
                   lambda route: route.fulfill(body='YouTube-Ziel simuliert'))
     page = context.new_page()
@@ -472,6 +474,8 @@ def check_package(browser, url, snapshot):
     page.locator('#openNext').click()
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4555')
     expect(page.locator('#venue')).to_contain_text('Mittelschule')
+    distance = page.get_by_role('row', name=re.compile('Entfernung zum Spielort'))
+    expect(distance.locator('td').last).to_have_text('ca. 505 km (ca. 4 Std. 45 Min.)', timeout=15000)
     expect(page.locator('#homeBench')).to_contain_text('Kader noch nicht gemeldet')
     history = page.get_by_role('row', name=re.compile('Letzte fünf Ligaspiele'))
     expect(history.locator('td').nth(0).locator('li')).to_have_count(5)

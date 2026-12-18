@@ -151,7 +151,7 @@ def profile(base, team_id, team, old, stamp):
         coaches = []
         for row in roster.xpath('//tr[@data-ri]'):
             cells = texts(row, './td')
-            if cells and re.match(r'^(?:(?:Co-|Chef)?Trainer|(?:Assistant |Head )?Coach)(?:\b|\s|$)', cells[-1], re.I):
+            if cells and re.fullmatch(r'Trainer|Co-Trainer', cells[-1], re.I):
                 parts = cells[0].split(',', 1)
                 name = ' '.join(reversed([p.strip() for p in parts]))
                 if name:
@@ -193,21 +193,76 @@ def location(url):
     return None
 
 
-def add_mvp(division, base, teams):
+def mvp_rows(page):
+    return page.xpath('//tr[td/a[contains(@href,"singleMvpDetails.xhtml")]]')
+
+
+def mvp_total(page, visible_rows):
+    pager = page.xpath('//*[contains(@class,"ui-paginator-current")]/text()')
+    if not pager:
+        return visible_rows
+    total = re.search(r'/\s*(\d+)', pager[0])
+    if not total:
+        raise ValueError('MVP pagination has no record count')
+    return int(total[1])
+
+
+def read_mvp_rows(source):
+    page = tree(source)
+    rows = mvp_rows(page)
+    total = mvp_total(page, len(rows))
+    if len(rows) == total:
+        return rows
+    from playwright.sync_api import Error as BrowserError, sync_playwright
+    try:
+        with sync_playwright() as playwright, playwright.chromium.launch() as browser:
+            tab = browser.new_page()
+            response = tab.goto(source, wait_until='domcontentloaded', timeout=20000)
+            if not response or not response.ok:
+                raise OSError(f'MVP-Seite HTTP {response.status if response else "unbekannt"}')
+            current = tab.locator('.ui-paginator-current').first
+            collected = []
+            seen = set()
+            while True:
+                position = current.inner_text(timeout=10000)
+                if position in seen:
+                    raise ValueError('MVP pagination repeated a page')
+                seen.add(position)
+                document = html.fromstring(tab.content())
+                collected.extend(mvp_rows(document))
+                more = tab.locator('.ui-paginator-next').first
+                if 'ui-state-disabled' in (more.get_attribute('class') or '') or more.is_disabled():
+                    break
+                more.click()
+                tab.wait_for_function(
+                    '(previous) => document.querySelector(".ui-paginator-current")?.textContent.trim() !== previous',
+                    arg=position.strip(), timeout=10000)
+            if len(collected) != total:
+                raise ValueError(f'Incomplete MVP table: {len(collected)}/{total}')
+            return collected
+    except BrowserError as error:
+        raise OSError('Öffentliche MVP-Tabelle konnte nicht vollständig geladen werden') from error
+
+
+def add_mvp(division, base, teams, stamp, previous):
     path = {
         'frauen-1': '1_bundesliga_frauen/statistik/mvp_rankings/mvp.xhtml',
         'pro': '2_bundesliga_frauen/2_bundesliga_frauen_pro/mvp/mvp.xhtml',
         'maenner-1': '1_bundesliga_maenner/statistik/mvprankings/mvp.xhtml',
     }.get(division)
     source = urljoin(ROOT, path) if path else urljoin(base, 'mvp.xhtml')
+    for team_id, team in teams.items():
+        old = previous.get(team_id, {})
+        for key in ('mvp', 'mvpSource', 'mvpChecked'):
+            if key in old:
+                team[key] = old[key]
     try:
-        page = tree(source)
         rankings = {}
-        for row in page.xpath('//tr[td/a[contains(@href,"singleMvpDetails.xhtml")]]'):
+        for row in read_mvp_rows(source):
             cells = texts(row, './td')
             links = row.xpath('./td/a[contains(@href,"teamDetails.xhtml")]/@href')
             if len(cells) < 7 or not cells[-1].isdigit() or len(links) != 1:
-                continue
+                raise ValueError('Unexpected MVP row format')
             key = param(links[0], 'teamId')
             name = ' '.join(reversed(cells[1].split(', ')))
             rankings.setdefault(key, []).append((int(cells[-1]), name))
@@ -215,9 +270,14 @@ def add_mvp(division, base, teams):
             raise ValueError('No matching official MVP entries')
         for team_id, team in teams.items():
             entries = rankings.get(team_id, [])
+            highest_counts = sorted({count for count, _ in entries}, reverse=True)[:2]
             team['mvpSource'] = source
-            team['mvp'] = [f'{name} · {count} Auszeichnungen' for count, name in entries
-                           if count == max(value[0] for value in entries)]
+            team['mvpChecked'] = stamp
+            team['mvp'] = [
+                f'{name} · {count} {"Auszeichnung" if count == 1 else "Auszeichnungen"}'
+                for count, name in sorted(set(entries), key=lambda entry: (-entry[0], entry[1]))
+                if count in highest_counts
+            ]
     except (OSError, ValueError) as error:
         print(f'MVP {division}: {error}')
 
@@ -275,7 +335,7 @@ def collect(division, old, stamp):
                         for key, team in teams.items()}
         locations = {**locations, **{url: value for url, value in zip(urls, pool.map(location, urls)) if value}}
         teams = {key: job.result() for key, job in profile_jobs.items()}
-    add_mvp(division, base, teams)
+    add_mvp(division, base, teams, stamp, old.get('teams', {}))
     return dict(name=title, season=next(iter(season)), sources=[schedule, table, csv_url],
                 fetched=stamp, teams=teams, games=games, locations=locations)
 
