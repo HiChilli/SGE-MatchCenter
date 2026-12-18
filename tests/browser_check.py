@@ -432,6 +432,19 @@ def check_package(browser, url, snapshot):
     expect(page.locator('#nextFixture')).to_contain_text('TV SUSPA Altdorf – SG Erfurt electronic')
     expect(page.locator('#dashboard')).to_be_hidden()
     expect(page.locator('#fixture')).not_to_contain_text('USC Münster II')
+    favorite = page.locator('#favoriteTeam')
+    expect(favorite).to_have_value('sued:781346192')
+    expect(favorite.locator('optgroup')).to_have_count(len(snapshot['leagues']))
+    favorite.select_option('sued:781345608')
+    expect(page.locator('#nextFixture')).to_contain_text('TSV Unterhaching')
+    for selector in ('#upcomingFixture', '#fixture'):
+        names = page.locator(selector + ' option').all_text_contents()[1:]
+        assert names and all('TSV Unterhaching' in name for name in names)
+    expect(page.locator('#dashboard')).to_be_hidden()
+    page.reload()
+    expect(favorite).to_have_value('sued:781345608')
+    expect(page.locator('#nextFixture')).to_contain_text('TSV Unterhaching')
+    favorite.select_option('sued:781346192')
     expected = sorted((game for game in league['games']
                        if '781346192' in (game['home'], game['away']) and not game['result']
                        and game['date'] and game['date'] >= '2026-12-18T19:00'),

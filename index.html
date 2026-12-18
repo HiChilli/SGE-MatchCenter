@@ -3,25 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SG Erfurt electronic · Match Center</title>
+  <title>VBL Match Center</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <header>
-    <h1>SG Erfurt electronic · Damen 1</h1>
+    <h1>VBL Match Center</h1>
     <time id="todayDate" class="muted" hidden></time>
     <button id="changeGame" hidden>Spiel wechseln</button>
   </header>
   <div id="start" class="start">
     <section>
+      <label for="favoriteTeam">Meine Mannschaft</label>
+      <select id="favoriteTeam" disabled><option value="">Mannschaften werden geladen …</option></select>
       <h2>Nächstes Spiel</h2>
       <p id="nextFixture" role="status">Spielplan wird geladen …</p>
       <button id="openNext" type="button" disabled>Vorgeschlagenes Spiel öffnen</button>
-      <label for="upcomingFixture">Kommende SGE-Spiele</label>
+      <label for="upcomingFixture">Kommende Spiele meiner Mannschaft</label>
       <select id="upcomingFixture" disabled><option value="">Spielplan wird geladen …</option></select>
-      <button id="openUpcomingFixture" type="button" disabled>Kommendes SGE-Spiel öffnen</button>
-      <label for="fixture">Vergangene SGE-Spiele</label>
+      <button id="openUpcomingFixture" type="button" disabled>Kommendes Spiel öffnen</button>
+      <label for="fixture">Vergangene Spiele meiner Mannschaft</label>
       <select id="fixture" disabled><option value="">Spielplan wird geladen …</option></select>
       <button id="openFixture" disabled>Begegnung öffnen</button>
       <details>

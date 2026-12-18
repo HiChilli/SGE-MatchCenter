@@ -1,13 +1,12 @@
 export const uuidPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
-const sgeTeamId = '781346192';
+export const defaultTeam = 'sued:781346192';
 
-export function isSgeFixture(game) {
-  return game?.home === sgeTeamId || game?.away === sgeTeamId;
-}
-
-export function sgeFixtures(snapshot) {
-  return Object.values(snapshot.leagues).flatMap(league =>
-    league.games.filter(isSgeFixture).map(game => ({ league, game })));
+export function teamFixtures(snapshot, selection) {
+  const [competition, team] = selection.split(':');
+  const league = snapshot.leagues[competition];
+  if (!league || !Object.hasOwn(league.teams, team)) return [];
+  return league.games.filter(game => game.home === team || game.away === team)
+    .map(game => ({ league, game }));
 }
 
 export function parseTickerLink(value) {

@@ -2,7 +2,7 @@
 
 Das statische MatchCenter läuft auf GitHub Pages. Auf der Startseite lassen sich Liga und Begegnung auswählen. Unterstützt werden die Hauptrunden der 1. Bundesliga Frauen und Männer, die Sparda 2. Liga Pro sowie die 2. Bundesliga Nord und Süd bei Frauen und Männern. Die Daten stammen aus der jeweils im offiziellen VBL-Spielplan veröffentlichten Saison.
 
-Die Startseite schlägt das nächste Spiel der SG Erfurt electronic Damen 1 vor. Vergangene SGE-Spiele und die weiteren Bundesliga-Spiele der Frauen und Männer lassen sich getrennt auswählen. Spiel-ID, offizieller Ticker und eindeutig zugeordnetes Dyn-YouTube-Video öffnen dieselbe Begegnung. Ein bestätigter Stream öffnet separat.
+Unter „Meine Mannschaft“ lässt sich eine Mannschaft aus den sieben VBL-Ligen auswählen. Der Browser speichert die Auswahl lokal. Voreingestellt sind die Damen 1 von SG Erfurt electronic. Die Startseite zeigt das nächste Spiel sowie die kommenden und vergangenen Spiele der ausgewählten Mannschaft. Die weiteren Bundesliga-Spiele der Frauen und Männer lassen sich getrennt auswählen. Spiel-ID, offizieller Ticker und eindeutig zugeordnetes Dyn-YouTube-Video öffnen dieselbe Begegnung. Ein bestätigter Stream öffnet separat.
 
 Der mitgelieferte Volley.de-Abgleich ergänzt bei Bedarf Tabelle und Ergebnisse der 2. Bundesliga Frauen Süd für 2026/27. Quelle und Stand stehen im Briefing. Der Vergleichsdatensatz wurde am 18.12.2026 geprüft und hat den Quellenstand 13.12.2026. Der lokale Test simuliert den Ausfall der Aufstellungsdaten. Bei fehlender Verbindung oder ausbleibender Bestätigung zeigt das Match Center die für die Partie gespeicherte Aufstellung mit Zeitangabe, soweit verfügbar.
 

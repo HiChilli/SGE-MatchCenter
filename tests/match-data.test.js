@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { applySouthFallback, findFixture, matchConfirmation, newestSnapshots, parseTickerLink, sgeFixtures, teamSchedule } from '../match-data.js';
+import { applySouthFallback, defaultTeam, findFixture, matchConfirmation, newestSnapshots, parseTickerLink, teamFixtures, teamSchedule } from '../match-data.js';
 
 const snapshot = JSON.parse(readFileSync(new URL('../league-data.json', import.meta.url)));
 const url = id => `https://www.vbl-ticker.de/detail/${id}`;
@@ -131,5 +131,5 @@ test('Volley.de fills missing South results and flags discrepancies', () => {
   assert.deepEqual(findFixture(merged, { fixture: missing.id }).game.result, league.games.find(game => game.id === missing.id).result);
   assert.deepEqual(findFixture(merged, { fixture: disagree.id }).game.result, [0, 3]);
   assert.ok(merged.leagues.sued.conflicts.includes('Ergebnis bei Spiel 4646 laut Volley.de'));
-  assert.ok(sgeFixtures(snapshot).some(({ game }) => game.id === '781913345'));
+  assert.ok(teamFixtures(snapshot, defaultTeam).some(({ game }) => game.id === '781913345'));
 });
