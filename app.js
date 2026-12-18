@@ -14,7 +14,8 @@ const headerDate = new Intl.DateTimeFormat('de-DE', { dateStyle: 'full', timeZon
 const dateLabel = value => value ? `${value.slice(8, 10)}.${value.slice(5, 7)}.${value.slice(0, 4)} · ${value.slice(11)} Uhr` : 'Termin offen';
 const stored = 'sge-league-v2';
 const favoriteTeamKey = 'sge-favorite-team';
-let favoriteTeam = read(favoriteTeamKey, defaultTeam);
+const storedFavorite = read(favoriteTeamKey);
+let favoriteTeam = typeof storedFavorite === 'string' ? storedFavorite : defaultTeam;
 let officialSnapshot = newestSnapshots([read(stored)]);
 let snapshot = officialSnapshot;
 let southFallback;
@@ -49,7 +50,6 @@ function refreshSnapshot() {
     officialSnapshot = newestSnapshots([officialSnapshot, read(stored), ...incoming]);
     save(stored, officialSnapshot);
     snapshot = applySouthFallback(officialSnapshot, southFallback);
-    updateTeamOptions();
     updateLeagueOptions();
     if (selection) {
       render();
@@ -87,15 +87,12 @@ function refreshMatchSquads() {
 }
 
 function updateTeamOptions() {
+  const competition = el('favoriteLeague').value;
+  const league = snapshot.leagues[competition];
   const select = el('favoriteTeam');
-  select.replaceChildren(new Option('Mannschaft wählen', ''));
-  for (const [competition, league] of Object.entries(snapshot.leagues)) {
-    const group = document.createElement('optgroup');
-    group.label = league.name;
-    const teams = Object.entries(league.teams).sort(([, a], [, b]) => a.name.localeCompare(b.name, 'de'));
-    for (const [id, team] of teams) group.append(new Option(team.name, `${competition}:${id}`));
-    if (group.children.length) select.append(group);
-  }
+  select.replaceChildren(new Option(league ? 'Mannschaft wählen' : 'Bitte zuerst eine Liga wählen', ''));
+  const teams = Object.entries(league?.teams || {}).sort(([, a], [, b]) => a.name.localeCompare(b.name, 'de'));
+  for (const [id, team] of teams) select.append(new Option(team.name, `${competition}:${id}`));
   select.value = [...select.options].some(option => option.value === favoriteTeam) ? favoriteTeam : '';
   select.disabled = select.options.length === 1;
   updateFixtureList();
@@ -117,7 +114,8 @@ function updateFixtureList() {
   const next = upcoming[0];
   const openNext = el('openNext');
   el('nextFixture').textContent = next ? name(next)
-    : team ? 'Kein nächstes Spiel im verfügbaren Spielplan.' : 'Bitte eine Mannschaft wählen.';
+    : team ? 'Kein nächstes Spiel im verfügbaren Spielplan.'
+      : el('favoriteLeague').value ? 'Bitte eine Mannschaft wählen.' : 'Bitte zuerst eine Liga wählen.';
   openNext.disabled = !next;
   openNext.onclick = next ? () => open({ fixture: next.game.id }) : null;
 
@@ -139,9 +137,7 @@ function updateFixtureList() {
   }
 }
 
-function updateLeagueOptions() {
-  const select = el('league');
-  const previous = select.value;
+function fillLeagueOptions(select, preferred) {
   select.replaceChildren(new Option(Object.keys(snapshot.leagues).length
     ? 'Liga wählen' : 'Keine Ligen verfügbar', ''));
   for (const [label, men] of [['Frauen', false], ['Männer', true]]) {
@@ -153,7 +149,15 @@ function updateLeagueOptions() {
     for (const [id, league] of entries) group.append(new Option(league.name, id));
     if (group.children.length) select.append(group);
   }
-  select.value = Object.hasOwn(snapshot.leagues, previous) ? previous : '';
+  select.value = Object.hasOwn(snapshot.leagues, preferred) ? preferred : '';
+  select.disabled = select.options.length === 1;
+}
+
+function updateLeagueOptions() {
+  const allLeagues = el('league');
+  fillLeagueOptions(allLeagues, allLeagues.value);
+  fillLeagueOptions(el('favoriteLeague'), favoriteTeam.split(':')[0]);
+  updateTeamOptions();
   updateLeagueFixtureList();
 }
 
@@ -805,7 +809,9 @@ el('changeGame').onclick = () => {
   el('changeGame').hidden = true;
   el('start').hidden = false;
   updateFixtureList();
-  el(el('openNext').disabled ? 'favoriteTeam' : 'openNext').focus();
+  const target = !el('openNext').disabled ? 'openNext'
+    : el('favoriteLeague').value ? 'favoriteTeam' : 'favoriteLeague';
+  el(target).focus();
 };
 el('notes').oninput = () => {
   if (!notesKey) return;
@@ -815,12 +821,16 @@ el('refresh').onclick = () => {
   refreshMatchSquads();
   refreshSnapshot();
 };
+el('favoriteLeague').onchange = () => {
+  favoriteTeam = el('favoriteLeague').value;
+  save(favoriteTeamKey, favoriteTeam);
+  updateTeamOptions();
+};
 el('favoriteTeam').onchange = () => {
-  favoriteTeam = el('favoriteTeam').value;
+  favoriteTeam = el('favoriteTeam').value || el('favoriteLeague').value;
   save(favoriteTeamKey, favoriteTeam);
   updateFixtureList();
 };
-updateTeamOptions();
 updateLeagueOptions();
 restoreMatch();
 setInterval(refreshSnapshot, 5 * 60 * 1000);
