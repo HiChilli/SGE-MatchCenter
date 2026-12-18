@@ -457,7 +457,8 @@ function renderField(teams = [], game, confirmation = {}) {
   el('scoreCard').hidden = !game && !tickerAddress;
   if (!game) {
     el('scoreHeading').textContent = 'Offizieller Spielstand';
-    el('scoreFinalFixture').hidden = true;
+    el('scoreFixture').hidden = true;
+    el('scoreFixtureMeta').hidden = true;
     el('scoreFinal').hidden = true;
     el('finalSetRows').hidden = true;
     el('confirmedScore').textContent = '';
@@ -495,7 +496,6 @@ function renderField(teams = [], game, confirmation = {}) {
       target.append(card);
     }
   }
-  if (game) renderConfirmedScore(confirmation.score);
 }
 
 function scoreText(score) {
@@ -507,27 +507,34 @@ function scoreText(score) {
   return parts.join(' · ');
 }
 
-function renderConfirmedScore(score) {
-  el('confirmedScore').textContent = score
-    ? `Letzter bestätigter Stand · ${score.finished && score.rows?.length ? '' : scoreText(score) + ' · '}${score.source} · ${formatter.format(new Date(score.at))} Uhr`
-    : 'Für diese Begegnung wurden noch keine bestätigten Satzstände geladen.';
-
-}
-
 function showScoreState(game, league, teams, { final, endedAt, reported, score }) {
   const startedAt = reported?.started ? reported.at
     : game.liveStatus === 'SAMS meldete Spielbeginn' ? game.liveChecked : null;
   const age = Date.now() - Date.parse(startedAt);
   const started = Number.isFinite(age) && age >= 0 && age < 20 * 60 * 1000;
+  const tickerVisible = !scoreViewport.hidden;
+  const scheduled = !endedAt && !score && !reported?.started
+    && game.date && game.date >= localKickoff(Date.now());
   el('scoreHeading').textContent = endedAt ? 'Spielstand beendet'
-    : !scoreViewport.hidden && started ? 'Spielstand live'
+    : tickerVisible && started ? 'Spielstand live'
+      : scheduled ? 'Spielbeginn'
       : score ? 'Spielstand zuletzt bestätigt' : 'Spielstand noch nicht bestätigt';
   const display = el('scoreFinal');
-  const fixture = el('scoreFinalFixture');
-  fixture.hidden = !endedAt;
-  fixture.textContent = [teams.map(team => team.name).join(' – '), league.name, dateLabel(game.date)].join(' · ');
-  display.hidden = !endedAt;
-  display.textContent = final ? final.value.join(':') : endedAt ? 'Ergebnis noch nicht verfügbar' : '';
+  const fixture = el('scoreFixture');
+  const meta = el('scoreFixtureMeta');
+  fixture.hidden = meta.hidden = tickerVisible;
+  fixture.textContent = teams.map(team => team.name).join(' – ');
+  const date = scheduled ? dateLabel(game.date).split(' · ')[0] : dateLabel(game.date);
+  meta.textContent = [league.name, date].join(' · ');
+  const headline = endedAt ? final?.value.join(':') || 'Ergebnis noch nicht verfügbar'
+    : scheduled ? `${game.date.slice(11)} Uhr`
+      : score?.points ? score.points.join(':') : score?.sets ? `Sätze ${score.sets.join(':')}` : '';
+  display.hidden = tickerVisible || !headline;
+  display.textContent = headline;
+  el('confirmedScore').textContent = score
+    ? `Letzter bestätigter Stand · ${score.finished && score.rows?.length ? '' : scoreText(score) + ' · '}${score.source} · ${formatter.format(new Date(score.at))} Uhr`
+    : scheduled ? 'Termin laut offiziellem Spielplan. Ein Spielstand folgt nach der ersten bestätigten Meldung.'
+      : 'Für diese Begegnung wurden noch keine bestätigten Satzstände geladen.';
   const rows = el('finalSetRows');
   rows.replaceChildren();
   rows.hidden = !(endedAt && score?.finished && score.rows?.length);
@@ -596,17 +603,22 @@ function render() {
   renderFixtureField(league, game);
   const videoId = confirmedStreamId(game);
   const stream = videoId && findFixture(snapshot, { videoId })?.game === game;
+  const announcement = game.videoAnnouncement;
+  const announced = !stream && announcement?.matchDate === game.date && /^[A-Za-z0-9_-]{11}$/.test(announcement?.id || '');
   const streamLink = el('streamLink');
   const official = game.source || league.sources?.[0];
-  streamLink.hidden = !stream && !official;
-  if (stream || official) streamLink.href = stream ? `https://www.youtube.com/watch?v=${videoId}` : official;
+  streamLink.hidden = !stream && !announced && !official;
+  if (stream || announced || official) streamLink.href = stream || announced
+    ? `https://www.youtube.com/watch?v=${stream ? videoId : announcement.id}` : official;
   else streamLink.removeAttribute('href');
-  streamLink.textContent = stream ? 'Dyn-Stream auf YouTube öffnen ↗' : 'Offizielle Spielseite öffnen ↗';
+  streamLink.textContent = stream ? 'Dyn-Stream auf YouTube öffnen ↗'
+    : announced ? 'Angekündigten Dyn-Stream öffnen ↗' : 'Offizielle Spielseite öffnen ↗';
   el('streamStatus').textContent = stream
     ? Number.isFinite(Date.parse(game.youtube.checked))
       ? `Dyn-Zuordnung bestätigt am ${formatter.format(new Date(game.youtube.checked))} Uhr`
       : 'Dyn-Zuordnung aus dem gesicherten Spielplan.'
-    : 'Konkreter Dyn-Stream noch nicht bestätigt.';
+    : announced ? `Laut Streamprogramm ab ${announcement.start.slice(11)} Uhr.`
+      : 'Konkreter Dyn-Stream noch nicht bestätigt.';
   el('matchTitle').textContent = teams.map(team => team.name).join(' – ');
   el('venue').textContent = game.venue || 'Spielstätte offiziell nicht bestätigt';
   const age = Date.now() - Date.parse(league.fetched);
@@ -669,6 +681,7 @@ function render() {
   link('Volley.de · Vergleichstabelle', league.fallback?.standingsSource);
   link('Volley.de · Vergleichsergebnisse', league.fallback?.resultsSource);
   link('Offizielle Spieldetails', game.source);
+  if (announced) link('Quelle zur Streamankündigung', announcement.source);
   link('Spielstätte', game.venueSource);
   link('SAMS-Spielbericht', game.report);
   const historySources = new Map(teams.flatMap(team => (team.history || []).map(item => [item.url, item.title])));

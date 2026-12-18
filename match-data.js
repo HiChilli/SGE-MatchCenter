@@ -86,7 +86,7 @@ function mergeLeague(confirmed, incoming) {
       return delta > 0 ? other : game;
     }
     const merged = { ...game };
-    for (const field of ['venue', 'venueSource', 'source', 'report', 'youtube']) merged[field] ??= other[field];
+    for (const field of ['venue', 'venueSource', 'source', 'report', 'youtube', 'videoAnnouncement']) merged[field] ??= other[field];
     if (delta === 0) {
       for (const [field, label] of [['date', 'Termin'], ['venue', 'Spielstätte']]) {
         if (game[field] && other[field] && game[field] !== other[field]) conflicts.add(`${label} bei Spiel ${game.number}`);

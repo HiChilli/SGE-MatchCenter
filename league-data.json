@@ -7987,6 +7987,12 @@
           "tickerIds": [
             "49b8e348-3b9a-450a-b5e7-0f9ab5d3d872"
           ],
+          "videoAnnouncement": {
+            "id": "SN9ENJ4qyTM",
+            "matchDate": "2026-12-19T18:00",
+            "start": "2026-12-19T17:50",
+            "source": "https://kickscope.org/amp?path=%2Flivestreams"
+          },
           "report": null,
           "season": "2026/27"
         },

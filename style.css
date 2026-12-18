@@ -107,6 +107,7 @@ main.fieldOnly .fieldHeading { width: min(100%, 560px); align-self: center; }
 
 #scoreCard { background: #163b68; padding: 10px; }
 #scoreCard h2 { font-size: 15px; margin: 0 0 6px; }
+.scoreFixture { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
 #scoreFinal { font-size: clamp(20px, 3.5vw, 42px); font-weight: 700; margin: 0 0 8px; }
 #finalSetRows { display: grid; gap: 2px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 14px; }
 #finalSetRows li { display: grid; grid-template-columns: 1fr 4em; margin: 0; }

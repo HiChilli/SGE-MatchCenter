@@ -314,6 +314,9 @@ def collect(division, old, stamp):
             raise ValueError(f'Source lost confirmed result for {game["number"]}')
         if previous.get('report') and not game['report']:
             game['report'] = previous['report']
+        announcement = previous.get('videoAnnouncement')
+        if announcement and announcement.get('matchDate') == game['date']:
+            game['videoAnnouncement'] = announcement
         if game['date'] == previous.get('date') or game['report']:
             game['tickerIds'] = sorted(set(game['tickerIds'] + previous.get('tickerIds', [])))
             if previous.get('youtube'):

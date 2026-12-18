@@ -413,7 +413,8 @@ def check_package(browser, url, snapshot):
     altdorf = next(game for game in league['games'] if game['id'] == '781913345')
     context = browser.new_context(viewport={'width': 1180, 'height': 820}, has_touch=True, service_workers='block')
     context.route('https://**/*', lambda route: route.abort())
-    context.route(altdorf['source'], lambda route: route.fulfill(body='Offizielle Spielseite'))
+    announced_video = 'https://www.youtube.com/watch?v=' + altdorf['videoAnnouncement']['id']
+    context.route(announced_video, lambda route: route.fulfill(body='Angekündigtes YouTube-Ziel simuliert'))
     wrong_overview_requests = []
     unready_ticker = 'https://www.vbl-ticker.de/detail/' + altdorf['tickerIds'][0]
     def wrong_overview(route):
@@ -474,6 +475,9 @@ def check_package(browser, url, snapshot):
     expect(page.locator('#fieldSource')).to_contain_text('keine Ticker-Detailansicht bestätigt')
     expect(page.locator('#tickerViewport')).to_be_hidden()
     expect(page.locator('#scoreViewport')).to_be_hidden()
+    expect(page.locator('#scoreFixture')).to_have_text('TV SUSPA Altdorf – SG Erfurt electronic')
+    expect(page.locator('#scoreHeading')).to_have_text('Spielbeginn')
+    expect(page.locator('#scoreFinal')).to_have_text('18:00 Uhr')
     assert not wrong_overview_requests
     expect(page.locator('#venue')).to_contain_text('Mittelschule')
     distance = page.get_by_role('row', name=re.compile('Entfernung zum Spielort'))
@@ -482,12 +486,12 @@ def check_package(browser, url, snapshot):
     history = page.get_by_role('row', name=re.compile('Letzte drei Ligaspiele'))
     expect(history.locator('td').nth(0).locator('li')).to_have_count(3)
     expect(history.locator('td').nth(1).locator('li')).to_have_count(3)
-    expect(page.locator('#streamLink')).to_have_attribute('href', altdorf['source'])
-    expect(page.locator('#streamStatus')).to_contain_text('noch nicht bestätigt')
+    expect(page.locator('#streamLink')).to_have_attribute('href', announced_video)
+    expect(page.locator('#streamStatus')).to_contain_text('Laut Streamprogramm ab 17:50 Uhr')
     page.locator('#notes').fill('Notiz Altdorf')
     with page.expect_popup() as opened:
         page.locator('#streamLink').click()
-    opened.value.wait_for_url(altdorf['source'])
+    opened.value.wait_for_url(announced_video)
     opened.value.close()
     before = page.url
     page.locator('#refresh').click()
