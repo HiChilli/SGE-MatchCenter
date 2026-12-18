@@ -1,4 +1,14 @@
 export const uuidPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const sgeTeamId = '781346192';
+
+export function isSgeFixture(game) {
+  return game?.home === sgeTeamId || game?.away === sgeTeamId;
+}
+
+export function sgeFixtures(snapshot) {
+  return Object.values(snapshot.leagues).flatMap(league =>
+    league.games.filter(isSgeFixture).map(game => ({ league, game })));
+}
 
 export function parseTickerLink(value) {
   const url = new URL(value.trim());
@@ -15,6 +25,7 @@ export function parseTickerLink(value) {
 }
 
 export function parseMatchLink(value) {
+  if (/^\d+$/.test(value.trim())) return { fixture: value.trim() };
   const url = new URL(value.trim());
   const youtube = ['www.youtube.com', 'youtube.com', 'm.youtube.com', 'youtu.be'];
   if (!youtube.includes(url.hostname)) return parseTickerLink(value);
@@ -40,19 +51,71 @@ export function newestSnapshots(snapshots) {
   for (const snapshot of snapshots) {
     if (snapshot?.version !== 2) continue;
     for (const [key, league] of Object.entries(snapshot.leagues || {})) {
-      if (validLeague(league) && (!leagues[key] || Date.parse(league.fetched) > Date.parse(leagues[key].fetched))) {
-        leagues[key] = league;
-      }
+      if (!validLeague(league)) continue;
+      const previous = leagues[key];
+      if (!previous) leagues[key] = league;
+      else if (previous.season === league.season) leagues[key] = mergeLeague(previous, league);
+      else if (Date.parse(league.fetched) > Date.parse(previous.fetched)) leagues[key] = league;
     }
   }
   return { version: 2, leagues };
+}
+
+function mergeLeague(confirmed, incoming) {
+  const delta = Date.parse(incoming.fetched) - Date.parse(confirmed.fetched);
+  const newest = delta > 0 ? incoming : confirmed;
+  const conflicts = new Set(newest.conflicts || []);
+  const teams = { ...newest.teams };
+  for (const [id, team] of Object.entries(teams)) {
+    const old = confirmed.teams[id];
+    if (!old || !incoming.teams[id] || delta !== 0) continue;
+    if (['rank', 'points', 'played', 'wins'].some(field => team[field] != null
+      && incoming.teams[id][field] != null && team[field] !== incoming.teams[id][field])) {
+      conflicts.add(`Tabellenstand für ${team.name}`);
+    }
+  }
+  const latestGames = new Map(newest.games.map(game => [game.id, game]));
+  const otherGames = new Map((delta > 0 ? confirmed : incoming).games.map(game => [game.id, game]));
+  for (const [id, old] of otherGames) {
+    if (!latestGames.has(id) && newest.teams[old.home] && newest.teams[old.away]) latestGames.set(id, old);
+  }
+  const games = [...latestGames.values()].map(game => {
+    const other = otherGames.get(game.id);
+    if (!other) return game;
+    if (game.home !== other.home || game.away !== other.away) {
+      conflicts.add(`Mannschaften bei Spiel ${game.number}`);
+      return delta > 0 ? other : game;
+    }
+    const merged = { ...game };
+    for (const field of ['venue', 'venueSource', 'source', 'report', 'youtube']) merged[field] ??= other[field];
+    if (delta === 0) {
+      for (const [field, label] of [['date', 'Termin'], ['venue', 'Spielstätte']]) {
+        if (game[field] && other[field] && game[field] !== other[field]) conflicts.add(`${label} bei Spiel ${game.number}`);
+      }
+    }
+    if (game.youtube?.id && other.youtube?.id && game.youtube.id !== other.youtube.id) {
+      merged.streamConflict = true;
+      conflicts.add(`Stream bei Spiel ${game.number}`);
+    }
+    if (!game.result && other.result) Object.assign(merged, { result: other.result, setScores: other.setScores });
+    const conflictingSets = game.setScores?.length && other.setScores?.length
+      && JSON.stringify(game.setScores) !== JSON.stringify(other.setScores);
+    if (isFinal(game.result) && isFinal(other.result)
+      && (game.result.join(':') !== other.result.join(':') || conflictingSets)) {
+      conflicts.add(`Ergebnis bei Spiel ${game.number}`);
+      const old = delta > 0 ? other : game;
+      Object.assign(merged, { result: old.result, setScores: old.setScores });
+    }
+    return merged;
+  }).filter(game => teams[game.home] && teams[game.away]);
+  return { ...newest, games, teams, locations: { ...incoming.locations, ...confirmed.locations, ...newest.locations }, conflicts: [...conflicts] };
 }
 
 export function findFixture(snapshot, selection) {
   const matches = [];
   for (const league of Object.values(snapshot.leagues)) {
     for (const game of league.games) {
-      const matched = selection.videoId ? game.youtube?.id === selection.videoId
+      const matched = selection.videoId ? confirmedStreamId(game) === selection.videoId
         : selection.id ? selection.region === 'vbl' && game.tickerIds.includes(selection.id)
           : game.id === selection.fixture;
       if (matched) {
@@ -63,9 +126,45 @@ export function findFixture(snapshot, selection) {
   return matches.length === 1 ? matches[0] : null;
 }
 
+export function confirmedStreamId(game) {
+  const { id } = game.youtube || {};
+  return !game.streamConflict && /^[A-Za-z0-9_-]{11}$/.test(id || '') ? id : null;
+}
+
+export function applySouthFallback(snapshot, fallback) {
+  const league = snapshot.leagues.sued;
+  if (!league || league.season !== fallback?.season || !stamp(fallback.asOf)) return snapshot;
+  const conflicts = new Set(league.conflicts || []);
+  const teams = { ...league.teams };
+  let usedStandings = false;
+  let usedResults = false;
+  for (const [id, team] of Object.entries(teams)) {
+    const saved = fallback.standings?.[id];
+    if (!saved || !['rank', 'played', 'wins', 'points'].every(key => Number.isInteger(saved[key]))) continue;
+    if (['rank', 'played', 'wins', 'points'].every(key => Number.isInteger(team[key]))) continue;
+    teams[id] = { ...team, ...saved, standingsFallback: true };
+    usedStandings = true;
+  }
+  const games = league.games.map(game => {
+    const saved = fallback.results?.[game.id];
+    if (!saved || !isFinal(saved.result) || ['date', 'home', 'away', 'number'].some(key => saved[key] !== game[key])) return game;
+    if (isFinal(game.result)) {
+      if (game.result.join(':') !== saved.result.join(':')) conflicts.add(`Ergebnis bei Spiel ${game.number} laut Volley.de`);
+      return game;
+    }
+    usedResults = true;
+    return { ...game, result: saved.result, setScores: saved.setScores, resultFallback: { at: fallback.asOf } };
+  });
+  return { ...snapshot, leagues: { ...snapshot.leagues, sued: {
+    ...league, teams, games, conflicts: [...conflicts],
+    fallback: { asOf: fallback.asOf, standingsSource: fallback.standingsSource,
+      resultsSource: fallback.resultsSource, usedStandings, usedResults },
+  } } };
+}
+
 export function teamSchedule(league, game, team) {
   const matches = league.games.filter(item => item.home === team || item.away === team);
-  const completed = matches.filter(item => item.result);
+  const completed = matches.filter(item => isFinal(item.result));
   const record = side => {
     const results = completed.filter(item => item[side] === team);
     const wins = results.filter(item => item.result[side === 'home' ? 0 : 1] === 3).length;
@@ -73,7 +172,7 @@ export function teamSchedule(league, game, team) {
   };
   return {
     home: record('home'), away: record('away'),
-    past: completed.filter(item => item.date && item.date < game.date).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3),
+    past: completed.filter(item => item.date && item.date < game.date).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5),
     next: matches.filter(item => item.date && game.date && item.date > game.date).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 2),
   };
 }
@@ -135,6 +234,8 @@ const isFinal = value => isScore(value) && Math.max(...value) === 3 && Math.min(
 const stamp = value => Number.isFinite(Date.parse(value));
 const vbl = 'Offizieller VBL-Spielplan';
 const sams = 'Offizieller VBL-Ticker / SAMS Score';
+const rosterSignature = players => players.map(player =>
+  JSON.stringify([player.number, player.name, Boolean(player.captain), Boolean(player.libero)])).sort().join('|');
 
 export function matchConfirmation(game, fetched, incoming, stored = {}) {
   const identity = JSON.stringify([game.id, game.season, game.home, game.away, game.tickerIds]);
@@ -148,6 +249,19 @@ export function matchConfirmation(game, fetched, incoming, stored = {}) {
   const entry = game.tickerIds.length === 1 && incoming?.gameId === game.id && stamp(incoming.checked)
     ? incoming : null;
   const reported = newest(old.reported, entry && { ...entry, at: entry.checked });
+  const conflicts = new Set(game.conflicts || []);
+  const squads = [0, 1].map(side => {
+    const previous = old.squads?.[side] || (old.reported?.teams?.[side]?.players?.length
+      ? { players: old.reported.teams[side].players, at: old.reported.at } : null);
+    const fresh = entry?.teams?.[side]?.players?.length
+      ? { players: entry.teams[side].players, at: entry.checked, finished: Boolean(entry.finished) } : null;
+    if (previous && fresh && Date.parse(previous.at) === Date.parse(fresh.at)
+      && rosterSignature(previous.players) !== rosterSignature(fresh.players)) {
+      conflicts.add(side === 0 ? 'Heimkader' : 'Gastkader');
+      return previous;
+    }
+    return newest(previous, fresh);
+  });
   const field = game.lineup;
   const tickerField = entry?.lineup;
   const complete = value => value?.teams?.length === 2 && value.teams.every(courtAndBench) ? value : null;
@@ -161,21 +275,31 @@ export function matchConfirmation(game, fetched, incoming, stored = {}) {
 
   const verifiedResult = (value, at, source) => isFinal(value) && stamp(at)
     ? { value, at, source, finished: true } : null;
-  const official = verifiedResult(game.result, fetched, vbl);
+  const official = verifiedResult(game.result, game.resultFallback?.at || fetched,
+    game.resultFallback ? 'Volley.de · Ergebnisdienst' : vbl);
   const reportedFinal = (value, at) => value?.finished ? verifiedResult(value.sets, at, sams) : null;
   const tickerFinal = reportedFinal(entry?.score, entry?.score?.at);
-  const vblFinal = newest(old.final?.source === vbl ? old.final : null, official);
-  const final = vblFinal || newest(newest(old.final, reportedFinal(field, field?.at)), tickerFinal);
-  if (final?.source === vbl) {
+  const vblFinal = newest(old.final?.source === official?.source ? old.final : null, official);
+  const otherFinal = newest(reportedFinal(field, field?.at), tickerFinal);
+  let final = vblFinal || newest(old.final, otherFinal);
+  const contradicts = (a, b) => a && b && a.value.join(':') !== b.value.join(':');
+  if (contradicts(vblFinal, otherFinal) || contradicts(old.final, final)) {
+    conflicts.add('Endergebnis');
+    final = old.final || vblFinal;
+    if (old.score?.finished) score = old.score;
+    else if (score?.finished && score.sets?.join(':') !== final?.value.join(':')) score = null;
+  }
+  if (final?.source === official?.source && final) {
     const rows = game.setScores;
-    if (official?.at === final.at && Array.isArray(rows) && rows.length === final.value[0] + final.value[1] && rows.every(isScore)) {
-      score = { at: final.at, finished: true, sets: final.value, rows, source: vbl };
+    if (official?.at === final.at && official.value.join(':') === final.value.join(':')
+      && Array.isArray(rows) && rows.length === final.value[0] + final.value[1] && rows.every(isScore)) {
+      score = { at: final.at, finished: true, sets: final.value, rows, source: final.source };
     }
   }
   const endedAt = [old.endedAt, final?.at, game.liveStatus === 'SAMS meldete Spielende' ? game.liveChecked : null,
     lineup?.finished ? lineup.at : null, reported?.finished ? reported.at : null]
     .filter(stamp).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
-  return { identity, lineup, reported, score, final, endedAt };
+  return { identity, lineup, reported, squads, score, final, endedAt, conflicts: [...conflicts] };
 }
 
 function playerId(player) {

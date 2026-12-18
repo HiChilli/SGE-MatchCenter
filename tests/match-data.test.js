@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { findFixture, matchConfirmation, newestSnapshots, parseTickerLink, teamSchedule } from '../match-data.js';
+import { applySouthFallback, findFixture, matchConfirmation, newestSnapshots, parseTickerLink, sgeFixtures, teamSchedule } from '../match-data.js';
 
 const snapshot = JSON.parse(readFileSync(new URL('../league-data.json', import.meta.url)));
 const url = id => `https://www.vbl-ticker.de/detail/${id}`;
@@ -48,7 +48,7 @@ test('verified mappings reject collisions and prefer newer snapshots per divisio
   const current = snapshot.leagues.sued;
   const older = { ...current, fetched: '2000-01-01T10:00:00Z' };
   const joined = newestSnapshots([{version: 2, leagues: {sued: older}}, snapshot]);
-  assert.equal(joined.leagues.sued, current);
+  assert.equal(joined.leagues.sued.fetched, current.fetched);
   const fixture = current.games.find(game => game.tickerIds.length);
   assert.equal(findFixture({leagues: {a: current, b: current}}, parseTickerLink(url(fixture.tickerIds[0]))), null);
   const schedule = teamSchedule(current, fixture, fixture.home);
@@ -105,4 +105,31 @@ test('official final results outrank stale start or incomplete ticker details', 
   const different = league.games.find(candidate => candidate.id !== game.id);
   const other = { ...missing, id: different.id };
   assert.equal(matchConfirmation(other, league.fetched, fromTicker, confirmation).final, undefined);
+});
+
+test('the verified result survives a conflicting refresh and a missing fixture', () => {
+  const league = snapshot.leagues.sued;
+  const original = league.games.find(game => game.number === '4550');
+  const incoming = { ...league, fetched: '2026-12-19T13:00:00Z',
+    games: [{ ...original, result: [1, 3] }] };
+  const refreshed = newestSnapshots([snapshot, { version: 2, leagues: { sued: incoming } }]);
+  assert.deepEqual(findFixture(refreshed, { fixture: original.id }).game.result, [3, 1]);
+  assert.ok(findFixture(refreshed, { fixture: '781913345' }));
+  assert.ok(refreshed.leagues.sued.conflicts.includes('Ergebnis bei Spiel 4550'));
+});
+
+test('Volley.de fills missing South results and flags discrepancies', () => {
+  const fallback = JSON.parse(readFileSync(new URL('../sued-fallback.json', import.meta.url)));
+  const league = snapshot.leagues.sued;
+  assert.equal(Object.keys(fallback.results).length, 67);
+  const data = structuredClone(snapshot);
+  const missing = data.leagues.sued.games.find(game => game.number === '4550');
+  missing.result = null;
+  const disagree = data.leagues.sued.games.find(game => game.number === '4646');
+  disagree.result = [0, 3];
+  const merged = applySouthFallback(data, fallback);
+  assert.deepEqual(findFixture(merged, { fixture: missing.id }).game.result, league.games.find(game => game.id === missing.id).result);
+  assert.deepEqual(findFixture(merged, { fixture: disagree.id }).game.result, [0, 3]);
+  assert.ok(merged.leagues.sued.conflicts.includes('Ergebnis bei Spiel 4646 laut Volley.de'));
+  assert.ok(sgeFixtures(snapshot).some(({ game }) => game.id === '781913345'));
 });

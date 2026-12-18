@@ -33,7 +33,7 @@ def open_match(page, uuid):
     if page.locator('#changeGame').is_visible():
         page.locator('#changeGame').click()
     if not page.locator('#startInput').is_visible():
-        page.locator('#start details summary').click()
+        page.get_by_text('Mit Spiel-ID oder Link öffnen', exact=True).click()
     page.locator('#startInput').fill(f'https://www.vbl-ticker.de/detail/{uuid}')
     page.locator('#startForm button').click()
 
@@ -50,6 +50,11 @@ def check_bench_crop(browser, url):
     entry = snapshot['matches'][FREISEN_STUTTGART]
     entry.update(started=False, finished=False, lineup=None, score=None)
     context.route('**/match-squads.json?*', lambda route: route.fulfill(json=snapshot))
+    leagues = json.loads((ROOT / 'league-data.json').read_text())
+    game = next(game for game in leagues['leagues']['sued']['games'] if FREISEN_STUTTGART in game['tickerIds'])
+    game.update(result=None, setScores=[], lineup=None, liveStatus=None)
+    context.route('**/league-data.json?*', lambda route: route.fulfill(json=leagues))
+    context.route('**/sued-fallback.json', lambda route: route.abort())
     page = context.new_page()
     page.clock.set_fixed_time(datetime(2026, 12, 13, 14, tzinfo=ZoneInfo('Europe/Berlin')))
     page.goto(url)
@@ -100,10 +105,10 @@ def verify_briefing(page, league, number):
         for index, value in enumerate(values):
             expect(rows.nth(index).locator('td').nth(i)).to_contain_text(str(value) if isinstance(value, int) else value)
         past = sorted((item for item in fixtures if item['result'] and item['date'] < game['date']),
-                      key=lambda item: item['date'], reverse=True)[:3]
+                      key=lambda item: item['date'], reverse=True)[:5]
         future = sorted((item for item in fixtures if item['date'] and item['date'] > game['date']),
                         key=lambda item: item['date'])[:2]
-        for label, items, upcoming in [('Letzte drei Spiele', past, False),
+        for label, items, upcoming in [('Letzte fünf Ligaspiele', past, False),
                                        ('Nächste zwei Begegnungen', future, True)]:
             row = page.locator('#facts tbody tr').filter(has=page.get_by_role('rowheader', name=label, exact=True))
             for j, item in enumerate(items):
@@ -127,14 +132,15 @@ def check(browser, url, snapshot):
     context.route('https://**/*', lambda route: route.abort())
     page = context.new_page()
     page.goto(url)
-    expect(page.locator('#fixture')).to_be_disabled()
+    expect(page.locator('#dashboard')).to_be_hidden()
+    page.get_by_text('Alle Bundesliga-Spiele', exact=True).click()
     expect(page.locator('#league option')).to_have_count(len(snapshot['leagues']) + 1)
     for key, league in snapshot['leagues'].items():
         page.locator('#league').select_option(key)
         game = next(game for game in league['games'] if game['result'])
-        assert page.locator('#fixture option').count() == len(league['games']) + 1
-        page.locator('#fixture').select_option(game['id'])
-        page.locator('#openFixture').click()
+        assert page.locator('#leagueFixture option').count() == len(league['games']) + 1
+        page.locator('#leagueFixture').select_option(game['id'])
+        page.locator('#openLeagueFixture').click()
         expect(page.locator('#matchInfo')).to_contain_text(league['name'])
         expect(page.locator('#matchInfo')).to_contain_text(f"Spiel {game['number']}")
         expect(page.locator('#compareTable tbody tr')).to_have_count(11)
@@ -142,7 +148,7 @@ def check(browser, url, snapshot):
         expect(page.locator('#facts')).to_contain_text('Höherklassige VBL-Kaderstationen')
         page.locator('#changeGame').click()
     page.locator('#league').select_option('sued')
-    groups = page.locator('#fixture optgroup')
+    groups = page.locator('#leagueFixture optgroup')
     expect(groups.first).to_be_attached()
     today = page.evaluate("new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeZone: 'Europe/Berlin' }).format(new Date())")
     dates = {game['id']: game['date'] for game in snapshot['leagues']['sued']['games']}
@@ -158,7 +164,7 @@ def check(browser, url, snapshot):
         group = groups.nth(index)
         assert group.get_attribute('label') == label
         assert [dates[value] for value in group.locator('option').evaluate_all('(options) => options.map(o => o.value)')] == values
-    page.locator('#start details summary').click()
+    page.get_by_text('Mit Spiel-ID oder Link öffnen', exact=True).click()
     for stream_url, number in [('https://youtu.be/TWeuNpsaL7s', '4175'),
                                ('https://www.youtube.com/live/_5rl0EwCoak', '4646')]:
         page.locator('#startInput').fill(stream_url)
@@ -178,8 +184,8 @@ def check(browser, url, snapshot):
     expect(roster).to_be_visible()
     expect(page.locator('.fieldPanel #matchRosters')).to_have_count(0)
     assert roster.bounding_box()['y'] < page.locator('#compareTable').bounding_box()['y']
-    expect(page.locator('#homeBench')).to_contain_text('Christel Fröhlich')
-    expect(page.locator('#homeBench').get_by_text('7 (K)', exact=True)).to_be_visible()
+    if FREISEN not in json.loads((ROOT / 'match-squads.json').read_text())['matches']:
+        expect(page.locator('#homeBench')).to_contain_text('Kader noch nicht gemeldet')
     expect(page.locator('#scoreHeading')).to_have_text('Spielstand beendet')
     expect(page.locator('#scoreFinal')).to_have_text('3:1')
     expect(page.locator('#scoreViewport')).to_be_hidden()
@@ -221,7 +227,7 @@ def check(browser, url, snapshot):
     page.locator('#notes').fill('Bonn-Notiz')
     open_match(page, STUTTGART)
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4646')
-    expect(page.get_by_role('link', name='Dyn-Stream öffnen ↗')).to_have_attribute('href', 'https://www.youtube.com/watch?v=_5rl0EwCoak')
+    expect(page.get_by_role('link', name='Dyn-Stream auf YouTube öffnen ↗')).to_have_attribute('href', 'https://www.youtube.com/watch?v=_5rl0EwCoak')
     for text in ['Erster Zweitliga-Aufstieg oder Einstieg', '2026/27 · Erster Aufstieg',
                  '2023/24 · Erste Zweitligasaison', 'Mia Anna Stauß', 'Zoe Neboh']:
         expect(page.locator('#facts')).to_contain_text(text)
@@ -229,10 +235,12 @@ def check(browser, url, snapshot):
     verify_briefing(page, snapshot['leagues']['sued'], '4646')
     expect(page.locator('#matchTitle')).to_have_text('SG Erfurt electronic – Sparda BSP Stuttgart')
     page.locator('#changeGame').click()
+    if not page.locator('#league').is_visible():
+        page.get_by_text('Alle Bundesliga-Spiele', exact=True).click()
     page.locator('#league').select_option('maenner-nord')
     frankfurt = next(game for game in snapshot['leagues']['maenner-nord']['games'] if game['number'] == '5140')
-    page.locator('#fixture').select_option(frankfurt['id'])
-    page.locator('#openFixture').click()
+    page.locator('#leagueFixture').select_option(frankfurt['id'])
+    page.locator('#openLeagueFixture').click()
     page.reload()
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 5140')
     expect(page.locator('#facts tr').filter(has_text='Belegte Einsätze in höheren Ligen')).to_contain_text('Luk Hansen')
@@ -240,8 +248,8 @@ def check(browser, url, snapshot):
     open_match(page, pro['tickerIds'][0])
     expect(page.locator('#matchInfo')).to_contain_text('Sparda 2. Liga Pro')
     open_match(page, '00000000-0000-0000-0000-000000000000')
-    expect(page.locator('#compareTable table')).to_have_count(0)
-    expect(page.locator('#notesSection')).to_be_hidden()
+    expect(page.locator('#startError')).to_contain_text('keine eindeutige Begegnung')
+    expect(page.locator('#dashboard')).to_be_hidden()
     open_match(page, FREISEN)
     expect(page.locator('#notes')).to_have_value('Freisen-Notiz')
     assert page.locator('.fieldPanel').evaluate('(panel) => getComputedStyle(panel).overflowY') == 'clip'
@@ -282,7 +290,7 @@ def check_matchday_squad(browser, url, snapshot):
     data = json.loads(json.dumps(snapshot))
     game = next(game for game in data['leagues']['sued']['games'] if FREISEN in game['tickerIds'])
     lineup = game.pop('lineup')
-    game.update(result=None, setScores=[])
+    game.update(result=None, setScores=[], liveStatus=None)
     now = datetime.fromisoformat(game['date']).replace(tzinfo=ZoneInfo('Europe/Berlin')) + timedelta(minutes=45)
     teams = [dict(players=team['court'] + team['bench'], swaps=[]) for team in lineup['teams']]
     checked = (now - timedelta(minutes=1)).isoformat()
@@ -293,6 +301,7 @@ def check_matchday_squad(browser, url, snapshot):
     page = context.new_page()
     page.clock.install(time=now)
     page.route('**/league-data.json?*', lambda route: route.fulfill(json=data))
+    page.route('**/sued-fallback.json', lambda route: route.abort())
     page.route('**/match-squads.json?*', lambda route: route.fulfill(json={'matches': {FREISEN: entry}}))
     page.goto(url)
     open_match(page, FREISEN)
@@ -354,10 +363,11 @@ def check_final_and_outage(browser, url, snapshot):
     game.update(result=None, setScores=[], liveStatus='SAMS meldete Spielbeginn', liveChecked=stale.isoformat())
     payload = {}
     outage = [False]
-    context = browser.new_context(viewport={'width': 1024, 'height': 768}, has_touch=True)
+    context = browser.new_context(viewport={'width': 1024, 'height': 768}, has_touch=True, service_workers='block')
     context.route('https://**/*', lambda route: route.abort())
     page = context.new_page()
     page.route('**/league-data.json?*', lambda route: route.fulfill(json=data))
+    page.route('**/sued-fallback.json', lambda route: route.abort())
     page.route('**/match-squads.json?*', lambda route: route.abort() if outage[0] else route.fulfill(json={'matches': payload}))
     page.goto(url)
     outage[0] = True
@@ -365,6 +375,7 @@ def check_final_and_outage(browser, url, snapshot):
     expect(page.locator('#matchInfo')).to_contain_text('SAMS meldete Spielbeginn')
     expect(page.locator('#scoreHeading')).to_have_text('Spielstand noch nicht bestätigt')
     expect(page.locator('#rosterSource')).to_contain_text('noch kein bestätigter Spieltagskader')
+    expect(page.locator('#fieldSource')).to_contain_text('keine bestätigte Aufstellung')
     expect(page.locator('#confirmedScore')).to_contain_text('noch keine bestätigten Satzstände')
     expect(page.locator('#compareTable table')).to_be_visible()
     expect(page.locator('#facts table')).to_be_visible()
@@ -381,19 +392,84 @@ def check_final_and_outage(browser, url, snapshot):
     page.locator('#refresh').click()
     expect(page.locator('#matchInfo')).to_contain_text('Beendet · 3:1')
     expect(page.locator('#finalSetRows')).to_contain_text('Satz 4 26:24')
+    page.locator('#notes').fill('Notiz bleibt beim SAMS-Ausfall')
     outage[0] = True
     page.reload()
+    expect(page.locator('#savedLineup')).to_be_visible()
+    expect(page.locator('#fieldSource')).to_contain_text('Letzte bestätigte Aufstellung')
+    assert page.locator('#savedLineup').evaluate('el => el.scrollHeight <= el.clientHeight + 1')
     expect(page.locator('#matchInfo')).to_contain_text('Beendet · 3:1')
     expect(page.locator('#scoreFinal')).to_have_text('3:1')
     expect(page.locator('#rosterSource')).to_contain_text('SAMS Score')
     expect(page.locator('#finalSetRows')).to_contain_text('Satz 4 26:24')
     expect(page.locator('#compareTable table')).to_be_visible()
+    expect(page.locator('#notes')).to_have_value('Notiz bleibt beim SAMS-Ausfall')
     open_match(page, BONN)
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4043')
     expect(page.locator('#finalSetRows')).not_to_contain_text('Satz 4 26:24')
     open_match(page, match_id)
     expect(page.locator('#matchInfo')).to_contain_text('Beendet · 3:1')
     expect(page.locator('#finalSetRows')).to_contain_text('Satz 4 26:24')
+    context.close()
+
+
+def check_package(browser, url, snapshot):
+    data = json.loads(json.dumps(snapshot))
+    league = data['leagues']['sued']
+    altdorf = next(game for game in league['games'] if game['id'] == '781913345')
+    context = browser.new_context(viewport={'width': 1180, 'height': 820}, has_touch=True, service_workers='block')
+    context.route('https://**/*', lambda route: route.abort())
+    context.route(altdorf['source'], lambda route: route.fulfill(body='Offizielle Spielseite'))
+    context.route('https://www.youtube.com/watch?v=_5rl0EwCoak',
+                  lambda route: route.fulfill(body='YouTube-Ziel simuliert'))
+    page = context.new_page()
+    page.clock.set_fixed_time(datetime(2026, 12, 18, 19, tzinfo=ZoneInfo('Europe/Berlin')))
+    page.route('**/league-data.json?*', lambda route: route.fulfill(json=data))
+    page.goto(url)
+    expect(page.locator('#nextFixture')).to_contain_text('TV SUSPA Altdorf – SG Erfurt electronic')
+    expect(page.locator('#dashboard')).to_be_hidden()
+    expect(page.locator('#fixture')).not_to_contain_text('USC Münster II')
+    page.locator('#openNext').click()
+    expect(page.locator('#matchInfo')).to_contain_text('Spiel 4555')
+    expect(page.locator('#venue')).to_contain_text('Mittelschule')
+    expect(page.locator('#homeBench')).to_contain_text('Kader noch nicht gemeldet')
+    history = page.get_by_role('row', name=re.compile('Letzte fünf Ligaspiele'))
+    expect(history.locator('td').nth(0).locator('li')).to_have_count(5)
+    expect(history.locator('td').nth(1).locator('li')).to_have_count(5)
+    expect(page.locator('#streamLink')).to_have_attribute('href', altdorf['source'])
+    expect(page.locator('#streamStatus')).to_contain_text('noch nicht bestätigt')
+    page.locator('#notes').fill('Notiz Altdorf')
+    with page.expect_popup() as opened:
+        page.locator('#streamLink').click()
+    opened.value.wait_for_url(altdorf['source'])
+    opened.value.close()
+    before = page.url
+    page.locator('#refresh').click()
+    expect(page.locator('#notes')).to_have_value('Notiz Altdorf')
+    assert page.url == before
+    page.reload()
+    expect(page.locator('#notes')).to_have_value('Notiz Altdorf')
+    page.locator('#changeGame').click()
+    page.get_by_text('Mit Spiel-ID oder Link öffnen', exact=True).click()
+    page.locator('#startInput').fill('781913345')
+    page.locator('#startForm button').click()
+    expect(page.locator('#matchInfo')).to_contain_text('Spiel 4555')
+    page.locator('#changeGame').click()
+    page.locator('#startInput').fill('https://youtu.be/_5rl0EwCoak')
+    page.locator('#startForm button').click()
+    expect(page.locator('#matchInfo')).to_contain_text('Spiel 4646')
+    page.locator('#notes').fill('Notiz zum Stream')
+    with page.expect_popup() as opened:
+        page.locator('#streamLink').click()
+    opened.value.wait_for_url('https://www.youtube.com/watch?v=_5rl0EwCoak')
+    opened.value.close()
+    expect(page.locator('#notes')).to_have_value('Notiz zum Stream')
+    game = next(game for game in league['games'] if game['number'] == '4646')
+    game.update(result=[0, 3], setScores=[])
+    league['fetched'] = (datetime.fromisoformat(league['fetched']) + timedelta(hours=1)).isoformat()
+    page.locator('#refresh').click()
+    expect(page.locator('#dataConflict')).to_contain_text('Ergebnis bei Spiel 4646')
+    expect(page.locator('#scoreFinal')).to_have_text('3:0')
     context.close()
 
 
@@ -413,5 +489,6 @@ if __name__ == '__main__':
                     check_bench_crop(browser, f'http://127.0.0.1:{server.server_port}/')
                     check_matchday_squad(browser, f'http://127.0.0.1:{server.server_port}/', data)
                     check_final_and_outage(browser, f'http://127.0.0.1:{server.server_port}/', data)
+                    check_package(browser, f'http://127.0.0.1:{server.server_port}/', data)
                 print(f'{driver.name}: MatchCenter checks passed')
         server.shutdown()

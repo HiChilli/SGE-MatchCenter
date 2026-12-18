@@ -1,5 +1,5 @@
-const cacheName = 'sge-shell-v32';
-const shell = ['./', './index.html', './style.css', './app.js', './match-data.js', './team-briefing.js'];
+const cacheName = 'sge-shell-v33';
+const shell = ['./', './index.html', './style.css', './app.js', './match-data.js', './team-briefing.js', './sued-fallback.json'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell.map(path => new Request(path, { cache: 'reload' })))));

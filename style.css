@@ -65,6 +65,17 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .benchWindow iframe {
   transform: scale(var(--bench-scale, 1)) translate(-20px, calc(-1 * var(--bench-top, 0px)));
 }
+#fieldSource { margin: 8px 0; font-size: 13px; }
+.savedLineup { flex: 1; min-height: 0; display: grid; align-content: center; gap: 8px; overflow: clip; }
+.savedLineupRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-height: 0; }
+.savedLineupRow > div { background: #e7eef9; border-radius: 6px; padding: 6px; }
+.savedLineupRow h3 { font-size: 13px; margin: 0 0 4px; }
+.savedLineupRow ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 6px; font-size: clamp(11px, 1.15vw, 14px); }
+.savedLineupRow li { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .savedLineup { align-content: start; gap: 4px; }
+  .savedLineupRow > div { padding: 4px; }
+}
 #scoreViewport {
   position: relative;
   overflow: hidden;
@@ -98,3 +109,5 @@ main.fieldOnly .fieldHeading { width: min(100%, 560px); align-self: center; }
 #finalSetRows li { display: grid; grid-template-columns: 1fr 4em; margin: 0; }
 #finalSetRows strong { font-variant-numeric: tabular-nums; }
 #confirmedScore { margin: 0; }
+.streamPanel { display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: baseline; margin: 10px 0 0; }
+.dataWarning { color: #ffe3a3; }

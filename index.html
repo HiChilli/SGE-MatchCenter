@@ -3,40 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Match Center</title>
+  <title>SG Erfurt electronic · Match Center</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <header>
-    <h1>Match Center</h1>
+    <h1>SG Erfurt electronic · Damen 1</h1>
     <time id="todayDate" class="muted" hidden></time>
     <button id="changeGame" hidden>Spiel wechseln</button>
   </header>
   <div id="start" class="start">
     <section>
-      <h2>Begegnung öffnen</h2>
-      <label for="league">Liga</label>
-      <select id="league"><option value="">Ligen werden geladen …</option></select>
-      <label for="fixture">Begegnung</label>
-      <select id="fixture" disabled><option value="">Bitte zuerst eine Liga wählen</option></select>
+      <h2>Nächstes Spiel</h2>
+      <p id="nextFixture" role="status">Spielplan wird geladen …</p>
+      <button id="openNext" type="button" disabled>Vorgeschlagenes Spiel öffnen</button>
+      <label for="fixture">Vergangene SGE-Spiele</label>
+      <select id="fixture" disabled><option value="">Spielplan wird geladen …</option></select>
       <button id="openFixture" disabled>Begegnung öffnen</button>
       <details>
-        <summary>Mit Ticker- oder YouTube-Link öffnen</summary>
+        <summary>Alle Bundesliga-Spiele</summary>
+        <label for="league">Liga</label>
+        <select id="league"><option value="">Liga wählen</option></select>
+        <label for="leagueFixture">Begegnung</label>
+        <select id="leagueFixture" disabled><option value="">Bitte zuerst eine Liga wählen</option></select>
+        <button id="openLeagueFixture" disabled>Bundesliga-Spiel öffnen</button>
+      </details>
+      <details>
+        <summary>Mit Spiel-ID oder Link öffnen</summary>
         <form id="startForm">
-          <label for="startInput">Offizieller Ticker-Link oder YouTube-Stream von Dyn Volleyball</label>
-          <input id="startInput" type="url" required placeholder="https://www.vbl-ticker.de/detail/…" spellcheck="false" autocapitalize="off">
+          <label for="startInput">MatchCenter-Spiel-ID, offizieller Ticker oder zugeordneter YouTube-Link</label>
+          <input id="startInput" type="text" required placeholder="781913345 oder https://…" spellcheck="false" autocapitalize="off">
           <button>Match Center öffnen</button>
         </form>
-        <p id="startError" role="status"></p>
       </details>
+      <p id="startError" role="status"></p>
     </section>
   </div>
   <main id="dashboard" hidden>
     <section class="fieldPanel" aria-label="Spielaufstellung">
       <div class="fieldHeading">
-        <h2>Live-Aufstellung</h2>
-        <button id="fieldOnly" type="button" aria-controls="embeddedTicker" aria-pressed="false" hidden>Vollbild</button>
+        <h2 id="fieldTitle">Live-Aufstellung</h2>
+        <button id="fieldOnly" type="button" aria-controls="tickerViewport savedLineup" aria-pressed="false" hidden>Vollbild</button>
         <a id="fieldTicker" target="_blank" rel="noopener noreferrer" hidden>Offizieller Ticker ↗</a>
       </div>
       <div id="tickerViewport" hidden>
@@ -51,6 +59,7 @@
         </div>
       </div>
       <p id="fieldSource" role="status" hidden></p>
+      <div id="savedLineup" class="savedLineup" hidden></div>
     </section>
     <div class="ticker" tabindex="0" aria-label="Kommentatoren-Briefing">
       <section id="scoreCard" hidden aria-labelledby="scoreHeading">
@@ -62,6 +71,10 @@
         <p id="scoreFinal" hidden></p>
         <ol id="finalSetRows" aria-label="Offizielle Satzstände" hidden></ol>
         <p id="confirmedScore" class="muted"></p>
+        <p id="streamPanel" class="streamPanel" hidden>
+          <a id="streamLink" target="_blank" rel="noopener noreferrer"></a>
+          <span id="streamStatus" class="muted"></span>
+        </p>
       </section>
       <section id="rosterPanel" aria-labelledby="rosterHeading" hidden>
         <div class="rosterHeading">
@@ -86,6 +99,7 @@
         <p id="resultSource" class="muted" hidden></p>
         <p id="venue"></p>
         <p id="dataStatus" class="muted"></p>
+        <p id="dataConflict" class="dataWarning" role="status" hidden></p>
         <div id="compareTable"></div>
         <div id="facts"></div>
         <div id="sources" class="links"></div>
