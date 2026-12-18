@@ -165,7 +165,7 @@ export function teamSchedule(league, game, team) {
   const matches = league.games.filter(item => item.home === team || item.away === team);
   const completed = matches.filter(item => isFinal(item.result));
   return {
-    past: completed.filter(item => item.date && item.date < game.date).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5),
+    past: completed.filter(item => item.date && item.date < game.date).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3),
     next: matches.filter(item => item.date && game.date && item.date > game.date).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 2),
   };
 }

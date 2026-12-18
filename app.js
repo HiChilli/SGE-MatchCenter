@@ -1,5 +1,5 @@
 import { teamBriefing } from './team-briefing.js';
-import { airDistance, applySouthFallback, confirmedHigherAppearances, confirmedStreamId, courtAndBench, defaultTeam, findFixture, matchConfirmation, newestSnapshots, parseMatchLink, teamFixtures, teamSchedule } from './match-data.js';
+import { airDistance, applySouthFallback, confirmedStreamId, courtAndBench, defaultTeam, findFixture, matchConfirmation, newestSnapshots, parseMatchLink, teamFixtures, teamSchedule } from './match-data.js';
 
 const el = id => document.getElementById(id);
 const read = (key, fallback = null) => {
@@ -430,22 +430,27 @@ function renderSavedLineup(teams, lineup, message) {
 }
 
 function renderField(teams = [], game, confirmation = {}) {
-  const { squads, endedAt, lineup, score, reported } = confirmation;
+  const { squads, endedAt, lineup, reported } = confirmation;
   const ticker = el('fieldTicker');
   const tickerId = game?.tickerIds.length === 1 ? game.tickerIds[0] : null;
-  const vblId = selection?.region === 'vbl' ? selection.id : tickerId;
-  tickerAddress = vblId ? `https://www.vbl-ticker.de/detail/${vblId}` : null;
-  const tickerUrl = tickerAddress || selection?.url;
-  ticker.hidden = !tickerUrl;
-  if (tickerUrl) ticker.href = tickerUrl;
-  setTickerCrops(game, confirmation);
-  const latest = Math.max(...[score?.at, lineup?.at, reported?.score?.at]
+  const now = Date.now();
+  const liveChecked = game?.liveStatus === 'SAMS meldete Spielbeginn' ? game.liveChecked : null;
+  const latest = Math.max(...[lineup?.at, reported?.at, reported?.score?.at, liveChecked]
     .map(Date.parse).filter(Number.isFinite));
-  const underway = game?.date && game.date <= localKickoff(Date.now() - 3 * 60_000);
-  const stale = underway && Date.now() - latest > 20 * 60_000;
-  const interrupted = !navigator.onLine || squadUnavailable || (!endedAt && stale);
-  const fieldMessage = interrupted ? 'Live-Aufstellung derzeit unterbrochen oder nicht bestätigt.'
-    : !tickerAddress ? 'Kein offizieller Ticker für diese Partie verfügbar.' : '';
+  const underway = game?.date && game.date <= localKickoff(now - 3 * 60_000);
+  const age = now - latest;
+  const recent = age >= -2 * 60_000 && age <= (underway ? 20 * 60_000 : 6 * 3600_000);
+  // The provider returns its match overview at an unconfirmed detail URL.
+  const canEmbed = tickerId && !endedAt && recent && navigator.onLine && !squadUnavailable;
+  tickerAddress = canEmbed ? `https://www.vbl-ticker.de/detail/${tickerId}` : null;
+  ticker.hidden = !tickerAddress;
+  if (tickerAddress) ticker.href = tickerAddress;
+  else ticker.removeAttribute('href');
+  setTickerCrops(game, confirmation);
+  const fieldMessage = endedAt ? 'Partie beendet.'
+    : !navigator.onLine || squadUnavailable || (underway && !recent)
+      ? 'Live-Aufstellung derzeit unterbrochen oder nicht bestätigt.'
+      : !tickerAddress ? 'Für diese Partie ist noch keine Ticker-Detailansicht bestätigt.' : '';
   showTickerFrames(Boolean(fieldMessage), endedAt);
   fitTicker();
   renderSavedLineup(teams, lineup, fieldMessage);
@@ -575,7 +580,6 @@ function render() {
   el('notesSection').hidden = !found;
   el('streamPanel').hidden = !found;
   notesKey = null;
-  if (selection.url) link('Offizieller Ticker', selection.url);
   if (!found) {
     renderField();
     el('matchTitle').textContent = 'Kommentatoren-Briefing';
@@ -593,8 +597,7 @@ function render() {
   const videoId = confirmedStreamId(game);
   const stream = videoId && findFixture(snapshot, { videoId })?.game === game;
   const streamLink = el('streamLink');
-  const official = game.source || (game.tickerIds.length === 1
-    ? `https://www.vbl-ticker.de/detail/${game.tickerIds[0]}` : null);
+  const official = game.source || league.sources?.[0];
   streamLink.hidden = !stream && !official;
   if (stream || official) streamLink.href = stream ? `https://www.youtube.com/watch?v=${videoId}` : official;
   else streamLink.removeAttribute('href');
@@ -646,14 +649,10 @@ function render() {
   heading.textContent = 'Spielplan und Gesprächsstoff';
   el('facts').append(heading);
   const dossier = ids.map(id => teamBriefing[league.season]?.[id]);
-  const cutoff = [game.date?.slice(0, 10), berlinDay.format(new Date())].filter(Boolean).sort()[0];
   drawTable(teams, [
-    ['Letzte fünf Ligaspiele', ...schedules.map((item, i) => gameLabels(item.past, i, true))],
+    ['Letzte drei Ligaspiele', ...schedules.map((item, i) => gameLabels(item.past, i, true))],
     ['Nächste zwei Begegnungen', ...schedules.map((item, i) => gameLabels(item.next, i, false))],
-    ['MVP-Spitze (zwei höchste Werte)', ...teams.map(team => {
-      if (!team.mvp?.length) return null;
-      return team.mvpChecked ? team.mvp : [...team.mvp, 'Gesicherter Stand · zweiter Wert nicht bestätigt'];
-    })],
+    ['MVP-Spitze', ...teams.map(team => team.mvp?.[0])],
     ['Erster Zweitliga-Aufstieg oder Einstieg', ...teams.map((team, i) => {
       if (dossier[i]?.promotion) return [dossier[i].promotion];
       const earliest = team.history?.at(-1);
@@ -661,27 +660,9 @@ function render() {
         ? [{ label: `Erster Aufstieg offen · Früheste belegte Archivteilnahme: ${earliest.title}`, url: earliest.url }]
         : 'Erster Aufstieg bisher ohne belegtes Jahr';
     })],
-    ['Belegte Einsätze in höheren Ligen', ...teams.map((team, i) => {
-      const confirmed = dossier[i]?.higherLeague?.filter(item => item.date < cutoff) || [];
-      const fromReports = confirmedHigherAppearances(snapshot.leagues, team.careerStations || [], cutoff)
-        .filter(item => !confirmed.some(entry => entry.player === item.player));
-      const entries = [...confirmed, ...fromReports];
-      return entries.length ? entries : 'Im ausgewerteten Material kein früherer höherklassiger VBL-Einsatz belegt';
-    })],
-    ['Höherklassige VBL-Kaderstationen', ...teams.map(team => {
-      if (/^(?:DEKRA )?1\./.test(league.name)) return 'Aktuell in der höchsten VBL-Spielklasse';
-      const entries = (team.careerStations || []).filter(item => item.since < cutoff);
-      const latest = new Map();
-      for (const item of entries) if (!latest.has(item.player)) latest.set(item.player, item);
-      if (!latest.size) return team.careerCoverage ? 'In den ausgewerteten Profilen keine höhere VBL-Kaderstation' : 'VBL-Spielerprofile noch ohne Auswertung';
-      return [...latest.values()].map(item => ({
-        label: `${item.player} · ${item.competition}, ${item.team} (${item.season})`, url: item.url,
-      }));
-    })],
     ['Zweitliga-Abschlussplätze im Archiv', ...teams.map(team => team.history?.length
       ? team.history.map(item => `${item.title} · Platz ${item.rank}`) : null)],
   ], 'facts');
-  if (!selection.url && game.tickerIds.length === 1) link('Offizieller Ticker', `https://www.vbl-ticker.de/detail/${game.tickerIds[0]}`);
   link('VBL-Spielplan', league.sources[0]);
   link('VBL-Tabelle', league.sources[1]);
   link('VBL-Spielplan (CSV)', league.sources[2]);

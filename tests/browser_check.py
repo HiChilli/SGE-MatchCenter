@@ -48,7 +48,7 @@ def check_bench_crop(browser, url):
                   lambda route: route.fulfill(content_type='text/html', body=ticker))
     snapshot = json.loads((ROOT / 'match-squads.json').read_text())
     entry = snapshot['matches'][FREISEN_STUTTGART]
-    entry.update(started=False, finished=False, lineup=None, score=None)
+    entry.update(started=False, finished=False, lineup=None, score=None, checked='2026-12-13T12:55:00Z')
     context.route('**/match-squads.json?*', lambda route: route.fulfill(json=snapshot))
     leagues = json.loads((ROOT / 'league-data.json').read_text())
     game = next(game for game in leagues['leagues']['sued']['games'] if FREISEN_STUTTGART in game['tickerIds'])
@@ -100,10 +100,10 @@ def verify_briefing(page, league, number):
         for index, value in enumerate(values):
             expect(rows.nth(index).locator('td').nth(i)).to_contain_text(str(value) if isinstance(value, int) else value)
         past = sorted((item for item in fixtures if item['result'] and item['date'] < game['date']),
-                      key=lambda item: item['date'], reverse=True)[:5]
+                      key=lambda item: item['date'], reverse=True)[:3]
         future = sorted((item for item in fixtures if item['date'] and item['date'] > game['date']),
                         key=lambda item: item['date'])[:2]
-        for label, items, upcoming in [('Letzte fünf Ligaspiele', past, False),
+        for label, items, upcoming in [('Letzte drei Ligaspiele', past, False),
                                        ('Nächste zwei Begegnungen', future, True)]:
             row = page.locator('#facts tbody tr').filter(has=page.get_by_role('rowheader', name=label, exact=True))
             for j, item in enumerate(items):
@@ -142,7 +142,7 @@ def check(browser, url, snapshot):
         expect(page.locator('#matchInfo')).to_contain_text(f"Spiel {game['number']}")
         expect(page.locator('#compareTable tbody tr')).to_have_count(8)
         expect(page.locator('#facts')).to_contain_text('Erster Zweitliga-Aufstieg oder Einstieg')
-        expect(page.locator('#facts')).to_contain_text('Höherklassige VBL-Kaderstationen')
+        expect(page.locator('#facts')).not_to_contain_text('Höherklassige VBL-Kaderstationen')
         page.locator('#changeGame').click()
     page.locator('#league').select_option('sued')
     groups = page.locator('#leagueFixture optgroup')
@@ -170,7 +170,7 @@ def check(browser, url, snapshot):
         page.locator('#startInput').fill(stream_url)
         page.locator('#startForm button').click()
         expect(page.locator('#matchInfo')).to_contain_text(f'Spiel {number}')
-        expect(page.locator('#fieldTicker')).to_have_attribute('href', re.compile(r'^https://www\.vbl-ticker\.de/detail/'))
+        expect(page.locator('#streamLink')).to_have_attribute('href', re.compile(r'^https://www\.youtube\.com/watch'))
         page.locator('#changeGame').click()
     open_match(page, FREISEN)
     expect(page.locator('#matchTitle')).to_have_text('SG Erfurt electronic – SSC Freisen')
@@ -192,27 +192,21 @@ def check(browser, url, snapshot):
     assert page.locator('#scoreCard').bounding_box()['y'] < roster.bounding_box()['y']
     assert roster.bounding_box()['y'] < page.locator('#matchTitle').bounding_box()['y']
     expect(page.locator('#compareTable [data-trainerteam]')).not_to_contain_text('Scout')
-    iframe = page.locator('#embeddedTicker')
-    expect(iframe).to_be_visible()
-    expect(iframe).to_have_attribute('src', f'https://www.vbl-ticker.de/detail/{FREISEN}')
-    crop = page.locator('#courtWindow')
-    regular_height = crop.bounding_box()['height']
+    expect(page.locator('#tickerViewport')).to_be_hidden()
+    expect(page.locator('#savedLineup')).to_be_visible()
     page.locator('#fieldOnly').click()
     expect(page.locator('#fieldOnly')).to_have_attribute('aria-pressed', 'true')
     expect(page.locator('.ticker')).to_be_hidden()
-    page.wait_for_function(
-        "document.querySelector('#courtWindow').getBoundingClientRect().height > " + str(regular_height)
-    )
-    viewport = page.locator('#tickerViewport').bounding_box()
-    assert crop.bounding_box()['height'] <= viewport['height'] + 1
     page.reload()
     expect(page.locator('#fieldOnly')).to_have_attribute('aria-pressed', 'true')
-    expect(iframe).to_have_attribute('src', f'https://www.vbl-ticker.de/detail/{FREISEN}')
+    expect(page.locator('#savedLineup')).to_be_visible()
     page.locator('#fieldOnly').click()
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4543')
     expect(page.locator('#compareTable tbody tr')).to_have_count(8)
     expect(page.locator('#substitutionNotice, #confirmedSwaps')).to_have_count(0)
     expect(page.locator('#facts')).to_contain_text('MVP-Spitze')
+    expect(page.get_by_role('row', name=re.compile('MVP-Spitze')).locator('li')).to_have_count(0)
+    expect(page.get_by_role('rowheader', name='Belegte Einsätze in höheren Ligen')).to_have_count(0)
     for name in ('Verein', 'Heimbilanz', 'Auswärtsbilanz', 'Siegquote', 'Größte im veröffentlichten Kader'):
         expect(page.get_by_role('rowheader', name=name, exact=True)).to_have_count(0)
     expect(page.locator('#facts')).to_contain_text('Zweitliga-Abschlussplätze')
@@ -231,9 +225,8 @@ def check(browser, url, snapshot):
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4646')
     expect(page.get_by_role('link', name='Dyn-Stream auf YouTube öffnen ↗')).to_have_attribute('href', 'https://www.youtube.com/watch?v=_5rl0EwCoak')
     for text in ['Erster Zweitliga-Aufstieg oder Einstieg', '2026/27 · Erster Aufstieg',
-                 '2023/24 · Erste Zweitligasaison', 'Mia Anna Stauß', 'Zoe Neboh']:
+                 '2023/24 · Erste Zweitligasaison']:
         expect(page.locator('#facts')).to_contain_text(text)
-    expect(page.get_by_role('link', name='Quelle zu Zoe Neboh · 1. Bundesliga Frauen für Allianz MTV Stuttgart · Startaufstellung im dritten Satz am 13.10.2026 gegen TSV Flacht', exact=True)).to_have_attribute('href', 'https://distributor.sams-score.de/scoresheet/pdf/06a1bb81-4f04-434e-836b-ee01b2e39283/2007')
     verify_briefing(page, snapshot['leagues']['sued'], '4646')
     expect(page.locator('#matchTitle')).to_have_text('SG Erfurt electronic – Sparda BSP Stuttgart')
     page.locator('#changeGame').click()
@@ -245,7 +238,6 @@ def check(browser, url, snapshot):
     page.locator('#openLeagueFixture').click()
     page.reload()
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 5140')
-    expect(page.locator('#facts tr').filter(has_text='Belegte Einsätze in höheren Ligen')).to_contain_text('Luk Hansen')
     pro = next(game for game in snapshot['leagues']['pro']['games'] if game['tickerIds'])
     open_match(page, pro['tickerIds'][0])
     expect(page.locator('#matchInfo')).to_contain_text('Sparda 2. Liga Pro')
@@ -422,6 +414,12 @@ def check_package(browser, url, snapshot):
     context = browser.new_context(viewport={'width': 1180, 'height': 820}, has_touch=True, service_workers='block')
     context.route('https://**/*', lambda route: route.abort())
     context.route(altdorf['source'], lambda route: route.fulfill(body='Offizielle Spielseite'))
+    wrong_overview_requests = []
+    unready_ticker = 'https://www.vbl-ticker.de/detail/' + altdorf['tickerIds'][0]
+    def wrong_overview(route):
+        wrong_overview_requests.append(route.request.url)
+        route.fulfill(body='Grizzlys – Juniors Frankfurt')
+    context.route(unready_ticker, wrong_overview)
     context.route('https://routing.openstreetmap.de/**', lambda route: route.fulfill(
         headers={'access-control-allow-origin': '*'},
         json={'code': 'Ok', 'routes': [{'distance': 505000, 'duration': 17100}]}))
@@ -473,13 +471,17 @@ def check_package(browser, url, snapshot):
     page.locator('#changeGame').click()
     page.locator('#openNext').click()
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4555')
+    expect(page.locator('#fieldSource')).to_contain_text('keine Ticker-Detailansicht bestätigt')
+    expect(page.locator('#tickerViewport')).to_be_hidden()
+    expect(page.locator('#scoreViewport')).to_be_hidden()
+    assert not wrong_overview_requests
     expect(page.locator('#venue')).to_contain_text('Mittelschule')
     distance = page.get_by_role('row', name=re.compile('Entfernung zum Spielort'))
     expect(distance.locator('td').last).to_have_text('ca. 505 km (ca. 4 Std. 45 Min.)', timeout=15000)
     expect(page.locator('#homeBench')).to_contain_text('Kader noch nicht gemeldet')
-    history = page.get_by_role('row', name=re.compile('Letzte fünf Ligaspiele'))
-    expect(history.locator('td').nth(0).locator('li')).to_have_count(5)
-    expect(history.locator('td').nth(1).locator('li')).to_have_count(5)
+    history = page.get_by_role('row', name=re.compile('Letzte drei Ligaspiele'))
+    expect(history.locator('td').nth(0).locator('li')).to_have_count(3)
+    expect(history.locator('td').nth(1).locator('li')).to_have_count(3)
     expect(page.locator('#streamLink')).to_have_attribute('href', altdorf['source'])
     expect(page.locator('#streamStatus')).to_contain_text('noch nicht bestätigt')
     page.locator('#notes').fill('Notiz Altdorf')
