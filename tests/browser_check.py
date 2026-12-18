@@ -150,12 +150,15 @@ def check(browser, url, snapshot):
     page.locator('#league').select_option('sued')
     groups = page.locator('#leagueFixture optgroup')
     expect(groups.first).to_be_attached()
-    today = page.evaluate("new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeZone: 'Europe/Berlin' }).format(new Date())")
-    dates = {game['id']: game['date'] for game in snapshot['leagues']['sued']['games']}
+    now = page.evaluate("""new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeStyle: 'short',
+        timeZone: 'Europe/Berlin' }).format(new Date()).replace(' ', 'T')""")
+    games = snapshot['leagues']['sued']['games']
+    dates = {game['id']: game['date'] for game in games}
     expected = [
-        ('Heute', sorted(date for date in dates.values() if date and date[:10] == today)),
-        ('Vergangene Termine', sorted((date for date in dates.values() if date and date[:10] < today), reverse=True)),
-        ('Künftige Termine', sorted(date for date in dates.values() if date and date[:10] > today)),
+        ('Künftige Termine', sorted(game['date'] for game in games
+                                    if game['date'] and not game['result'] and game['date'] >= now)),
+        ('Vergangene Termine', sorted((game['date'] for game in games
+                                     if game['date'] and (game['result'] or game['date'] < now)), reverse=True)),
         ('Termin offen', [None for date in dates.values() if not date]),
     ]
     expected = [(label, values) for label, values in expected if values]
@@ -429,6 +432,19 @@ def check_package(browser, url, snapshot):
     expect(page.locator('#nextFixture')).to_contain_text('TV SUSPA Altdorf – SG Erfurt electronic')
     expect(page.locator('#dashboard')).to_be_hidden()
     expect(page.locator('#fixture')).not_to_contain_text('USC Münster II')
+    expected = sorted((game for game in league['games']
+                       if '781346192' in (game['home'], game['away']) and not game['result']
+                       and game['date'] and game['date'] >= '2026-12-18T19:00'),
+                      key=lambda game: game['date'])
+    expect(page.locator('#upcomingFixture option')).to_have_count(len(expected) + 1)
+    assert page.locator('#upcomingFixture option').evaluate_all(
+        'options => options.slice(1).map(option => option.value)') == [game['id'] for game in expected]
+    assert page.locator('#upcomingFixture').bounding_box()['y'] < page.locator('#fixture').bounding_box()['y']
+    page.locator('#upcomingFixture').select_option(expected[1]['id'])
+    expect(page.locator('#dashboard')).to_be_hidden()
+    page.locator('#openUpcomingFixture').click()
+    expect(page.locator('#matchInfo')).to_contain_text(f"Spiel {expected[1]['number']}")
+    page.locator('#changeGame').click()
     page.locator('#openNext').click()
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4555')
     expect(page.locator('#venue')).to_contain_text('Mittelschule')

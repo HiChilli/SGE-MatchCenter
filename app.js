@@ -85,8 +85,6 @@ function refreshMatchSquads() {
 }
 
 function updateFixtureList() {
-  const select = el('fixture');
-  const previous = select.value;
   const now = new Date();
   const label = el('todayDate');
   label.dateTime = berlinDay.format(now);
@@ -97,18 +95,29 @@ function updateFixtureList() {
   const kickoff = localKickoff(now);
   const name = ({ league, game }) => `${league.teams[game.home].name} – ${league.teams[game.away].name} · ${dateLabel(game.date)}`;
   const byDate = (a, b) => a.game.date.localeCompare(b.game.date);
-  const next = fixtures.filter(({ game }) => !game.result && game.date >= kickoff).sort(byDate)[0];
+  const upcoming = fixtures.filter(({ game }) => !game.result && game.date >= kickoff).sort(byDate);
+  const next = upcoming[0];
   const openNext = el('openNext');
   el('nextFixture').textContent = next ? name(next) : 'Kein nächstes SGE-Spiel im verfügbaren Spielplan.';
   openNext.disabled = !next;
   openNext.onclick = next ? () => open({ fixture: next.game.id }) : null;
 
   const past = fixtures.filter(({ game }) => game.result || game.date < kickoff).sort((a, b) => byDate(b, a));
-  select.replaceChildren(new Option(past.length ? 'Vergangenes Spiel wählen' : 'Keine vergangenen SGE-Spiele verfügbar', ''));
-  for (const item of past) select.append(new Option(name(item), item.game.id));
-  select.disabled = !past.length;
-  select.value = past.some(item => item.game.id === previous) ? previous : '';
-  el('openFixture').disabled = !select.value;
+  for (const [selectId, buttonId, games, placeholder] of [
+    ['upcomingFixture', 'openUpcomingFixture', upcoming, 'Kommendes Spiel'],
+    ['fixture', 'openFixture', past, 'Vergangenes Spiel'],
+  ]) {
+    const select = el(selectId);
+    const previous = select.value;
+    select.replaceChildren(new Option(games.length ? `${placeholder} wählen` : 'Keine Spiele verfügbar', ''));
+    for (const item of games) select.append(new Option(name(item), item.game.id));
+    select.disabled = !games.length;
+    select.value = games.some(item => item.game.id === previous) ? previous : '';
+    const button = el(buttonId);
+    button.disabled = !select.value;
+    select.onchange = () => { button.disabled = !select.value; };
+    button.onclick = () => open({ fixture: select.value });
+  }
 }
 
 function updateLeagueOptions() {
@@ -135,15 +144,13 @@ function updateLeagueFixtureList() {
   const league = snapshot.leagues[el('league').value];
   select.disabled = !league;
   select.replaceChildren(new Option(league ? 'Offizielle Begegnung wählen' : 'Bitte zuerst eine Liga wählen', ''));
-  const now = new Date();
-  const today = berlinDay.format(now);
+  const kickoff = localKickoff(Date.now());
   const fixtures = league?.games || [];
   const byDate = (a, b) => a.date.localeCompare(b.date);
   const groups = [
-    ['Heute', fixtures.filter(game => game.date?.startsWith(today)).sort(byDate)],
-    ['Vergangene Termine', fixtures.filter(game => game.date && game.date.slice(0, 10) < today)
+    ['Künftige Termine', fixtures.filter(game => game.date && !game.result && game.date >= kickoff).sort(byDate)],
+    ['Vergangene Termine', fixtures.filter(game => game.date && (game.result || game.date < kickoff))
       .sort((a, b) => byDate(b, a))],
-    ['Künftige Termine', fixtures.filter(game => game.date && game.date.slice(0, 10) > today).sort(byDate)],
     ['Termin offen', fixtures.filter(game => !game.date)],
   ];
   for (const [label, entries] of groups) {
@@ -747,8 +754,6 @@ el('startForm').onsubmit = event => {
     el('startError').textContent = error.message;
   }
 };
-el('fixture').onchange = () => { el('openFixture').disabled = !el('fixture').value; };
-el('openFixture').onclick = () => open({ fixture: el('fixture').value });
 el('league').onchange = updateLeagueFixtureList;
 el('leagueFixture').onchange = () => { el('openLeagueFixture').disabled = !el('leagueFixture').value; };
 el('openLeagueFixture').onclick = () => open({ fixture: el('leagueFixture').value });
