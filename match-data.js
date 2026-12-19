@@ -114,7 +114,7 @@ export function findFixture(snapshot, selection) {
   const matches = [];
   for (const league of Object.values(snapshot.leagues)) {
     for (const game of league.games) {
-      const matched = selection.videoId ? confirmedStreamId(game) === selection.videoId
+      const matched = selection.videoId ? matchesVideo(game, selection.videoId)
         : selection.id ? selection.region === 'vbl' && game.tickerIds.includes(selection.id)
           : game.id === selection.fixture;
       if (matched) {
@@ -122,7 +122,24 @@ export function findFixture(snapshot, selection) {
       }
     }
   }
-  return matches.length === 1 ? matches[0] : null;
+  return matches.length === 1 && (!selection.videoId || !hasVideoConflict(matches[0].game)) ? matches[0] : null;
+}
+
+function announcedVideoId(game) {
+  const announcement = game.videoAnnouncement;
+  return game.date && announcement?.matchDate === game.date && /^[A-Za-z0-9_-]{11}$/.test(announcement.id || '')
+    ? announcement.id : null;
+}
+
+function matchesVideo(game, id) {
+  return /^[A-Za-z0-9_-]{11}$/.test(id)
+    && (game.youtube?.id === id || announcedVideoId(game) === id);
+}
+
+function hasVideoConflict(game) {
+  const announced = announcedVideoId(game);
+  const confirmed = confirmedStreamId(game);
+  return game.streamConflict || (announced && confirmed && announced !== confirmed);
 }
 
 export function confirmedStreamId(game) {

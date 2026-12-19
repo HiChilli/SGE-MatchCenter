@@ -133,3 +133,40 @@ test('Volley.de fills missing South results and flags discrepancies', () => {
   assert.ok(merged.leagues.sued.conflicts.includes('Ergebnis bei Spiel 4646 laut Volley.de'));
   assert.ok(teamFixtures(snapshot, defaultTeam).some(({ game }) => game.id === '781913345'));
 });
+
+test('announced Altdorf stream resolves from live and watch links', async () => {
+  const { parseMatchLink } = await import('../match-data.js');
+  for (const link of [
+    'https://www.youtube.com/live/SN9ENJ4qyTM?is=qMHW8g_WHfXMnFbf',
+    'https://youtu.be/SN9ENJ4qyTM?si=qMHW8g_WHfXMnFbf',
+    'https://www.youtube.com/watch?v=SN9ENJ4qyTM',
+  ]) {
+    const { game } = findFixture(snapshot, parseMatchLink(link));
+    assert.equal(game.id, '781913345');
+    assert.equal(game.youtube, undefined);
+  }
+});
+
+test('video lookup rejects stale, ambiguous and conflicting mappings', () => {
+  const data = structuredClone(snapshot);
+  const games = data.leagues.sued.games;
+  const game = games.find(item => item.id === '781913345');
+  const videoId = 'SN9ENJ4qyTM';
+  const selection = { videoId };
+  game.videoAnnouncement.matchDate = '2026-12-01T18:00';
+  assert.equal(findFixture(data, selection), null);
+  game.videoAnnouncement.matchDate = game.date;
+  game.youtube = { id: videoId };
+  assert.equal(findFixture(data, selection).game.id, game.id);
+  game.youtube.id = 'abcdefghijk';
+  assert.equal(findFixture(data, selection), null);
+  assert.equal(findFixture(data, { videoId: game.youtube.id }), null);
+  delete game.youtube;
+  const other = games.find(item => item.id !== game.id);
+  other.youtube = { id: videoId };
+  assert.equal(findFixture(data, selection), null);
+  delete other.youtube;
+  other.videoAnnouncement = { id: videoId, matchDate: other.date };
+  assert.equal(findFixture(data, selection), null);
+  assert.equal(findFixture(data, { videoId: '00000000000' }), null);
+});
