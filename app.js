@@ -1,5 +1,5 @@
 import { teamBriefing } from './team-briefing.js';
-import { airDistance, applySouthFallback, confirmedStreamId, courtAndBench, defaultTeam, findFixture, matchConfirmation, newestSnapshots, parseMatchLink, teamFixtures, teamSchedule } from './match-data.js';
+import { airDistance, applySouthFallback, applyStreamData, confirmedStreamId, courtAndBench, defaultTeam, findFixture, matchConfirmation, newestSnapshots, parseMatchLink, teamFixtures, teamSchedule } from './match-data.js';
 
 const el = id => document.getElementById(id);
 const read = (key, fallback = null) => {
@@ -17,7 +17,10 @@ const favoriteTeamKey = 'sge-favorite-team';
 const storedFavorite = read(favoriteTeamKey);
 let favoriteTeam = typeof storedFavorite === 'string' ? storedFavorite : defaultTeam;
 let officialSnapshot = newestSnapshots([read(stored)]);
-let snapshot = officialSnapshot;
+const streamStore = 'sge-stream-data-v1';
+let streamData = read(streamStore);
+let streamUnavailable = false;
+let snapshot = applyStreamData(officialSnapshot, streamData);
 let southFallback;
 let feedUnavailable = false;
 let request;
@@ -43,13 +46,20 @@ function refreshSnapshot() {
   }
   const fallback = southFallback || download('./sued-fallback.json').catch(() => null);
   const feeds = Promise.allSettled(urls.map(url => download(`${url}?ts=${Date.now()}`)));
-  request = Promise.all([feeds, fallback]).then(([results, alternate]) => {
+  const streams = download(`./stream-data.json?ts=${Date.now()}`).catch(() => null);
+  request = Promise.all([feeds, fallback, streams]).then(([results, alternate, freshStreams]) => {
+    streamUnavailable = freshStreams?.version !== 1 || !freshStreams.matches
+      || !Number.isFinite(Date.parse(freshStreams.checked));
+    if (!streamUnavailable && (!streamData || Date.parse(freshStreams.checked) >= Date.parse(streamData.checked))) {
+      streamData = freshStreams;
+      save(streamStore, streamData);
+    }
     southFallback = alternate;
     const incoming = results.map(result => result.value);
     feedUnavailable = !Object.keys(newestSnapshots(incoming).leagues).length;
     officialSnapshot = newestSnapshots([officialSnapshot, read(stored), ...incoming]);
     save(stored, officialSnapshot);
-    snapshot = applySouthFallback(officialSnapshot, southFallback);
+    snapshot = applyStreamData(applySouthFallback(officialSnapshot, southFallback), streamData);
     updateLeagueOptions();
     if (selection) {
       render();
@@ -604,7 +614,7 @@ function render() {
   const videoId = confirmedStreamId(game);
   const stream = videoId && findFixture(snapshot, { videoId })?.game === game;
   const announcement = game.videoAnnouncement;
-  const announced = !stream && announcement?.matchDate === game.date && /^[A-Za-z0-9_-]{11}$/.test(announcement?.id || '');
+  const announced = !stream && announcement?.id && findFixture(snapshot, { videoId: announcement.id })?.game === game;
   const streamLink = el('streamLink');
   const official = game.source || league.sources?.[0];
   streamLink.hidden = !stream && !announced && !official;
@@ -613,12 +623,16 @@ function render() {
   else streamLink.removeAttribute('href');
   streamLink.textContent = stream ? 'Dyn-Stream auf YouTube öffnen ↗'
     : announced ? 'Angekündigten Dyn-Stream öffnen ↗' : 'Offizielle Spielseite öffnen ↗';
-  el('streamStatus').textContent = stream
+  const streamStatus = stream
     ? Number.isFinite(Date.parse(game.youtube.checked))
       ? `Dyn-Zuordnung bestätigt am ${formatter.format(new Date(game.youtube.checked))} Uhr`
       : 'Dyn-Zuordnung aus dem gesicherten Spielplan.'
-    : announced ? `Laut Streamprogramm ab ${announcement.start.slice(11)} Uhr.`
-      : 'Konkreter Dyn-Stream noch nicht bestätigt.';
+    : announced ? `Laut Streamprogramm ab ${announcement.start.slice(11, 16)} Uhr.`
+      : game.streamConflict ? 'Widersprüchliche Stream-Zuordnung.' : 'Konkreter Dyn-Stream noch nicht im Datenstand.';
+  const streamChecked = Date.parse(streamData?.checked);
+  el('streamStatus').textContent = Number.isFinite(streamChecked)
+    ? `${streamStatus} ${streamUnavailable ? 'Gesicherter Programmstand' : 'Letzter erfolgreicher Programmabruf'} vom ${formatter.format(new Date(streamChecked))} Uhr.`
+    : `${streamStatus} Kein gesicherter Programmstand vorhanden.`;
   el('matchTitle').textContent = teams.map(team => team.name).join(' – ');
   el('venue').textContent = game.venue || 'Spielstätte offiziell nicht bestätigt';
   const age = Date.now() - Date.parse(league.fetched);
@@ -732,7 +746,9 @@ async function open(value, fullscreen = false) {
   if (!findFixture(snapshot, value)) await refreshSnapshot();
   const found = findFixture(snapshot, value);
   if (!found) {
-    el('startError').textContent = 'Im verfügbaren VBL-Spielplan ist keine eindeutige Begegnung zugeordnet.';
+    el('startError').textContent = value.videoId
+      ? 'Der YouTube-Stream fehlt im verfügbaren Datenstand oder ist mehrdeutig. Bitte wähle das Spiel aus der Liste.'
+      : 'Im verfügbaren VBL-Spielplan ist keine eindeutige Begegnung zugeordnet.';
     return;
   }
   selection = { fixture: found.game.id };

@@ -2,7 +2,6 @@
 import csv
 import io
 import json
-import os
 import re
 from zipfile import ZipFile
 from concurrent.futures import ThreadPoolExecutor
@@ -16,10 +15,8 @@ from lxml import html
 
 if __package__:
     from .career_history import refresh_careers
-    from .youtube_streams import update_streams
 else:
     from career_history import refresh_careers
-    from youtube_streams import update_streams
 
 ORIGIN = 'https://www.volleyball-bundesliga.de/'
 ROOT = urljoin(ORIGIN, 'cms/home/')
@@ -314,13 +311,8 @@ def collect(division, old, stamp):
             raise ValueError(f'Source lost confirmed result for {game["number"]}')
         if previous.get('report') and not game['report']:
             game['report'] = previous['report']
-        announcement = previous.get('videoAnnouncement')
-        if announcement and announcement.get('matchDate') == game['date']:
-            game['videoAnnouncement'] = announcement
         if game['date'] == previous.get('date') or game['report']:
             game['tickerIds'] = sorted(set(game['tickerIds'] + previous.get('tickerIds', [])))
-            if previous.get('youtube'):
-                game['youtube'] = {key: previous['youtube'][key] for key in ('id', 'checked') if key in previous['youtube']}
             if previous.get('lineup'):
                 game['lineup'] = previous['lineup']
     for team_id, team in teams.items():
@@ -571,13 +563,14 @@ def main():
         except (OSError, ValueError, IndexError, KeyError) as error:
             failures.append(division)
             print(f'{division}: kept previous snapshot: {error}')
-    if set(failures) == set(DIVISIONS) or not set(DIVISIONS) <= leagues.keys():
+    if not set(DIVISIONS) <= leagues.keys() or set(failures) == set(DIVISIONS):
         raise SystemExit(f'Snapshot unchanged, failed sources: {", ".join(failures)}')
     if failures:
         print(f'::warning::Retained older league snapshots: {", ".join(failures)}')
-    add_points(leagues, previous)
-    add_archive(leagues, previous, stamp)
-    refresh_careers(leagues, stamp, tree, ORIGIN)
+    if len(failures) < len(DIVISIONS):
+        add_points(leagues, previous)
+        add_archive(leagues, previous, stamp)
+        refresh_careers(leagues, stamp, tree, ORIGIN)
     if args.ticker_capture:
         apply_ticker(leagues, json.loads(args.ticker_capture.read_text()), stamp)
     elif args.ticker:
@@ -585,11 +578,6 @@ def main():
             apply_ticker(leagues, browser_feed(), stamp)
         except Exception as error:
             print(f'::warning::Official ticker unavailable: {error}')
-    if key := os.getenv('YOUTUBE_API_KEY'):
-        try:
-            print(f'Dyn Volleyball: {update_streams(leagues, key, stamp)} eindeutig zugeordnete Streams')
-        except (OSError, ValueError, KeyError) as error:
-            print(f'::warning::YouTube API unavailable ({type(error).__name__}, HTTP {getattr(error, "code", "unknown")})')
     ids = [uuid for league in leagues.values() for g in league['games'] for uuid in g['tickerIds']]
     if len(ids) != len(set(ids)):
         raise SystemExit('Ambiguous ticker mapping, snapshot unchanged')

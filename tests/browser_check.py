@@ -413,7 +413,7 @@ def check_package(browser, url, snapshot):
     altdorf = next(game for game in league['games'] if game['id'] == '781913345')
     context = browser.new_context(viewport={'width': 1180, 'height': 820}, has_touch=True, service_workers='block')
     context.route('https://**/*', lambda route: route.abort())
-    announced_video = 'https://www.youtube.com/watch?v=' + altdorf['videoAnnouncement']['id']
+    announced_video = 'https://www.youtube.com/watch?v=' + json.loads((ROOT / 'stream-data.json').read_text())['matches'][altdorf['id']]['videoAnnouncement']['id']
     context.route(announced_video, lambda route: route.fulfill(body='Angekündigtes YouTube-Ziel simuliert'))
     wrong_overview_requests = []
     unready_ticker = 'https://www.vbl-ticker.de/detail/' + altdorf['tickerIds'][0]
@@ -523,9 +523,37 @@ def check_package(browser, url, snapshot):
     context.close()
 
 
+def check_stream_data(browser, url):
+    context = browser.new_context(service_workers='block')
+    context.route('https://**/*', lambda route: route.abort())
+    page = context.new_page()
+    page.goto(url)
+    page.get_by_text('Mit Spiel-ID oder Link öffnen', exact=True).click()
+    for link in ('https://www.youtube.com/live/SN9ENJ4qyTM?is=qMHW8g_WHfXMnFbf',
+                 'https://www.youtube.com/watch?v=SN9ENJ4qyTM',
+                 'https://youtu.be/SN9ENJ4qyTM?si=qMHW8g_WHfXMnFbf'):
+        page.locator('#startInput').fill(link)
+        page.locator('#startForm button').click()
+        expect(page.locator('#matchInfo')).to_contain_text('Spiel 4555')
+        expect(page.locator('#streamLink')).to_have_text('Angekündigten Dyn-Stream öffnen ↗')
+        page.locator('#changeGame').click()
+    page.locator('#startInput').fill('https://youtu.be/newStream27')
+    page.locator('#startForm button').click()
+    expect(page.locator('#startError')).to_contain_text('Bitte wähle das Spiel aus der Liste')
+    page.locator('#startInput').fill('781913345')
+    page.locator('#startForm button').click()
+    expect(page.locator('#streamLink')).to_have_attribute('href', 'https://www.youtube.com/watch?v=SN9ENJ4qyTM')
+    page.route('**/stream-data.json?*', lambda route: route.abort())
+    page.reload()
+    expect(page.locator('#streamStatus')).to_contain_text('Gesicherter Programmstand')
+    expect(page.locator('#streamLink')).to_have_attribute('href', 'https://www.youtube.com/watch?v=SN9ENJ4qyTM')
+    context.close()
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--browser', choices=['chromium', 'webkit'], action='append')
+    parser.add_argument('--streams-only', action='store_true')
     args = parser.parse_args()
     data = json.loads((ROOT / 'league-data.json').read_text())
     handler = functools.partial(TestServerHandler, directory=ROOT)
@@ -535,10 +563,15 @@ if __name__ == '__main__':
             for name in args.browser or ['chromium', 'webkit']:
                 driver = getattr(pw, name)
                 with driver.launch() as browser:
+                    if args.streams_only:
+                        check_stream_data(browser, f'http://127.0.0.1:{server.server_port}/')
+                        print(f'{driver.name}: stream checks passed')
+                        continue
                     check(browser, f'http://127.0.0.1:{server.server_port}/', data)
                     check_bench_crop(browser, f'http://127.0.0.1:{server.server_port}/')
                     check_matchday_squad(browser, f'http://127.0.0.1:{server.server_port}/', data)
                     check_final_and_outage(browser, f'http://127.0.0.1:{server.server_port}/', data)
                     check_package(browser, f'http://127.0.0.1:{server.server_port}/', data)
+                    check_stream_data(browser, f'http://127.0.0.1:{server.server_port}/')
                 print(f'{driver.name}: MatchCenter checks passed')
         server.shutdown()

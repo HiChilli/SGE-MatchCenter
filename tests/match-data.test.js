@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { applySouthFallback, defaultTeam, findFixture, matchConfirmation, newestSnapshots, parseTickerLink, teamFixtures, teamSchedule } from '../match-data.js';
+import { applySouthFallback, applyStreamData, defaultTeam, findFixture, matchConfirmation, newestSnapshots, parseTickerLink, teamFixtures, teamSchedule } from '../match-data.js';
 
-const snapshot = JSON.parse(readFileSync(new URL('../league-data.json', import.meta.url)));
+const schedule = JSON.parse(readFileSync(new URL('../league-data.json', import.meta.url)));
+const streams = JSON.parse(readFileSync(new URL('../stream-data.json', import.meta.url)));
+const snapshot = applyStreamData(schedule, streams);
 const url = id => `https://www.vbl-ticker.de/detail/${id}`;
 
 test('official ticker links resolve historical fixtures across divisions', () => {
@@ -169,4 +171,36 @@ test('video lookup rejects stale, ambiguous and conflicting mappings', () => {
   other.videoAnnouncement = { id: videoId, matchDate: other.date };
   assert.equal(findFixture(data, selection), null);
   assert.equal(findFixture(data, { videoId: '00000000000' }), null);
+});
+
+test('all stored video mappings resolve through each YouTube share format', async () => {
+  const { parseMatchLink } = await import('../match-data.js');
+  let checked = 0;
+  for (const league of Object.values(snapshot.leagues)) {
+    for (const game of league.games) {
+      assert.equal(findFixture(snapshot, parseMatchLink(game.id))?.game.id, game.id);
+      for (const id of new Set([game.youtube?.id, game.videoAnnouncement?.id].filter(Boolean))) {
+        for (const link of [
+          `https://youtu.be/${id}?si=share`, `https://www.youtube.com/live/${id}?si=share`,
+          `https://www.youtube.com/watch?v=${id}&t=20`,
+        ]) assert.equal(findFixture(snapshot, parseMatchLink(link))?.game.id, game.id);
+        checked++;
+      }
+    }
+  }
+  assert.ok(checked > 1);
+});
+
+test('a new stream works from data alone and is discarded after rescheduling', () => {
+  const match = '781913345';
+  const videoId = 'newStream27';
+  const record = streams.matches[match];
+  const data = { ...streams, matches: { [match]: { fixture: record.fixture,
+    videoAnnouncement: { ...record.videoAnnouncement, id: videoId } } } };
+  const joined = applyStreamData(schedule, data);
+  assert.equal(findFixture(joined, { videoId }).game.id, match);
+  assert.equal(findFixture(joined, { fixture: match }).game.videoAnnouncement.id, videoId);
+  const moved = structuredClone(schedule);
+  findFixture(moved, { fixture: match }).game.date = '2026-12-20T18:00';
+  assert.equal(findFixture(applyStreamData(moved, data), { videoId }), null);
 });

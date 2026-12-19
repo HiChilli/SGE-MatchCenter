@@ -20,7 +20,9 @@ Links stehen das eingebettete VBL-Spielfeld zwischen den Teamleisten und darunte
 
 Erste Aufstiege sind mit Primärquellen in `team-briefing.js` erfasst. Wenn nur eine Archivteilnahme belegt ist, wird sie entsprechend bezeichnet.
 
-Für die automatische YouTube-Zuordnung kann ein auf die YouTube Data API v3 beschränkter Google-Cloud-Schlüssel als GitHub-Actions-Secret `YOUTUBE_API_KEY` hinterlegt werden. Der Collector gleicht Titel und Sendezeit der öffentlichen Streams von Dyn Volleyball mit den VBL-Spielen ab. Eindeutig zugeordnete Streams sind im Briefing verlinkt.
+`python scripts/youtube_streams.py` erzeugt `stream-data.json` aus dem VBL-Spielplan und dem [öffentlichen Kickscope-Programm](https://kickscope.org/amp?path=%2Flivestreams), das Sendungen mit dem Anbieter „Dyn Volleyball“ ausweist. Kickscope ist eine Drittquelle und stellt hier keine offiziellen VBL-Spiel-IDs bereit. Der Abgleich nutzt deshalb Wettbewerb, beide Mannschaften und Datum in Europe/Berlin mit einem Zeitfenster von höchstens 60 Minuten zum Anpfiff. Der Datensatz enthält Ankündigungen, bestätigte Altzuordnungen und den letzten erfolgreichen Abruf. Bei Abruffehlern bleibt er erhalten. Ein bereits regulär heruntergeladener Programmstand lässt sich mit `--capture DATEI` verarbeiten.
+
+Für automatische Aktualisierungen muss ein autorisierter Lauf das Skript nach der Spielplan-Aktualisierung ausführen und `stream-data.json` gemeinsam mit der Website bereitstellen. Dafür muss die Quelle vom Runner erreichbar sein. Der bestehende Workflow veröffentlicht weiterhin den Spielplan. Die separate Streamdatei wird derzeit lokal erzeugt.
 
 ## Entwicklung
 

@@ -147,6 +147,20 @@ export function confirmedStreamId(game) {
   return !game.streamConflict && /^[A-Za-z0-9_-]{11}$/.test(id || '') ? id : null;
 }
 
+export function applyStreamData(snapshot, streamData) {
+  const leagues = Object.fromEntries(Object.entries(snapshot.leagues).map(([division, league]) => [
+    division, { ...league, games: league.games.map(game => {
+      const { youtube, videoAnnouncement, streamConflict, ...fixture } = game;
+      const record = streamData?.matches?.[game.id];
+      const identity = { division, season: league.season, home: game.home, away: game.away, date: game.date };
+      if (!record?.fixture || Object.keys(identity).some(key => identity[key] !== record.fixture[key])) return fixture;
+      return { ...fixture, youtube: record.youtube, videoAnnouncement: record.videoAnnouncement,
+        streamConflict: record.streamConflict };
+    }) },
+  ]));
+  return { ...snapshot, leagues };
+}
+
 export function applySouthFallback(snapshot, fallback) {
   const league = snapshot.leagues.sued;
   if (!league || league.season !== fallback?.season || !stamp(fallback.asOf)) return snapshot;
