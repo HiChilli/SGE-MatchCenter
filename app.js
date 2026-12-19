@@ -71,18 +71,15 @@ function refreshSnapshot() {
 
 let squadEntries = {};
 let squadRequest;
-let squadUnavailable = false;
 
 function refreshMatchSquads() {
-  const match = selection && findFixture(snapshot, selection)?.game;
-  if (squadRequest || match?.tickerIds.length !== 1) return;
+  if (squadRequest) return;
   const paths = ['./match-squads.json'];
   if (location.origin === 'https://hichilli.github.io') {
     paths.push('https://raw.githubusercontent.com/HiChilli/SGE-MatchCenter/main/match-squads.json');
   }
   const query = `?ts=${Date.now()}`;
   squadRequest = Promise.allSettled(paths.map(path => download(path + query))).then(results => {
-    squadUnavailable = results.every(result => !result.value?.matches);
     for (const result of results) {
       for (const [id, entry] of Object.entries(result.value?.matches || {})) {
         const previous = squadEntries[id];
@@ -93,6 +90,7 @@ function refreshMatchSquads() {
     }
     const active = selection && findFixture(snapshot, selection);
     if (active) renderFixtureField(active.league, active.game);
+    else updateFixtureList();
   }).catch(() => {}).finally(() => { squadRequest = null; });
 }
 
@@ -117,10 +115,31 @@ function updateFixtureList() {
 
   const team = el('favoriteTeam').value;
   const fixtures = teamFixtures(snapshot, team).filter(({ game }) => game.date);
-  const kickoff = localKickoff(now);
+  const day = berlinDay.format(now);
   const name = ({ league, game }) => `${league.teams[game.home].name} – ${league.teams[game.away].name} · ${dateLabel(game.date)}`;
   const byDate = (a, b) => a.game.date.localeCompare(b.game.date);
-  const upcoming = fixtures.filter(({ game }) => !game.result && game.date >= kickoff).sort(byDate);
+  const today = fixtures.filter(({ game, league }) => {
+    if (game.date.slice(0, 10) === day) return true;
+    if (game.date.slice(0, 10) > day) return false;
+    const entry = game.tickerIds.length === 1 ? squadEntries[game.tickerIds[0]] : null;
+    const state = matchConfirmation(game, league.fetched, entry, read(`sge-confirmed-v1-${game.id}`));
+    return !state.endedAt && tickerLiveConfirmed(game, state, now.getTime());
+  }).sort(byDate);
+  const todayIds = new Set(today.map(({ game }) => game.id));
+  const todaySection = el('todayFixtures');
+  todaySection.hidden = !today.length;
+  const todayLinks = el('todayFixtureLinks');
+  const focused = todayLinks.contains(document.activeElement) ? document.activeElement.dataset.fixture : null;
+  todayLinks.replaceChildren(...today.map(item => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.fixture = item.game.id;
+    button.textContent = name(item);
+    button.onclick = () => open({ fixture: item.game.id });
+    return button;
+  }));
+  if (focused) [...todayLinks.children].find(button => button.dataset.fixture === focused)?.focus();
+  const upcoming = fixtures.filter(({ game }) => !game.result && game.date.slice(0, 10) > day).sort(byDate);
   const next = upcoming[0];
   const openNext = el('openNext');
   el('nextFixture').textContent = next ? name(next)
@@ -129,7 +148,7 @@ function updateFixtureList() {
   openNext.disabled = !next;
   openNext.onclick = next ? () => open({ fixture: next.game.id }) : null;
 
-  const past = fixtures.filter(({ game }) => game.result || game.date < kickoff).sort((a, b) => byDate(b, a));
+  const past = fixtures.filter(({ game }) => !todayIds.has(game.id) && (game.result || game.date.slice(0, 10) < day)).sort((a, b) => byDate(b, a));
   for (const [selectId, buttonId, games, placeholder] of [
     ['upcomingFixture', 'openUpcomingFixture', upcoming, 'Kommendes Spiel'],
     ['fixture', 'openFixture', past, 'Vergangenes Spiel'],
@@ -304,38 +323,23 @@ const localKickoff = time => berlinTime.format(new Date(time)).replace(' ', 'T')
 
 const tickerViewport = el('tickerViewport');
 const tickerFrame = el('embeddedTicker');
-const tickerBenches = el('tickerBenches');
-const benchFrames = [el('homeBenchTicker'), el('awayBenchTicker')];
 const scoreViewport = el('scoreViewport');
 const scoreFrame = el('scoreTicker');
 const courtWidth = 380;
-const courtWithTeamBars = 562;
-const benchRowHeight = 93;
-const setRowHeight = 28;
-let courtCrop = { top: 350, height: 1404 };
-let benchCrops = [];
+// Enclose the official ticker's field and both benches in one continuous crop.
+// The header can grow through five set rows while the iframe updates independently.
+const courtTop = 350;
+const courtHeight = 1404;
+let failedTickerAddress;
 
 function fitTicker() {
   const { clientWidth: width, clientHeight: height } = tickerViewport;
   if (!width || !height) return;
-  const maxBenchHeight = Math.max(0, ...benchCrops.map(bench => bench.height));
-  const benchSlotHeight = maxBenchHeight ? Math.max(2 * benchRowHeight, maxBenchHeight) : 0;
-  const benchScale = benchSlotHeight ? Math.min(Math.max(0, width - 8) / 2 / courtWidth, height * 0.30 / benchSlotHeight, 1) : 0;
-  const benchHeight = benchSlotHeight * benchScale;
-  const availableHeight = height - (benchHeight ? benchHeight + 8 : 0);
-  const scale = Math.min(width / courtWidth, availableHeight / courtCrop.height);
+  const scale = Math.min(width / courtWidth, height / courtHeight);
   tickerViewport.style.setProperty('--ticker-scale', scale);
-  tickerViewport.style.setProperty('--court-top', `${courtCrop.top}px`);
+  tickerViewport.style.setProperty('--court-top', `${courtTop}px`);
   tickerViewport.style.setProperty('--crop-width', `${courtWidth * scale}px`);
-  tickerViewport.style.setProperty('--crop-height', `${courtCrop.height * scale}px`);
-  tickerViewport.style.setProperty('--bench-scale', benchScale);
-  tickerBenches.style.height = `${benchHeight}px`;
-  for (const [i, bench] of benchCrops.entries()) {
-    const window = benchFrames[i].parentElement;
-    window.style.setProperty('--bench-top', `${bench.top}px`);
-    window.style.width = `${courtWidth * benchScale}px`;
-    window.style.height = `${bench.height * benchScale}px`;
-  }
+  tickerViewport.style.setProperty('--crop-height', `${courtHeight * scale}px`);
 }
 
 const fitViews = new ResizeObserver(() => {
@@ -347,48 +351,25 @@ const fitViews = new ResizeObserver(() => {
 fitViews.observe(tickerViewport);
 fitViews.observe(scoreViewport);
 
-function showTickerFrames(hideLive, finished) {
-  tickerViewport.hidden = !tickerAddress || hideLive;
-  tickerBenches.hidden = tickerViewport.hidden || !benchCrops.length;
-  scoreViewport.hidden = tickerViewport.hidden || Boolean(finished);
-  for (const [frame, visible] of [
-    [tickerFrame, !tickerViewport.hidden], [scoreFrame, !scoreViewport.hidden],
-    ...benchFrames.map((frame, i) => [frame, !tickerBenches.hidden && Boolean(benchCrops[i]?.height)]),
-  ]) {
-    if (!visible || !tickerAddress) frame.removeAttribute('src');
+function showTickerFrames(finished, detailConfirmed = false) {
+  const available = tickerAddress && detailConfirmed && !finished
+    && navigator.onLine && tickerAddress !== failedTickerAddress;
+  tickerViewport.hidden = !available;
+  scoreViewport.hidden = !available;
+  for (const [frame, visible] of [[tickerFrame, !tickerViewport.hidden], [scoreFrame, !scoreViewport.hidden]]) {
+    if (!visible) frame.removeAttribute('src');
     else if (frame.getAttribute('src') !== tickerAddress) frame.src = tickerAddress;
   }
 }
 
-function setTickerCrops(game, { lineup, reported, score, endedAt }) {
-  const beforeKickoff = !endedAt && !score && !reported?.started
-    && game?.date && localKickoff(Date.now()) < game.date;
-  scoreViewport.style.setProperty('--score-height', beforeKickoff ? 248 : 370);
-  // The original desktop ticker places the first bank 30px below its header.
-  // A started match has one extra 28px header row for each set shown.
-  const setCount = score?.rows?.length || score?.setNumber || lineup?.setNumber || game?.setScores?.length;
-  const benchSizes = beforeKickoff
-    ? reported?.teams?.map(team => team.players?.length)
-    : lineup?.teams?.map(team => team.bench?.length);
-  const known = benchSizes?.length === 2 && benchSizes.every(Number.isInteger)
-    && (beforeKickoff || (Number.isInteger(setCount) && setCount >= 1 && setCount <= 5 && (endedAt || score?.setNumber === lineup?.setNumber)));
-  if (!known) {
-    courtCrop = { top: 350, height: 1404 };
-    benchCrops = [];
-    return;
-  }
-  // The live header is 18px taller than the finished header at the same set count.
-  const live = !beforeKickoff && !endedAt;
-  const homeTop = beforeKickoff ? 363 : (live ? 422 : 404) + setCount * setRowHeight;
-  const [homeHeight, awayHeight] = benchSizes.map(size => Math.ceil(size / 6) * benchRowHeight);
-  const courtTop = homeTop + homeHeight + 21;
-  // The original frame can add its next set row before our score snapshot catches up.
-  const liveSetSpace = live && setCount < 5 ? setRowHeight : 0;
-  courtCrop = { top: courtTop, height: courtWithTeamBars + liveSetSpace };
-  benchCrops = [
-    { top: homeTop, height: homeHeight ? homeHeight + liveSetSpace : 0 },
-    { top: courtTop + courtWithTeamBars + 21, height: awayHeight ? awayHeight + liveSetSpace : 0 },
-  ];
+function tickerLiveConfirmed(game, { reported, score, endedAt }, now = Date.now()) {
+  if (endedAt || score?.finished) return false;
+  const signals = [reported?.started ? reported.at : null, score?.at,
+    game?.liveStatus === 'SAMS meldete Spielbeginn' ? game.liveChecked : null];
+  return signals.some(at => {
+    const age = now - Date.parse(at);
+    return age >= 0 && age < 20 * 60_000;
+  });
 }
 
 function updateFieldMode() {
@@ -407,63 +388,73 @@ function renderSavedLineup(teams, lineup, message) {
   container.replaceChildren();
   const squads = lineup?.teams?.map(courtAndBench);
   const confirmed = squads?.length === 2 && squads.every(Boolean);
-  container.hidden = !message || !confirmed;
+  container.hidden = !message;
   el('fieldTitle').textContent = !message ? 'Live-Aufstellung' : confirmed ? 'Gespeicherte Aufstellung' : 'Spielaufstellung';
   status.hidden = !message;
   status.textContent = message ? confirmed
     ? `${message} Letzte bestätigte Aufstellung vom ${formatter.format(new Date(lineup.at))} Uhr · VBL-Ticker / SAMS Score.`
     : `${message} Für diese Partie liegt keine bestätigte Aufstellung vor.` : '';
   if (container.hidden) return;
-  for (const [area, label] of [['court', 'Auf dem Feld'], ['bench', 'Bank']]) {
-    const row = document.createElement('div');
-    row.className = 'savedLineupRow';
-    for (const [side, squad] of squads.entries()) {
+  const field = document.createElement('div');
+  field.className = 'savedCourt';
+  const benches = document.createElement('div');
+  benches.className = 'savedBenches';
+  for (const [side, squad] of (confirmed ? squads : [null, null]).entries()) {
+    const team = teams[side]?.name || (side ? 'Gast' : 'Heim');
+    for (const [area, target] of [['court', field], ['bench', benches]]) {
       const group = document.createElement('div');
-      const heading = document.createElement('h3');
-      heading.textContent = `${teams[side]?.name || (side ? 'Gast' : 'Heim')} · ${label}`;
-      const players = document.createElement('ul');
-      for (const player of squad[area]) {
-        const item = document.createElement('li');
-        item.textContent = [player.number, player.name].filter(value => value != null && value !== '').join(' ');
-        players.append(item);
+      group.className = area === 'court' ? 'savedHalf' : 'savedBench';
+      group.setAttribute('aria-label', area === 'court' ? team : `Bank ${team}`);
+      const heading = document.createElement('strong');
+      heading.textContent = team;
+      group.append(heading);
+      const positions = document.createElement('div');
+      positions.className = 'savedPlayers';
+      const order = !squad ? [] : area === 'bench' ? squad.bench
+        : (side ? [3, 2, 1, 4, 5, 0] : [0, 5, 4, 1, 2, 3]).map(i => squad.court[i]);
+      for (const player of order) {
+        const card = document.createElement('span');
+        card.textContent = [player.number, player.name].filter(value => value != null && value !== '').join(' ');
+        positions.append(card);
       }
-      if (!squad[area].length) {
-        const empty = document.createElement('li');
-        empty.textContent = 'Bank leer';
-        players.append(empty);
-      }
-      group.append(heading, players);
-      row.append(group);
+      if (!order.length) positions.textContent = squad ? 'Bank leer' : 'Nicht bestätigt';
+      group.append(positions);
+      target.append(group);
     }
-    container.append(row);
   }
+  container.append(field, benches);
 }
 
 function renderField(teams = [], game, confirmation = {}) {
-  const { squads, endedAt, lineup, reported } = confirmation;
+  const { squads, endedAt, lineup, reported, score } = confirmation;
   const ticker = el('fieldTicker');
   const tickerId = game?.tickerIds.length === 1 ? game.tickerIds[0] : null;
-  const now = Date.now();
-  const liveChecked = game?.liveStatus === 'SAMS meldete Spielbeginn' ? game.liveChecked : null;
-  const latest = Math.max(...[lineup?.at, reported?.at, reported?.score?.at, liveChecked]
-    .map(Date.parse).filter(Number.isFinite));
-  const underway = game?.date && game.date <= localKickoff(now - 3 * 60_000);
-  const age = now - latest;
-  const recent = age >= -2 * 60_000 && age <= (underway ? 20 * 60_000 : 6 * 3600_000);
-  // The provider returns its match overview at an unconfirmed detail URL.
-  const canEmbed = tickerId && !endedAt && recent && navigator.onLine && !squadUnavailable;
-  tickerAddress = canEmbed ? `https://www.vbl-ticker.de/detail/${tickerId}` : null;
+  tickerAddress = tickerId ? `https://www.vbl-ticker.de/detail/${tickerId}` : null;
   ticker.hidden = !tickerAddress;
   if (tickerAddress) ticker.href = tickerAddress;
   else ticker.removeAttribute('href');
-  setTickerCrops(game, confirmation);
-  const fieldMessage = endedAt ? 'Partie beendet.'
-    : !navigator.onLine || squadUnavailable || (underway && !recent)
-      ? 'Live-Aufstellung derzeit unterbrochen oder nicht bestätigt.'
-      : !tickerAddress ? 'Für diese Partie ist noch keine Ticker-Detailansicht bestätigt.' : '';
-  showTickerFrames(Boolean(fieldMessage), endedAt);
+  // A mapped UUID alone can still return the provider's overview before it opens the detail page.
+  const detailConfirmed = Boolean(reported || lineup || score
+    || (game?.liveStatus === 'SAMS meldete Spielbeginn' && Number.isFinite(Date.parse(game.liveChecked))));
+  showTickerFrames(endedAt, detailConfirmed);
   fitTicker();
-  renderSavedLineup(teams, lineup, fieldMessage);
+  el('tickerFallback').hidden = tickerViewport.hidden;
+  const live = tickerLiveConfirmed(game, confirmation);
+  const latest = [lineup?.at, score?.at, reported?.at, game?.liveChecked]
+    .filter(at => Number.isFinite(Date.parse(at))).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+  const status = endedAt ? 'Partie beendet.' : live ? '' : 'Nicht live bestätigt.';
+  if (tickerViewport.hidden) {
+    const message = endedAt ? 'Partie beendet.' : !tickerAddress || !detailConfirmed
+      ? 'Für diese Partie ist keine Ticker-Detailansicht bestätigt.'
+      : 'Ticker derzeit nicht verfügbar. Nicht live bestätigt.';
+    renderSavedLineup(teams, lineup, message);
+  } else {
+    renderSavedLineup(teams);
+    el('fieldTitle').textContent = 'Aufstellung im VBL-Ticker';
+    el('fieldSource').hidden = !status;
+    el('fieldSource').textContent = status && latest
+      ? `${status} Letzter bestätigter Stand: ${formatter.format(new Date(latest))} Uhr.` : status;
+  }
   el('scoreCard').hidden = !game && !tickerAddress;
   if (!game) {
     el('scoreHeading').textContent = 'Offizieller Spielstand';
@@ -518,17 +509,14 @@ function scoreText(score) {
 }
 
 function showScoreState(game, league, teams, { final, endedAt, reported, score }) {
-  const startedAt = reported?.started ? reported.at
-    : game.liveStatus === 'SAMS meldete Spielbeginn' ? game.liveChecked : null;
-  const age = Date.now() - Date.parse(startedAt);
-  const started = Number.isFinite(age) && age >= 0 && age < 20 * 60 * 1000;
+  const started = tickerLiveConfirmed(game, { reported, score, endedAt });
   const tickerVisible = !scoreViewport.hidden;
   const scheduled = !endedAt && !score && !reported?.started
     && game.date && game.date >= localKickoff(Date.now());
   el('scoreHeading').textContent = endedAt ? 'Spielstand beendet'
     : tickerVisible && started ? 'Spielstand live'
       : scheduled ? 'Spielbeginn'
-      : score ? 'Spielstand zuletzt bestätigt' : 'Spielstand noch nicht bestätigt';
+      : 'Nicht live bestätigt';
   const display = el('scoreFinal');
   const fixture = el('scoreFixture');
   const meta = el('scoreFixtureMeta');
@@ -547,7 +535,7 @@ function showScoreState(game, league, teams, { final, endedAt, reported, score }
       : 'Für diese Begegnung wurden noch keine bestätigten Satzstände geladen.';
   const rows = el('finalSetRows');
   rows.replaceChildren();
-  rows.hidden = !(endedAt && score?.finished && score.rows?.length);
+  rows.hidden = tickerVisible || !score?.rows?.length || Boolean(endedAt && !score.finished);
   if (!rows.hidden) {
     for (const [i, points] of score.rows.entries()) {
       const row = document.createElement('li');
@@ -787,13 +775,28 @@ function repaintField() {
 }
 
 window.addEventListener('offline', repaintField);
-window.addEventListener('online', repaintField);
+window.addEventListener('online', () => {
+  failedTickerAddress = null;
+  repaintField();
+});
+el('tickerFallback').onclick = () => {
+  failedTickerAddress = tickerAddress;
+  repaintField();
+};
+for (const frame of [tickerFrame, scoreFrame]) {
+  frame.addEventListener('error', () => {
+    if (!tickerAddress || frame.getAttribute('src') !== tickerAddress) return;
+    failedTickerAddress = tickerAddress;
+    repaintField();
+  });
+}
 el('fieldOnly').onclick = toggleFieldOnly;
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && fieldOnly) toggleFieldOnly();
 });
 el('changeGame').onclick = () => {
   tickerAddress = null;
+  failedTickerAddress = null;
   fieldOnly = false;
   showTickerFrames();
   updateFieldMode();
@@ -813,6 +816,8 @@ el('notes').oninput = () => {
   el('notesStatus').textContent = save(notesKey, el('notes').value) ? 'Lokal gespeichert.' : 'Lokale Speicherung ist in diesem Browser nicht verfügbar.';
 };
 el('refresh').onclick = () => {
+  failedTickerAddress = null;
+  repaintField();
   refreshMatchSquads();
   refreshSnapshot();
 };
@@ -830,10 +835,15 @@ updateLeagueOptions();
 restoreMatch();
 setInterval(refreshSnapshot, 5 * 60 * 1000);
 document.addEventListener('visibilitychange', () => {
-  if (selection && !document.hidden) {
-    refreshMatchSquads();
-    refreshSnapshot();
-  }
+  if (document.hidden) return;
+  if (!selection) updateFixtureList();
+  refreshMatchSquads();
+  refreshSnapshot();
 });
-setInterval(() => { if (selection && !document.hidden) refreshMatchSquads(); }, 60000);
+refreshMatchSquads();
+setInterval(() => {
+  if (document.hidden) return;
+  if (!selection) updateFixtureList();
+  refreshMatchSquads();
+}, 60_000);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});

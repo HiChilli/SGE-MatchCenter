@@ -42,54 +42,48 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .formLoss { color: #ffb6b6; }
 .fieldHeading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
 .fieldHeading a { color: #174b81; font-size: 12px; }
-.fieldPanel, #tickerViewport, #courtStage, #courtWindow, .benchWindow {
+.fieldPanel, #tickerViewport, #courtStage, #courtWindow {
   overflow: hidden;
   overflow: clip;
 }
 #tickerViewport { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; }
 #courtStage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; flex: 1; min-height: 0; }
 #courtWindow { position: relative; width: var(--crop-width, 0px); height: var(--crop-height, 0px); }
-#tickerBenches { display: flex; justify-content: center; align-items: flex-start; gap: 8px; flex: none; }
-.benchWindow { position: relative; }
-#embeddedTicker, .benchWindow iframe, #scoreTicker {
+#embeddedTicker, #scoreTicker {
   position: absolute;
   inset: 0 auto auto 0;
   border: 0;
   transform-origin: top left;
   pointer-events: none;
 }
-#embeddedTicker, .benchWindow iframe {
+#embeddedTicker {
   width: 1250px;
   height: 1800px;
-}
-#embeddedTicker {
   transform: scale(var(--ticker-scale, 1)) translate(-20px, calc(-1 * var(--court-top, 418px)));
 }
-.benchWindow iframe {
-  transform: scale(var(--bench-scale, 1)) translate(-20px, calc(-1 * var(--bench-top, 0px)));
-}
 #fieldSource { margin: 8px 0; font-size: 13px; }
-.savedLineup { flex: 1; min-height: 0; display: grid; align-content: center; gap: 8px; overflow: clip; }
-.savedLineupRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-height: 0; }
-.savedLineupRow > div { background: #e7eef9; border-radius: 6px; padding: 6px; }
-.savedLineupRow h3 { font-size: 13px; margin: 0 0 4px; }
-.savedLineupRow ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 6px; font-size: clamp(11px, 1.15vw, 14px); }
-.savedLineupRow li { overflow-wrap: anywhere; }
-@media (max-width: 600px) {
-  .savedLineup { align-content: start; gap: 4px; }
-  .savedLineupRow > div { padding: 4px; }
-}
+.savedLineup { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; overflow: clip; }
+.savedCourt { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); width: min(100%, 390px); justify-self: center; background: #dce4ef; border: 2px solid #8eabc0; }
+.savedHalf { display: grid; grid-template-rows: auto minmax(0, 1fr); text-align: center; min-height: 0; }
+.savedHalf + .savedHalf { border-top: 2px solid white; }
+.savedHalf strong, .savedBench strong { display: block; padding: 3px; background: #b6ccdc; font-size: 12px; }
+.savedPlayers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; align-items: center; padding: 4px; font-size: clamp(10px, 1.1vw, 14px); }
+.savedPlayers:empty { display: block; }
+.savedPlayers span { overflow-wrap: anywhere; }
+.savedBenches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; text-align: center; }
+.savedBench { background: #e7eef9; }
+.savedBench .savedPlayers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #scoreViewport {
   position: relative;
   overflow: hidden;
   width: 100%;
-  aspect-ratio: 550 / var(--score-height, 370);
+  aspect-ratio: 550 / 370;
   margin: 0 0 8px;
   border-radius: 12px;
   background: #163b68;
 }
 #scoreTicker { width: 550px; height: 480px; transform: scale(var(--score-scale, 1)); }
-#fieldOnly { background: #e7eef9; color: #163451; border-color: #9eb4cf; font-size: 13px; min-height: 44px; margin: 0; }
+#fieldOnly, #tickerFallback { background: #e7eef9; color: #163451; border-color: #9eb4cf; font-size: 13px; min-height: 44px; margin: 0; }
 main.fieldOnly { position: fixed; inset: 0; z-index: 3; grid-template: minmax(0, 1fr) / minmax(0, 1fr); background: white; }
 main.fieldOnly .ticker { display: none; }
 main.fieldOnly .fieldPanel { border: 0; padding: 4px; }
