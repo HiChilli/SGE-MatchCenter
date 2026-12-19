@@ -9,7 +9,7 @@
 </head>
 <body>
   <header>
-    <small id="siteVersion">Version 43</small>
+    <small id="siteVersion">Version 44</small>
     <h1>VBL Match Center</h1>
     <time id="todayDate" class="muted" hidden></time>
     <button id="changeGame" hidden>Spiel wechseln</button>
@@ -65,6 +65,10 @@
           <div id="courtWindow">
             <iframe id="embeddedTicker" title="Offizielles VBL-Spielfeld" scrolling="no" tabindex="-1" inert></iframe>
           </div>
+        </div>
+        <div id="tickerBenches" hidden>
+          <div class="benchWindow" id="homeBenchWindow"><iframe id="homeBenchTicker" title="Offizielle Heimbank" scrolling="no" tabindex="-1" inert></iframe></div>
+          <div class="benchWindow" id="awayBenchWindow"><iframe id="awayBenchTicker" title="Offizielle Gastbank" scrolling="no" tabindex="-1" inert></iframe></div>
         </div>
       </div>
       <p id="fieldSource" role="status" hidden></p>

@@ -45,67 +45,96 @@ def check_bench_crop(browser, url):
     uuid = game['tickerIds'][0]
     game.update(result=None, lineup=None, setScores=[], liveStatus=None)
     now = datetime(2026, 12, 19, 19, tzinfo=ZoneInfo('Europe/Berlin'))
-    team = dict(court=[dict(number=i, name=f'Spielerin {i}') for i in range(1, 7)],
-                bench=[dict(number=i, name=f'Spielerin {i}') for i in range(7, 15)])
-    # Official ticker geometry in two header states, with a row change within the iframe.
-    ticker = """<style>body{margin:0}.part{position:absolute;left:37px;width:345px}</style>
-        <div id="home" class="part" style="top:450px;height:186px">Heim</div>
-        <div id="court" class="part" style="top:657px;height:562px">Feld</div>
-        <div id="away" class="part" style="top:1240px;height:186px">Gast</div>
+    for width, height in [(1440, 900), (1180, 820), (390, 844)]:
+        for home_count, away_count in [(6, 6), (8, 6), (8, 8)]:
+            check_crop_case(browser, url, data, game, now, width, height, home_count, away_count)
+
+
+def check_crop_case(browser, url, data, game, now, width, height, home_count, away_count):
+    uuid = game['tickerIds'][0]
+    home_height, away_height = [93 * ((count + 5) // 6) for count in (home_count, away_count)]
+    court_top = 432 + home_height + 21
+    def players(count, start):
+        return [dict(number=i, name=f'Spielerin {i}') for i in range(start, start + count)]
+    checked = (now - timedelta(minutes=1)).isoformat()
+    entry = dict(gameId=game['id'], checked=checked, started=True, finished=False,
+                 lineup=dict(at=checked, teams=[dict(court=players(6, 1), bench=players(count, 7))
+                                                for count in (home_count, away_count)], finished=False),
+                 score=dict(at=checked, sets=[1, 0], points=[24, 20], setNumber=1, setScores=[[24, 20]]))
+    # Recreate the official field and bench bounds, including individual seats.
+    def bench(id, top, count):
+        seats = ''.join(f'<span style="left:{i % 6 * 58}px;top:{i // 6 * 93}px">{i + 1}</span>'
+                        for i in range(count))
+        return f'<div id="{id}" class="part" style="top:{top}px">{seats}</div>'
+    ticker = f"""<style>body{{margin:0}}.part{{position:absolute;left:36px;width:345px}}
+        .part span{{position:absolute;width:55px;height:93px}}
+        #court{{height:562px;box-shadow:inset 0 0 0 2px black}}</style>
+        {bench('home', 432, home_count)}
+        <div id="court" class="part" style="top:{court_top}px"></div>
+        {bench('away', court_top + 562, away_count)}
         <div id="score" style="position:absolute;top:265px">24:20 · Satz 1</div>
-        <script>window.nextSet = () => {
-          for (const part of document.querySelectorAll('.part')) {
-            part.style.top = (parseInt(part.style.top, 10) + 112) + 'px';
-          }
-          document.querySelector('#score').textContent = '0:0 · Satz 5';
-        };</script>"""
-    for width, height in [(1440, 900), (1180, 820)]:
-        context = browser.new_context(viewport={'width': width, 'height': height}, service_workers='block')
-        context.route('https://**/*', lambda route: route.abort())
-        context.route(f'https://www.vbl-ticker.de/detail/{uuid}',
-                      lambda route: route.fulfill(content_type='text/html', body=ticker))
-        context.route('**/league-data.json?*', lambda route: route.fulfill(json=data))
-        context.route('**/sued-fallback.json', lambda route: route.abort())
-        checked = (now - timedelta(minutes=1)).isoformat()
-        entry = dict(gameId=game['id'], checked=checked, started=True, finished=False,
-                     lineup=dict(at=checked, teams=[team, team], finished=False),
-                     score=dict(at=checked, sets=[1, 0], points=[24, 20], setNumber=1, setScores=[[24, 20]]))
-        context.route('**/match-squads.json?*', lambda route: route.fulfill(json={'matches': {uuid: entry}}))
-        page = context.new_page()
-        page.clock.set_fixed_time(now)
-        page.goto(url)
-        open_match(page, uuid)
-        expect(page.locator('#scoreHeading')).to_have_text('Spielstand live')
-        court_frame = page.frame_locator('#embeddedTicker')
-        score_frame = page.frame_locator('#scoreTicker')
-        expect(score_frame.locator('#score')).to_contain_text('24:20')
-        for moved in [False, True]:
-            if moved:
-                for frame in [court_frame, score_frame]:
-                    frame.locator('body').evaluate('() => window.nextSet()')
-                expect(score_frame.locator('#score')).to_contain_text('Satz 5')
-            crop = page.locator('#courtWindow').bounding_box()
-            for id in ['home', 'court', 'away']:
-                box = court_frame.locator('#' + id).bounding_box()
-                assert box['y'] >= crop['y'] - 1 and box['x'] >= crop['x'] - 1
-                assert box['y'] + box['height'] <= crop['y'] + crop['height'] + 1
-                assert box['x'] + box['width'] <= crop['x'] + crop['width'] + 1
-            score_box = score_frame.locator('#score').bounding_box()
-            score_crop = page.locator('#scoreViewport').bounding_box()
-            assert score_box['y'] + score_box['height'] <= score_crop['y'] + score_crop['height'] + 1
-        page.clock.set_fixed_time(now + timedelta(minutes=45))
-        page.locator('#refresh').evaluate('button => button.click()')
-        expect(page.locator('#scoreHeading')).to_have_text('Nicht live bestätigt')
-        expect(page.locator('#fieldSource')).to_contain_text('Letzter bestätigter Stand')
-        expect(score_frame.locator('#score')).to_contain_text('Satz 5')
-        context.set_offline(True)
-        expect(page.locator('#scoreViewport')).to_be_hidden()
-        expect(page.locator('#tickerViewport')).to_be_hidden()
-        expect(page.locator('.savedHalf .savedPlayers span')).to_have_count(12)
-        expect(page.locator('.savedBench .savedPlayers span')).to_have_count(16)
-        expect(page.locator('#scoreFinal')).to_have_text('24:20')
-        expect(page.locator('#fieldSource')).to_contain_text('Ticker derzeit nicht verfügbar')
-        context.close()
+        <script>window.nextSet = () => {{
+          for (const part of document.querySelectorAll('.part')) {{
+            part.style.top = (parseInt(part.style.top, 10) + 28) + 'px';
+          }}
+          document.querySelector('#score').textContent = '0:0 · Satz 2';
+        }};</script>"""
+    context = browser.new_context(viewport={'width': width, 'height': height}, service_workers='block')
+    context.route('https://**/*', lambda route: route.abort())
+    context.route(f'https://www.vbl-ticker.de/detail/{uuid}',
+                  lambda route: route.fulfill(content_type='text/html', body=ticker))
+    context.route('**/league-data.json?*', lambda route: route.fulfill(json=data))
+    context.route('**/sued-fallback.json', lambda route: route.abort())
+    context.route('**/match-squads.json?*', lambda route: route.fulfill(json={'matches': {uuid: entry}}))
+    page = context.new_page()
+    page.clock.set_fixed_time(now)
+    page.goto(url)
+    open_match(page, uuid)
+    expect(page.locator('#scoreHeading')).to_have_text('Spielstand live')
+    frames = [page.frame_locator('#' + id) for id in ('embeddedTicker', 'homeBenchTicker', 'awayBenchTicker', 'scoreTicker')]
+    windows = [page.locator('#' + id) for id in ('courtWindow', 'homeBenchWindow', 'awayBenchWindow', 'scoreViewport')]
+    def check_bounds():
+        for frame, window, selector in zip(frames, windows, ('#court', '#home span', '#away span', '#score')):
+            crop = window.bounding_box()
+            assert window.evaluate("el => { el.scrollTop = 100; return el.scrollTop === 0 }") or selector == '#score'
+            for part in frame.locator(selector).all():
+                box = part.bounding_box()
+                assert box['x'] >= crop['x'] - 1 and box['x'] + box['width'] <= crop['x'] + crop['width'] + 1
+                assert box['y'] >= crop['y'] - 1 and box['y'] + box['height'] <= crop['y'] + crop['height'] + 1
+
+    expect(frames[1].locator('#home span')).to_have_count(home_count)
+    expect(frames[2].locator('#away span')).to_have_count(away_count)
+    expect(frames[3].locator('#score')).to_contain_text('24:20')
+    check_bounds()
+    viewport = page.locator('#tickerViewport').bounding_box()
+    court = windows[0].bounding_box()
+    row = page.locator('#tickerBenches').bounding_box()
+    bench_scale = min(1, (viewport['width'] - 8) / 760)
+    assert abs(row['height'] - max(home_height, away_height) * bench_scale) < 1
+    assert abs(windows[1].bounding_box()['height'] - home_height * bench_scale) < 1
+    assert abs(windows[2].bounding_box()['height'] - away_height * bench_scale) < 1
+    expected = min(viewport['width'], (viewport['height'] - row['height'] - 8) * 380 / 562)
+    assert abs(expected - court['width']) < 1
+    print(f'{width}x{height} {home_count}/{away_count}: court crop {court["width"]:.1f}px, '
+          f'field lines {frames[0].locator("#court").bounding_box()["width"]:.1f}px, '
+          f'column {viewport["width"]:.1f}px, bank row {row["height"]:.1f}px')
+    for frame in frames:
+        frame.locator('body').evaluate('() => window.nextSet()')
+    entry['checked'] = now.isoformat()
+    entry['score'].update(at=now.isoformat(), setNumber=2, points=[0, 0], setScores=[[24, 20], [0, 0]])
+    page.locator('#refresh').evaluate('button => button.click()')
+    expect(page.locator('#confirmedScore')).to_contain_text('Satz 2 0:0')
+    check_bounds()
+    page.clock.set_fixed_time(now + timedelta(minutes=45))
+    page.locator('#refresh').evaluate('button => button.click()')
+    expect(page.locator('#scoreHeading')).to_have_text('Nicht live bestätigt')
+    expect(frames[3].locator('#score')).to_contain_text('Satz 2')
+    context.set_offline(True)
+    expect(page.locator('#tickerViewport')).to_be_hidden()
+    expect(page.locator('.savedHalf .savedPlayers span')).to_have_count(12)
+    expect(page.locator('.savedBench .savedPlayers span')).to_have_count(home_count + away_count)
+    expect(page.locator('#scoreFinal')).to_have_text('0:0')
+    context.close()
 
 
 def check_today_fixture(browser, url):

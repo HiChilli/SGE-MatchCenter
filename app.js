@@ -325,21 +325,54 @@ const tickerViewport = el('tickerViewport');
 const tickerFrame = el('embeddedTicker');
 const scoreViewport = el('scoreViewport');
 const scoreFrame = el('scoreTicker');
+const tickerBenches = el('tickerBenches');
+const benchFrames = [el('homeBenchTicker'), el('awayBenchTicker')];
+// Original field crop from 938567824, in the ticker's desktop coordinates.
 const courtWidth = 380;
-// Enclose the official ticker's field and both benches in one continuous crop.
-// The header can grow through five set rows while the iframe updates independently.
-const courtTop = 350;
-const courtHeight = 1404;
+const courtHeight = 562;
+const benchRowHeight = 93;
+const setRowHeight = 28;
+let tickerCrop;
 let failedTickerAddress;
+
+function setTickerCrop(game, { lineup, reported, score }) {
+  const started = Boolean(reported?.started || score || lineup || game?.liveStatus === 'SAMS meldete Spielbeginn');
+  const sets = Math.max(1, score?.setNumber || 0, score?.rows?.length || 0, lineup?.setNumber || 0);
+  const benches = [0, 1].map(side => {
+    const squad = lineup?.teams?.[side];
+    const roster = reported?.teams?.[side]?.players;
+    if (started && squad) return courtAndBench(squad)?.bench.length;
+    return roster?.length ? Math.max(0, roster.length - (started ? 6 : 0)) : undefined;
+  });
+  // Offsets are relative to the official detail page, whose header adds one row per set.
+  const benchTop = started ? 404 + sets * setRowHeight : 363;
+  const heights = [0, 1].map(side => Math.ceil((benches?.[side] ?? 0) / 6) * benchRowHeight);
+  const courtTop = benchTop + heights[0] + 21;
+  tickerCrop = { courtTop, benches: [
+    { top: benchTop, height: heights[0] },
+    { top: courtTop + courtHeight, height: heights[1] },
+  ] };
+}
 
 function fitTicker() {
   const { clientWidth: width, clientHeight: height } = tickerViewport;
-  if (!width || !height) return;
-  const scale = Math.min(width / courtWidth, height / courtHeight);
+  if (!width || !height || !tickerCrop) return;
+  const { courtTop, benches } = tickerCrop;
+  const benchScale = Math.min(1, (width - 8) / 2 / courtWidth);
+  const bankHeight = Math.max(...benches.map(bench => bench.height)) * benchScale;
+  const availableHeight = height - (bankHeight ? bankHeight + 8 : 0);
+  const scale = Math.min(width / courtWidth, Math.max(0, availableHeight) / courtHeight);
   tickerViewport.style.setProperty('--ticker-scale', scale);
   tickerViewport.style.setProperty('--court-top', `${courtTop}px`);
   tickerViewport.style.setProperty('--crop-width', `${courtWidth * scale}px`);
   tickerViewport.style.setProperty('--crop-height', `${courtHeight * scale}px`);
+  for (const [side, bench] of benches.entries()) {
+    const crop = benchFrames[side].parentElement;
+    crop.style.setProperty('--bench-scale', benchScale);
+    crop.style.setProperty('--bench-top', `${bench.top}px`);
+    crop.style.width = `${courtWidth * benchScale}px`;
+    crop.style.height = `${bench.height * benchScale}px`;
+  }
 }
 
 const fitViews = new ResizeObserver(() => {
@@ -356,7 +389,9 @@ function showTickerFrames(finished, detailConfirmed = false) {
     && navigator.onLine && tickerAddress !== failedTickerAddress;
   tickerViewport.hidden = !available;
   scoreViewport.hidden = !available;
-  for (const [frame, visible] of [[tickerFrame, !tickerViewport.hidden], [scoreFrame, !scoreViewport.hidden]]) {
+  tickerBenches.hidden = !available || !tickerCrop?.benches.some(bench => bench.height);
+  for (const [frame, visible] of [[tickerFrame, !tickerViewport.hidden], [scoreFrame, !scoreViewport.hidden],
+    ...benchFrames.map((frame, side) => [frame, !tickerBenches.hidden && Boolean(tickerCrop.benches[side].height)])]) {
     if (!visible) frame.removeAttribute('src');
     else if (frame.getAttribute('src') !== tickerAddress) frame.src = tickerAddress;
   }
@@ -436,6 +471,7 @@ function renderField(teams = [], game, confirmation = {}) {
   // A mapped UUID alone can still return the provider's overview before it opens the detail page.
   const detailConfirmed = Boolean(reported || lineup || score
     || (game?.liveStatus === 'SAMS meldete Spielbeginn' && Number.isFinite(Date.parse(game.liveChecked))));
+  setTickerCrop(game, confirmation);
   showTickerFrames(endedAt, detailConfirmed);
   fitTicker();
   el('tickerFallback').hidden = tickerViewport.hidden;
