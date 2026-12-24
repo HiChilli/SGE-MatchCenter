@@ -334,6 +334,8 @@ const benchRowHeight = 93;
 const setRowHeight = 28;
 let tickerCrop;
 let failedTickerAddress;
+let tickerRetry;
+const tickerRetryDelay = 5000;
 
 function setTickerCrop(game, { lineup, reported, score }) {
   const started = Boolean(reported?.started || score || lineup || game?.liveStatus === 'SAMS meldete Spielbeginn');
@@ -345,10 +347,18 @@ function setTickerCrop(game, { lineup, reported, score }) {
     return roster?.length ? Math.max(0, roster.length - (started ? 6 : 0)) : undefined;
   });
   // Offsets are relative to the official detail page, whose header adds one row per set.
+  const updated = Math.max(...[lineup?.at, score?.at, reported?.at].map(Date.parse).filter(Number.isFinite));
+  // The host page cannot read the cross-origin frame's current geometry.
+  // Leave the whole lineup in view until the crop can use a recent, coherent snapshot.
+  if (benches.some(count => !Number.isInteger(count))
+    || (started && (Date.now() - updated > 90_000 || (lineup?.setNumber && lineup.setNumber !== sets)))) {
+    tickerCrop = { courtTop: 350, height: 1404, benches: [{ height: 0 }, { height: 0 }] };
+    return;
+  }
   const benchTop = started ? 404 + sets * setRowHeight : 363;
   const heights = [0, 1].map(side => Math.ceil((benches?.[side] ?? 0) / 6) * benchRowHeight);
   const courtTop = benchTop + heights[0] + 21;
-  tickerCrop = { courtTop, benches: [
+  tickerCrop = { courtTop, height: courtHeight, benches: [
     { top: benchTop, height: heights[0] },
     { top: courtTop + courtHeight, height: heights[1] },
   ] };
@@ -357,15 +367,15 @@ function setTickerCrop(game, { lineup, reported, score }) {
 function fitTicker() {
   const { clientWidth: width, clientHeight: height } = tickerViewport;
   if (!width || !height || !tickerCrop) return;
-  const { courtTop, benches } = tickerCrop;
-  const benchScale = Math.min(1, (width - 8) / 2 / courtWidth);
+  const { courtTop, height: fieldHeight, benches } = tickerCrop;
+  const benchScale = Math.min(1, Math.max(0, width - 8) / 2 / courtWidth);
   const bankHeight = Math.max(...benches.map(bench => bench.height)) * benchScale;
   const availableHeight = height - (bankHeight ? bankHeight + 8 : 0);
-  const scale = Math.min(width / courtWidth, Math.max(0, availableHeight) / courtHeight);
+  const scale = Math.min(width / courtWidth, Math.max(0, availableHeight) / fieldHeight);
   tickerViewport.style.setProperty('--ticker-scale', scale);
   tickerViewport.style.setProperty('--court-top', `${courtTop}px`);
   tickerViewport.style.setProperty('--crop-width', `${courtWidth * scale}px`);
-  tickerViewport.style.setProperty('--crop-height', `${courtHeight * scale}px`);
+  tickerViewport.style.setProperty('--crop-height', `${fieldHeight * scale}px`);
   for (const [side, bench] of benches.entries()) {
     const crop = benchFrames[side].parentElement;
     crop.style.setProperty('--bench-scale', benchScale);
@@ -660,9 +670,11 @@ function render() {
   el('matchTitle').textContent = teams.map(team => team.name).join(' – ');
   el('venue').textContent = game.venue || 'Spielstätte offiziell nicht bestätigt';
   const age = Date.now() - Date.parse(league.fetched);
-  const outdated = feedUnavailable || !navigator.onLine || age > 8 * 3600000;
+  const outdated = league.sourceOutage || feedUnavailable || !navigator.onLine || age > 8 * 3600000;
   const freshness = outdated ? 'Gesicherter VBL-Stand vom ' : 'Offizieller VBL-Datenabruf ';
-  const availability = outdated ? ' Neuere VBL-Daten sind derzeit nicht bestätigt.' : '';
+  const availability = league.sourceOutage
+    ? ` Offizielle VBL-Ligaquelle nicht erreichbar (${league.sourceOutage.reason}).`
+    : outdated ? ' Neuere VBL-Daten sind derzeit nicht bestätigt.' : '';
   const alternate = league.fallback?.usedResults || league.fallback?.usedStandings
     ? ` Fehlende Angaben ergänzt aus Volley.de, Stand ${formatter.format(new Date(league.fallback.asOf))} Uhr.` : '';
   el('dataStatus').textContent = `${freshness}${formatter.format(new Date(league.fetched))} Uhr.${availability}${alternate} Die letzten und nächsten Spiele beziehen sich auf den gewählten Spieltermin.`;
@@ -812,18 +824,27 @@ function repaintField() {
 
 window.addEventListener('offline', repaintField);
 window.addEventListener('online', () => {
+  clearTimeout(tickerRetry);
   failedTickerAddress = null;
   repaintField();
 });
 el('tickerFallback').onclick = () => {
+  clearTimeout(tickerRetry);
   failedTickerAddress = tickerAddress;
   repaintField();
 };
-for (const frame of [tickerFrame, scoreFrame]) {
+for (const frame of [tickerFrame, ...benchFrames, scoreFrame]) {
   frame.addEventListener('error', () => {
     if (!tickerAddress || frame.getAttribute('src') !== tickerAddress) return;
-    failedTickerAddress = tickerAddress;
+    const failed = tickerAddress;
+    failedTickerAddress = failed;
     repaintField();
+    clearTimeout(tickerRetry);
+    tickerRetry = setTimeout(() => {
+      if (tickerAddress !== failed || failedTickerAddress !== failed || !navigator.onLine) return;
+      failedTickerAddress = null;
+      repaintField();
+    }, tickerRetryDelay);
   });
 }
 el('fieldOnly').onclick = toggleFieldOnly;
@@ -831,6 +852,7 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && fieldOnly) toggleFieldOnly();
 });
 el('changeGame').onclick = () => {
+  clearTimeout(tickerRetry);
   tickerAddress = null;
   failedTickerAddress = null;
   fieldOnly = false;
@@ -852,6 +874,7 @@ el('notes').oninput = () => {
   el('notesStatus').textContent = save(notesKey, el('notes').value) ? 'Lokal gespeichert.' : 'Lokale Speicherung ist in diesem Browser nicht verfügbar.';
 };
 el('refresh').onclick = () => {
+  clearTimeout(tickerRetry);
   failedTickerAddress = null;
   repaintField();
   refreshMatchSquads();

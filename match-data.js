@@ -96,6 +96,20 @@ function mergeLeague(confirmed, incoming) {
       merged.streamConflict = true;
       conflicts.add(`Stream bei Spiel ${game.number}`);
     }
+    if (game.date === other.date && other.tickerIds.length === 1
+      && (game.tickerIds.length === 0 || game.tickerIds.join() === other.tickerIds.join())) {
+      merged.tickerIds = other.tickerIds;
+      if (stamp(other.lineup?.at) && (!merged.lineup || (other.lineup.finished && !merged.lineup.finished)
+        || ((!merged.lineup.finished || other.lineup.finished) && Date.parse(other.lineup.at) > Date.parse(merged.lineup.at)))) {
+        merged.lineup = other.lineup;
+      }
+      if (stamp(other.liveChecked) && (other.liveStatus === 'SAMS meldete Spielende'
+        || merged.liveStatus !== 'SAMS meldete Spielende')
+        && (!stamp(merged.liveChecked) || Date.parse(other.liveChecked) > Date.parse(merged.liveChecked))) {
+        merged.liveStatus = other.liveStatus;
+        merged.liveChecked = other.liveChecked;
+      }
+    }
     if (!game.result && other.result) Object.assign(merged, { result: other.result, setScores: other.setScores });
     const conflictingSets = game.setScores?.length && other.setScores?.length
       && JSON.stringify(game.setScores) !== JSON.stringify(other.setScores);
@@ -107,7 +121,10 @@ function mergeLeague(confirmed, incoming) {
     }
     return merged;
   }).filter(game => teams[game.home] && teams[game.away]);
-  return { ...newest, games, teams, locations: { ...incoming.locations, ...confirmed.locations, ...newest.locations }, conflicts: [...conflicts] };
+  const sourceOutage = [incoming.sourceOutage, confirmed.sourceOutage]
+    .filter(outage => Date.parse(outage?.since) >= Date.parse(newest.fetched))
+    .sort((a, b) => Date.parse(b.since) - Date.parse(a.since))[0];
+  return { ...newest, sourceOutage, games, teams, locations: { ...incoming.locations, ...confirmed.locations, ...newest.locations }, conflicts: [...conflicts] };
 }
 
 export function findFixture(snapshot, selection) {

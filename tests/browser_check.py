@@ -81,13 +81,15 @@ def check_crop_case(browser, url, data, game, now, width, height, home_count, aw
         }};</script>"""
     context = browser.new_context(viewport={'width': width, 'height': height}, service_workers='block')
     context.route('https://**/*', lambda route: route.abort())
+    provider = [ticker]
     context.route(f'https://www.vbl-ticker.de/detail/{uuid}',
-                  lambda route: route.fulfill(content_type='text/html', body=ticker))
+                  lambda route: route.fulfill(content_type='text/html; charset=utf-8', body=provider[0])
+                  if provider[0] else route.abort())
     context.route('**/league-data.json?*', lambda route: route.fulfill(json=data))
     context.route('**/sued-fallback.json', lambda route: route.abort())
     context.route('**/match-squads.json?*', lambda route: route.fulfill(json={'matches': {uuid: entry}}))
     page = context.new_page()
-    page.clock.set_fixed_time(now)
+    page.clock.install(time=now)
     page.goto(url)
     open_match(page, uuid)
     expect(page.locator('#scoreHeading')).to_have_text('Spielstand live')
@@ -125,10 +127,31 @@ def check_crop_case(browser, url, data, game, now, width, height, home_count, aw
     page.locator('#refresh').evaluate('button => button.click()')
     expect(page.locator('#confirmedScore')).to_contain_text('Satz 2 0:0')
     check_bounds()
+    if home_count == away_count == 8:
+        page.locator('#notes').fill('Notiz bleibt bei der Wiederverbindung')
+        page.evaluate('window.samePage = true')
+        # The network remains online, only the external document goes away.
+        provider[0] = None
+        page.locator('#embeddedTicker').dispatch_event('error')
+        expect(page.locator('#savedLineup')).to_be_visible()
+        expect(page.locator('#scoreFinal')).to_have_text('0:0')
+        assert page.evaluate('navigator.onLine')
+        # The same official URL comes back already showing the second set.
+        provider[0] = ticker.replace('24:20 · Satz 1', '1:0 · Satz 2').replace(
+            '</script>', 'window.nextSet(); document.querySelector("#score").textContent = "1:0 · Satz 2";</script>')
+        page.clock.fast_forward(5001)
+        expect(frames[3].locator('#score')).to_contain_text('1:0 · Satz 2')
+        expect(frames[1].locator('#home span')).to_have_count(8)
+        expect(frames[2].locator('#away span')).to_have_count(8)
+        check_bounds()
+        assert page.evaluate('window.samePage')
+        expect(page.locator('#notes')).to_have_value('Notiz bleibt bei der Wiederverbindung')
+        print(f'{width}x{height}: original field, both benches and set 2 score recovered after 5 simulated seconds')
     page.clock.set_fixed_time(now + timedelta(minutes=45))
     page.locator('#refresh').evaluate('button => button.click()')
     expect(page.locator('#scoreHeading')).to_have_text('Nicht live bestätigt')
     expect(frames[3].locator('#score')).to_contain_text('Satz 2')
+    expect(page.locator('#tickerBenches')).to_be_hidden()
     context.set_offline(True)
     expect(page.locator('#tickerViewport')).to_be_hidden()
     expect(page.locator('.savedHalf .savedPlayers span')).to_have_count(12)
@@ -642,11 +665,45 @@ def check_stream_data(browser, url):
     context.close()
 
 
+def check_league_source_status(browser, url):
+    data = json.loads((ROOT / 'league-data.json').read_text())
+    league = data['leagues']['sued']
+    fetched = datetime.fromisoformat(league['fetched'])
+    now = fetched + timedelta(hours=2)
+    league['sourceOutage'] = {'since': (fetched + timedelta(minutes=5)).isoformat(), 'reason': 'HTTP 403'}
+    context = browser.new_context(service_workers='block')
+    context.route('https://**/*', lambda route: route.abort())
+    browser_online = [True]
+    context.route('**/league-data.json?*', lambda route:
+                  route.fulfill(json=data) if browser_online[0] else route.fulfill(status=503))
+    page = context.new_page()
+    page.clock.set_fixed_time(now)
+    page.goto(url + '?begegnung=781913345')
+    expect(page.locator('#dataStatus')).to_contain_text('HTTP 403')
+    expect(page.locator('#dataStatus')).to_contain_text('Gesicherter VBL-Stand')
+    expect(page.locator('#compareTable table')).to_be_visible()
+    expect(page.locator('#streamLink')).to_have_attribute('href', 'https://www.youtube.com/watch?v=SN9ENJ4qyTM')
+    page.locator('#notes').fill('Notiz bei VBL-Ausfall')
+    browser_online[0] = False
+    page.reload()
+    expect(page.locator('#dataStatus')).to_contain_text('HTTP 403')
+    expect(page.locator('#notes')).to_have_value('Notiz bei VBL-Ausfall')
+    browser_online[0] = True
+    league.pop('sourceOutage')
+    league['fetched'] = (now - timedelta(minutes=1)).isoformat()
+    page.locator('#refresh').click()
+    expect(page.locator('#dataStatus')).to_contain_text('Offizieller VBL-Datenabruf')
+    expect(page.locator('#dataStatus')).not_to_contain_text('HTTP 403')
+    expect(page.locator('#notes')).to_have_value('Notiz bei VBL-Ausfall')
+    context.close()
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--browser', choices=['chromium', 'webkit'], action='append')
     parser.add_argument('--streams-only', action='store_true')
     parser.add_argument('--ticker-and-today', action='store_true')
+    parser.add_argument('--league-source-only', action='store_true')
     args = parser.parse_args()
     data = json.loads((ROOT / 'league-data.json').read_text())
     handler = functools.partial(TestServerHandler, directory=ROOT)
@@ -656,6 +713,10 @@ if __name__ == '__main__':
             for name in args.browser or ['chromium', 'webkit']:
                 driver = getattr(pw, name)
                 with driver.launch() as browser:
+                    if args.league_source_only:
+                        check_league_source_status(browser, f'http://127.0.0.1:{server.server_port}/')
+                        print(f'{driver.name}: league source checks passed')
+                        continue
                     if args.ticker_and_today:
                         check_bench_crop(browser, f'http://127.0.0.1:{server.server_port}/')
                         check_today_fixture(browser, f'http://127.0.0.1:{server.server_port}/')
@@ -672,5 +733,6 @@ if __name__ == '__main__':
                     check_final_and_outage(browser, f'http://127.0.0.1:{server.server_port}/', data)
                     check_package(browser, f'http://127.0.0.1:{server.server_port}/', data)
                     check_stream_data(browser, f'http://127.0.0.1:{server.server_port}/')
+                    check_league_source_status(browser, f'http://127.0.0.1:{server.server_port}/')
                 print(f'{driver.name}: MatchCenter checks passed')
         server.shutdown()

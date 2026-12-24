@@ -2,13 +2,16 @@
 import csv
 import io
 import json
+import os
 import re
+from copy import deepcopy
 from zipfile import ZipFile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlsplit
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from lxml import html
@@ -452,9 +455,16 @@ def apply_ticker(leagues, feed, stamp):
             state = feed['matchStates'].get(match_id)
             if not state or state.get('matchUuid') != match_id:
                 continue
-            if state.get('started') and not game['result']:
+            events = [event['timestamp'] for event in state.get('eventHistory', [])
+                      if type(event.get('timestamp')) is int]
+            if not events:
+                continue
+            observed = datetime.fromtimestamp(max(events) / 1000, timezone.utc).isoformat()
+            if state.get('started') and not game['result'] and (
+                not game.get('liveChecked') or datetime.fromisoformat(observed) >= datetime.fromisoformat(game['liveChecked'])
+            ) and (state.get('finished') or game.get('liveStatus') != 'SAMS meldete Spielende'):
                 game['liveStatus'] = 'SAMS meldete ' + ('Spielende' if state.get('finished') else 'Spielbeginn')
-                game['liveChecked'] = stamp
+                game['liveChecked'] = observed
             field = extract_lineup(state, stamp)
             previous = game.get('lineup', {})
             if field and (field['finished'] or not previous.get('finished')) and (
@@ -532,15 +542,69 @@ def extract_lineup(state, stamp):
 
 
 def browser_feed():
-    from playwright.sync_api import sync_playwright
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
-        page = browser.new_page()
-        with page.expect_response('https://backend.sams-ticker.de/live/indoor/tickers/vbl', timeout=20000) as response:
-            page.goto('https://www.vbl-ticker.de/', wait_until='domcontentloaded', timeout=20000)
-        if not response.value.ok:
-            raise OSError(f'Official VBL ticker returned HTTP {response.value.status}')
-        return response.value.json()
+    import asyncio
+    from playwright.async_api import Error as BrowserError, async_playwright
+
+    async def read_ticker():
+        async with async_playwright() as playwright:
+            browser = await playwright.chromium.launch()
+            page = await browser.new_page()
+            try:
+                async with page.expect_response('https://backend.sams-ticker.de/live/indoor/tickers/vbl',
+                                                timeout=20000) as response:
+                    await page.goto('https://www.vbl-ticker.de/', wait_until='domcontentloaded', timeout=15000)
+                result = await response.value
+                if not result.ok:
+                    raise OSError(f'Official VBL ticker returned HTTP {result.status}')
+                return await result.json()
+            finally:
+                await browser.close()
+
+    try:
+        return asyncio.run(read_ticker())
+    except BrowserError as error:
+        raise OSError(f'Official ticker could not be loaded: {error}') from error
+
+
+def update_snapshot(previous, stamp, ticker=None):
+    """Update confirmed league data independently from the public ticker."""
+    leagues = deepcopy(previous)
+    unavailable = {}
+    for division in DIVISIONS:
+        old = previous.get(division, {})
+        try:
+            leagues[division] = collect(division, old, stamp)
+        except (URLError, TimeoutError) as error:
+            if isinstance(error, HTTPError) and error.code not in (403, 429) and not 500 <= error.code < 600:
+                raise
+            if not (old.get('fetched') and old.get('season') and old.get('teams') and old.get('games')):
+                raise RuntimeError(f'{division}: official source unavailable and no saved league snapshot') from error
+            reason = f'HTTP {error.code}' if isinstance(error, HTTPError) else 'Netzwerkfehler'
+            previous_outage = old.get('sourceOutage') or {}
+            since = previous_outage.get('since') or stamp
+            leagues[division]['sourceOutage'] = {'since': since, 'reason': reason}
+            unavailable[division] = reason
+            status = '::warning::' if previous_outage != leagues[division]['sourceOutage'] else ''
+            print(f'{status}{division}: official league source unavailable ({reason}); kept {old["fetched"]}')
+        else:
+            print(f'{division}: official league snapshot refreshed')
+    refreshed = {key: league for key, league in leagues.items() if key not in unavailable}
+    if refreshed:
+        add_points(refreshed, previous)
+        archives = {key: deepcopy(league) if key in unavailable else league for key, league in leagues.items()}
+        add_archive(archives, previous, stamp)
+        refresh_careers(refreshed, stamp, tree, ORIGIN)
+    if ticker:
+        try:
+            feed = ticker()
+        except (OSError, ValueError) as error:
+            print(f'Official ticker unavailable: {error}')
+        else:
+            apply_ticker(leagues, feed, stamp)
+    ids = [uuid for league in leagues.values() for g in league['games'] for uuid in g['tickerIds']]
+    if len(ids) != len(set(ids)):
+        raise SystemExit('Ambiguous ticker mapping, snapshot unchanged')
+    return leagues, unavailable
 
 
 def main():
@@ -548,42 +612,27 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--ticker', action='store_true', help='Observe the public feed in the official VBL browser page')
     parser.add_argument('--ticker-capture', type=Path, help='Replay a captured official browser response for verification')
+    parser.add_argument('--output', type=Path, help='Use a separate working snapshot file')
     args = parser.parse_args()
-    path = Path(__file__).resolve().parents[1] / 'league-data.json'
+    path = args.output or Path(__file__).resolve().parents[1] / 'league-data.json'
     previous = json.loads(path.read_text(encoding='utf-8')).get('leagues', {})
-    leagues = previous.copy()
     stamp = datetime.now(timezone.utc).isoformat(timespec='seconds')
-    failures = []
-    for division in DIVISIONS:
-        try:
-            leagues[division] = collect(division, previous.get(division, {}), stamp)
-            league = leagues[division]
-            print(f'{division}: {len(league["teams"])} teams, {len(league["games"])} games, '
-                  f'{sum(bool(g["tickerIds"]) for g in league["games"])} ticker mappings')
-        except (OSError, ValueError, IndexError, KeyError) as error:
-            failures.append(division)
-            print(f'{division}: kept previous snapshot: {error}')
-    if not set(DIVISIONS) <= leagues.keys() or set(failures) == set(DIVISIONS):
-        raise SystemExit(f'Snapshot unchanged, failed sources: {", ".join(failures)}')
-    if failures:
-        print(f'::warning::Retained older league snapshots: {", ".join(failures)}')
-    if len(failures) < len(DIVISIONS):
-        add_points(leagues, previous)
-        add_archive(leagues, previous, stamp)
-        refresh_careers(leagues, stamp, tree, ORIGIN)
+    ticker = None
     if args.ticker_capture:
-        apply_ticker(leagues, json.loads(args.ticker_capture.read_text()), stamp)
+        feed = json.loads(args.ticker_capture.read_text())
+        ticker = lambda: feed
     elif args.ticker:
-        try:
-            apply_ticker(leagues, browser_feed(), stamp)
-        except Exception as error:
-            print(f'::warning::Official ticker unavailable: {error}')
-    ids = [uuid for league in leagues.values() for g in league['games'] for uuid in g['tickerIds']]
-    if len(ids) != len(set(ids)):
-        raise SystemExit('Ambiguous ticker mapping, snapshot unchanged')
-    temporary = path.with_suffix('.tmp')
-    temporary.write_text(json.dumps(dict(version=2, leagues=leagues), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    temporary.replace(path)
+        ticker = browser_feed
+    leagues, unavailable = update_snapshot(previous, stamp, ticker)
+    if summary := os.getenv('GITHUB_STEP_SUMMARY'):
+        with Path(summary).open('a', encoding='utf-8') as target:
+            for division, league in sorted(leagues.items()):
+                status = unavailable.get(division, 'Offiziell aktualisiert')
+                target.write(f'- **{division}** · {status} · bestätigter Ligastand {league["fetched"]}\n')
+    if leagues != previous:
+        temporary = path.with_suffix('.tmp')
+        temporary.write_text(json.dumps(dict(version=2, leagues=leagues), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        temporary.replace(path)
 
 
 if __name__ == '__main__':
