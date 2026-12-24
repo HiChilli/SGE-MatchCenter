@@ -72,12 +72,12 @@ def check_crop_case(browser, url, data, game, now, width, height, home_count, aw
         {bench('home', 432, home_count)}
         <div id="court" class="part" style="top:{court_top}px"></div>
         {bench('away', court_top + 562, away_count)}
-        <div id="score" style="position:absolute;top:265px">24:20 · Satz 1</div>
+        <div id="score" style="position:absolute;top:265px">24:20 | Satz 1</div>
         <script>window.nextSet = () => {{
           for (const part of document.querySelectorAll('.part')) {{
             part.style.top = (parseInt(part.style.top, 10) + 28) + 'px';
           }}
-          document.querySelector('#score').textContent = '0:0 · Satz 2';
+          document.querySelector('#score').textContent = '0:0 | Satz 2';
         }};</script>"""
     context = browser.new_context(viewport={'width': width, 'height': height}, service_workers='block')
     context.route('https://**/*', lambda route: route.abort())
@@ -137,10 +137,10 @@ def check_crop_case(browser, url, data, game, now, width, height, home_count, aw
         expect(page.locator('#scoreFinal')).to_have_text('0:0')
         assert page.evaluate('navigator.onLine')
         # The same official URL comes back already showing the second set.
-        provider[0] = ticker.replace('24:20 · Satz 1', '1:0 · Satz 2').replace(
-            '</script>', 'window.nextSet(); document.querySelector("#score").textContent = "1:0 · Satz 2";</script>')
+        provider[0] = ticker.replace('24:20 | Satz 1', '1:0 | Satz 2').replace(
+            '</script>', 'window.nextSet(); document.querySelector("#score").textContent = "1:0 | Satz 2";</script>')
         page.clock.fast_forward(5001)
-        expect(frames[3].locator('#score')).to_contain_text('1:0 · Satz 2')
+        expect(frames[3].locator('#score')).to_contain_text('1:0 | Satz 2')
         expect(frames[1].locator('#home span')).to_have_count(8)
         expect(frames[2].locator('#away span')).to_have_count(8)
         check_bounds()
