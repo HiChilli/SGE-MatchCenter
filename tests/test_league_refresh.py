@@ -25,15 +25,17 @@ class LeagueRefreshTest(unittest.TestCase):
             self.addCleanup(patcher.stop)
 
     def test_outage_and_repeated_outage_keep_data_and_timestamp(self):
-        error = HTTPError('https://www.volleyball-bundesliga.de/', 403, 'Forbidden', {}, None)
-        with patch.object(collector, 'collect', side_effect=error):
-            leagues, status = collector.update_snapshot(self.previous, self.stamp)
-            repeated, _ = collector.update_snapshot(leagues, self.recovery)
-        self.assertEqual(status, {'sued': 'HTTP 403'})
-        self.assertEqual(repeated, leagues)
-        saved = copy.deepcopy(leagues)
-        self.assertEqual(saved['sued'].pop('sourceOutage'), {'reason': 'HTTP 403', 'since': self.stamp})
-        self.assertEqual(saved, self.previous)
+        for status_code in (403, 429):
+            with self.subTest(status=status_code):
+                error = HTTPError('https://www.volleyball-bundesliga.de/', status_code, 'Unavailable', {}, None)
+                with patch.object(collector, 'collect', side_effect=error):
+                    leagues, status = collector.update_snapshot(self.previous, self.stamp)
+                    repeated, _ = collector.update_snapshot(leagues, self.recovery)
+                self.assertEqual(status, {'sued': f'HTTP {status_code}'})
+                self.assertEqual(repeated, leagues)
+                saved = copy.deepcopy(leagues)
+                self.assertEqual(saved['sued'].pop('sourceOutage'), {'reason': f'HTTP {status_code}', 'since': self.stamp})
+                self.assertEqual(saved, self.previous)
 
     def test_ticker_confirmation_does_not_change_the_league_timestamp(self):
         feed = {'matchDays': [], 'matchStates': {self.ticker_id: {

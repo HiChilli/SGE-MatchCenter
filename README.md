@@ -8,11 +8,11 @@ Der mitgelieferte Volley.de-Abgleich ergänzt bei Bedarf Tabelle und Ergebnisse 
 
 Ein offizieller VBL-Spiellink reicht aus, sobald seine UUID zugeordnet werden konnte. Für archivierte Begegnungen enthält der offizielle Spielplan die Zuordnung im SAMS-Spielbericht-Link. Bei weiteren Begegnungen nutzt die Datenerfassung die im öffentlichen VBL-Ticker veröffentlichte UUID und gleicht beide offiziellen Team-IDs sowie den Spieltermin ab. Solange eine eindeutige Zuordnung fehlt, lässt sich die Begegnung im offiziellen Spielplan öffnen.
 
-Der Workflow lädt alle drei Stunden Spielpläne und Tabellen. Trainerteams und Vereinsanschriften kommen aus den offiziellen Mannschaftsprofilen. Er prüft Siege und Spielzahlen gegen die offiziellen Endergebnisse. Bei Problemen bleibt der zuletzt bestätigte Stand der betroffenen Liga erhalten. Das Briefing wählt pro Liga den neuesten Datenstand aus Pages, GitHub und der lokalen Browser-Kopie. Nach dem ersten erfolgreichen Aufruf sind die Oberfläche und der letzte Datenstand auch offline abrufbar.
+Der Workflow lädt täglich um 07:17 und 17:17 Uhr UTC Spielpläne und Tabellen. Trainerteams und Vereinsanschriften kommen aus den offiziellen Mannschaftsprofilen. Er prüft Siege und Spielzahlen gegen die offiziellen Endergebnisse. Bei Problemen bleibt der zuletzt bestätigte Stand der betroffenen Liga erhalten. Das Briefing wählt pro Liga den neuesten Datenstand aus Pages, GitHub und der lokalen Browser-Kopie. Nach dem ersten erfolgreichen Aufruf sind die Oberfläche und der letzte Datenstand auch offline abrufbar.
 
 Bei HTTP 403, HTTP 429, Server- oder Netzwerkfehlern mit vorhandenem Ligastand erscheint der Ausfall im Briefing und in der Laufzusammenfassung. Wiederholte gleichartige Fehler ändern weder den Ligazeitstempel noch den Beginn des Ausfalls. Ein fehlender Basisdatensatz oder ein ungültiges Datenformat bleibt ein Workflowfehler. Der separat geladene offizielle Ticker kann bestätigte Live-Ereignisse für zugeordnete Begegnungen ergänzen. Seine Daten ersetzen keine VBL-Ligatabelle. Die automatisierten Programmtests verwenden lokale Daten.
 
-Wenn der VBL-Abruf weiterhin für alle Ligen gesperrt bleibt, kann der Liga-Zeitplan bis zur Klärung auf zwei Prüfungen täglich reduziert werden (`17 7,17 * * *` UTC). Der Spieltagskader-Workflow hat seinen eigenen Zeitplan.
+Der Spieltagskader-Workflow hat seinen eigenen unveränderten Zeitplan.
 
 Tabellenwerte beziehen sich auf den angezeigten Datenabruf. Die letzten und nächsten Spiele beziehen sich auf den gewählten Spieltermin. Bei verfügbarer OSRM-Straßenroute zeigt das Briefing Kilometer und ungefähre Fahrzeit. Andernfalls zeigt es die gekennzeichnete Luftlinie.
 

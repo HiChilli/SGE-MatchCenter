@@ -521,10 +521,35 @@ def check_final_and_outage(browser, url, snapshot):
     context.close()
 
 
+def check_altdorf_finished(browser, url, snapshot):
+    data = json.loads(json.dumps(snapshot))
+    game = next(game for game in data['leagues']['sued']['games'] if game['id'] == '781913345')
+    game.update(result=[1, 3], setScores=[[16, 25], [23, 25], [25, 15], [20, 25]],
+                liveStatus='SAMS meldete Spielbeginn', liveChecked='2026-12-19T17:05:00Z')
+    with browser.new_context(service_workers='block') as context:
+        context.route('https://**/*', lambda route: route.abort())
+        context.route('**/league-data.json?*', lambda route: route.fulfill(json=data))
+        context.route('**/match-squads.json?*', lambda route: route.fulfill(json={'matches': {}}))
+        context.route('**/sued-fallback.json', lambda route: route.abort())
+        page = context.new_page()
+        page.clock.set_fixed_time(datetime(2026, 12, 19, 21, tzinfo=ZoneInfo('Europe/Berlin')))
+        page.goto(url + '?begegnung=781913345')
+        expect(page.locator('#matchInfo')).to_contain_text('Spiel 4555')
+        expect(page.locator('#scoreHeading')).to_have_text('Spielstand beendet')
+        expect(page.locator('#scoreFinal')).to_have_text('1:3')
+        expect(page.locator('#finalSetRows li')).to_have_count(4)
+        expect(page.locator('#scoreViewport')).to_be_hidden()
+
+
+
 def check_package(browser, url, snapshot):
     data = json.loads(json.dumps(snapshot))
     league = data['leagues']['sued']
     altdorf = next(game for game in league['games'] if game['id'] == '781913345')
+    # This scenario runs before kickoff even when the real snapshot already includes the result.
+    altdorf.update(result=None, setScores=[])
+    for field in ('liveStatus', 'liveChecked', 'lineup', 'resultFallback'):
+        altdorf.pop(field, None)
     context = browser.new_context(viewport={'width': 1180, 'height': 820}, has_touch=True, service_workers='block')
     context.route('https://**/*', lambda route: route.abort())
     announced_video = 'https://www.youtube.com/watch?v=' + json.loads((ROOT / 'stream-data.json').read_text())['matches'][altdorf['id']]['videoAnnouncement']['id']
@@ -541,6 +566,7 @@ def check_package(browser, url, snapshot):
     context.route('https://www.youtube.com/watch?v=_5rl0EwCoak',
                   lambda route: route.fulfill(body='YouTube-Ziel simuliert'))
     page = context.new_page()
+    page.route('**/sued-fallback.json', lambda route: route.abort())
     page.route('**/match-squads.json?*', lambda route: route.fulfill(json={'matches': {}}))
     page.clock.set_fixed_time(datetime(2026, 12, 18, 19, tzinfo=ZoneInfo('Europe/Berlin')))
     page.route('**/league-data.json?*', lambda route: route.fulfill(json=data))
@@ -732,6 +758,7 @@ if __name__ == '__main__':
                     check_matchday_squad(browser, f'http://127.0.0.1:{server.server_port}/', data)
                     check_final_and_outage(browser, f'http://127.0.0.1:{server.server_port}/', data)
                     check_package(browser, f'http://127.0.0.1:{server.server_port}/', data)
+                    check_altdorf_finished(browser, f'http://127.0.0.1:{server.server_port}/', data)
                     check_stream_data(browser, f'http://127.0.0.1:{server.server_port}/')
                     check_league_source_status(browser, f'http://127.0.0.1:{server.server_port}/')
                 print(f'{driver.name}: MatchCenter checks passed')
