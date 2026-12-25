@@ -43448,7 +43448,9 @@
           "venue": "Palmberg Arena (19059 Schwerin)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=11737&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781910477&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "19fecad4-e01a-417d-a63c-96b9bc3dd4a7"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -57521,7 +57523,9 @@
           "venue": "SPACETECH ARENA (88046 Friedrichshafen)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=760348054&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781909259&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "e17a3c71-7776-47d9-8666-b01b403447c2"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -57536,7 +57540,9 @@
           "venue": "SWH.arena (06126 Halle Saale)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=777351836&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781909247&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "29edbfee-d443-4beb-a252-73661ac57b76"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -57551,7 +57557,9 @@
           "venue": "Act-Now-Halle (79117 Freiburg)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=700811686&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781909271&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "4415d343-c582-4590-ba9f-08df51a9e896"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -83528,7 +83536,9 @@
           "venue": "Ludwig-Ritter-Halle (63853 Mömlingen)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=11620&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781916007&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "8b79d9bf-b2d9-4ef1-812b-06983969ab52"
+          ],
           "report": null,
           "season": "2026/27"
         },
