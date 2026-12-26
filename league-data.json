@@ -43367,7 +43367,298 @@
             "4d92ecdf-27b8-4c5a-886b-3dec791158e5"
           ],
           "report": null,
-          "season": "2026/27"
+          "season": "2026/27",
+          "liveStatus": "SAMS meldete Spielbeginn",
+          "liveChecked": "2026-12-26T17:49:15.968000+00:00",
+          "lineup": {
+            "teams": [
+              {
+                "court": [
+                  {
+                    "name": "Roos Wessels",
+                    "number": "4",
+                    "libero": false,
+                    "captain": false,
+                    "server": true
+                  },
+                  {
+                    "name": "Kea Marie Dargel",
+                    "number": "12",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Julia Murmann",
+                    "number": "5",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Rachel Joy Gomez",
+                    "number": "17",
+                    "libero": false,
+                    "captain": true,
+                    "server": false
+                  },
+                  {
+                    "name": "Sanne Konijnenberg",
+                    "number": "11",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Sara Pustahija",
+                    "number": "99",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  }
+                ],
+                "bench": [
+                  {
+                    "name": "Kathi Breitenbach",
+                    "number": "7",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Emma Burda",
+                    "number": "10",
+                    "libero": true,
+                    "captain": false
+                  },
+                  {
+                    "name": "Marharyta Geiko",
+                    "number": "3",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Cayetana López Rey",
+                    "number": "2",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Rene Sain",
+                    "number": "9",
+                    "libero": true,
+                    "captain": false
+                  }
+                ],
+                "swaps": [
+                  {
+                    "id": "f510d6a2-0bf5-428a-bf6d-25e3ddb8c18a",
+                    "at": 1798307026737,
+                    "incoming": {
+                      "name": "Kea Marie Dargel",
+                      "number": "12",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Marharyta Geiko",
+                      "number": "3",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "2bbd34a5-d9ba-44cf-960a-a3f1b5bccd69",
+                    "at": 1798304090672,
+                    "incoming": {
+                      "name": "Sara Pustahija",
+                      "number": "99",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Cayetana López Rey",
+                      "number": "2",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "1ecc39a4-68a7-498c-95d1-469aa66900b0",
+                    "at": 1798303171449,
+                    "incoming": {
+                      "name": "Cayetana López Rey",
+                      "number": "2",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Sara Pustahija",
+                      "number": "99",
+                      "libero": false,
+                      "captain": false
+                    }
+                  }
+                ],
+                "timeouts": 2,
+                "staff": [
+                  "Paul Sens",
+                  "Jochen Schöps",
+                  "Marcos Fernandez Fernandez"
+                ]
+              },
+              {
+                "court": [
+                  {
+                    "name": "Pippa Molenaar",
+                    "number": "1",
+                    "libero": true,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Emilia Jordan",
+                    "number": "9",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Leana Zuvic",
+                    "number": "17",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Diane Seybering",
+                    "number": "18",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Isabel Zimmerman",
+                    "number": "12",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Elena Kömmling",
+                    "number": "7",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  }
+                ],
+                "bench": [
+                  {
+                    "name": "Franziska Heil",
+                    "number": "11",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Chalina Lederer",
+                    "number": "8",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Zoé-Marie Lengersdorf",
+                    "number": "6",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Madison Scheer",
+                    "number": "15",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Lena Schultze",
+                    "number": "16",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Esther Spöler",
+                    "number": "3",
+                    "libero": false,
+                    "captain": true
+                  }
+                ],
+                "swaps": [
+                  {
+                    "id": "6300800c-a767-4aa6-bf69-a560cb8991a4",
+                    "at": 1798306765760,
+                    "incoming": {
+                      "name": "Diane Seybering",
+                      "number": "18",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Chalina Lederer",
+                      "number": "8",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "1079ba57-777b-4f3b-bbcb-b25934625c48",
+                    "at": 1798306718808,
+                    "incoming": {
+                      "name": "Isabel Zimmerman",
+                      "number": "12",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Zoé-Marie Lengersdorf",
+                      "number": "6",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "834e43d9-5737-479c-a07c-d12d41d799b6",
+                    "at": 1798306714231,
+                    "incoming": {
+                      "name": "Emilia Jordan",
+                      "number": "9",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Franziska Heil",
+                      "number": "11",
+                      "libero": false,
+                      "captain": false
+                    }
+                  }
+                ],
+                "timeouts": 2,
+                "staff": [
+                  "Matthias Pack",
+                  "Jürgen Wagner",
+                  "Anna Marie Church"
+                ]
+              }
+            ],
+            "at": "2026-12-26T17:49:15.968000+00:00",
+            "finished": false,
+            "sets": [
+              0,
+              2
+            ],
+            "setNumber": 3,
+            "points": [
+              22,
+              23
+            ]
+          }
         },
         {
           "setScores": [],
