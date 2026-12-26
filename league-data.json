@@ -43465,7 +43465,9 @@
           "venue": "CU Arena (21147 Hamburg)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=12194&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781910341&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "e858e063-9b3e-446f-98d6-718fe869788a"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -57574,7 +57576,9 @@
           "venue": "Sparkassen-Arena (31137 Hildesheim)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=11985&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781909241&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "3f908246-921e-43ea-b777-58d13aab19d2"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -57589,7 +57593,9 @@
           "venue": "LKH Arena (21339 Lüneburg)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=749753858&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781909253&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "71b508cb-a68b-41b9-98ad-01e14c94c623"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -69944,7 +69950,9 @@
           "venue": "Kardinal von Galen GS (49479 Ibbenbüren)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=11275&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781914436&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "7345d8bc-abf2-4940-b23b-70969cb9f4de"
+          ],
           "report": null,
           "season": "2026/27"
         },
