@@ -43368,18 +43368,25 @@
           ],
           "report": null,
           "season": "2026/27",
-          "liveStatus": "SAMS meldete Spielbeginn",
-          "liveChecked": "2026-12-26T17:49:15.968000+00:00",
+          "liveStatus": "SAMS meldete Spielende",
+          "liveChecked": "2026-12-26T18:41:59.352000+00:00",
           "lineup": {
             "teams": [
               {
                 "court": [
                   {
+                    "name": "Sara Pustahija",
+                    "number": "99",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
                     "name": "Roos Wessels",
                     "number": "4",
                     "libero": false,
                     "captain": false,
-                    "server": true
+                    "server": false
                   },
                   {
                     "name": "Kea Marie Dargel",
@@ -43396,22 +43403,15 @@
                     "server": false
                   },
                   {
-                    "name": "Rachel Joy Gomez",
-                    "number": "17",
-                    "libero": false,
-                    "captain": true,
+                    "name": "Emma Burda",
+                    "number": "10",
+                    "libero": true,
+                    "captain": false,
                     "server": false
                   },
                   {
                     "name": "Sanne Konijnenberg",
                     "number": "11",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Sara Pustahija",
-                    "number": "99",
                     "libero": false,
                     "captain": false,
                     "server": false
@@ -43425,16 +43425,16 @@
                     "captain": false
                   },
                   {
-                    "name": "Emma Burda",
-                    "number": "10",
-                    "libero": true,
-                    "captain": false
-                  },
-                  {
                     "name": "Marharyta Geiko",
                     "number": "3",
                     "libero": false,
                     "captain": false
+                  },
+                  {
+                    "name": "Rachel Joy Gomez",
+                    "number": "17",
+                    "libero": false,
+                    "captain": true
                   },
                   {
                     "name": "Cayetana López Rey",
@@ -43499,7 +43499,7 @@
                     }
                   }
                 ],
-                "timeouts": 2,
+                "timeouts": 1,
                 "staff": [
                   "Paul Sens",
                   "Jochen Schöps",
@@ -43509,10 +43509,24 @@
               {
                 "court": [
                   {
-                    "name": "Pippa Molenaar",
-                    "number": "1",
-                    "libero": true,
+                    "name": "Isabel Zimmerman",
+                    "number": "12",
+                    "libero": false,
                     "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Madison Scheer",
+                    "number": "15",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Esther Spöler",
+                    "number": "3",
+                    "libero": false,
+                    "captain": true,
                     "server": false
                   },
                   {
@@ -43530,23 +43544,9 @@
                     "server": false
                   },
                   {
-                    "name": "Diane Seybering",
-                    "number": "18",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Isabel Zimmerman",
-                    "number": "12",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Elena Kömmling",
-                    "number": "7",
-                    "libero": false,
+                    "name": "Pippa Molenaar",
+                    "number": "1",
+                    "libero": true,
                     "captain": false,
                     "server": false
                   }
@@ -43555,6 +43555,12 @@
                   {
                     "name": "Franziska Heil",
                     "number": "11",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Elena Kömmling",
+                    "number": "7",
                     "libero": false,
                     "captain": false
                   },
@@ -43571,28 +43577,22 @@
                     "captain": false
                   },
                   {
-                    "name": "Madison Scheer",
-                    "number": "15",
-                    "libero": false,
-                    "captain": false
-                  },
-                  {
                     "name": "Lena Schultze",
                     "number": "16",
                     "libero": false,
                     "captain": false
                   },
                   {
-                    "name": "Esther Spöler",
-                    "number": "3",
+                    "name": "Diane Seybering",
+                    "number": "18",
                     "libero": false,
-                    "captain": true
+                    "captain": false
                   }
                 ],
                 "swaps": [
                   {
-                    "id": "6300800c-a767-4aa6-bf69-a560cb8991a4",
-                    "at": 1798306765760,
+                    "id": "4654c017-5926-427f-9b45-cab7246307c9",
+                    "at": 1798310099922,
                     "incoming": {
                       "name": "Diane Seybering",
                       "number": "18",
@@ -43607,33 +43607,33 @@
                     }
                   },
                   {
-                    "id": "1079ba57-777b-4f3b-bbcb-b25934625c48",
-                    "at": 1798306718808,
+                    "id": "7dadb02a-424d-47f5-bfd9-199339e2d884",
+                    "at": 1798309984428,
                     "incoming": {
-                      "name": "Isabel Zimmerman",
-                      "number": "12",
+                      "name": "Chalina Lederer",
+                      "number": "8",
                       "libero": false,
                       "captain": false
                     },
                     "outgoing": {
-                      "name": "Zoé-Marie Lengersdorf",
-                      "number": "6",
+                      "name": "Diane Seybering",
+                      "number": "18",
                       "libero": false,
                       "captain": false
                     }
                   },
                   {
-                    "id": "834e43d9-5737-479c-a07c-d12d41d799b6",
-                    "at": 1798306714231,
+                    "id": "19bc8022-0c9b-4705-b97a-5c50950d9cf3",
+                    "at": 1798309689416,
                     "incoming": {
-                      "name": "Emilia Jordan",
-                      "number": "9",
+                      "name": "Madison Scheer",
+                      "number": "15",
                       "libero": false,
                       "captain": false
                     },
                     "outgoing": {
-                      "name": "Franziska Heil",
-                      "number": "11",
+                      "name": "Elena Kömmling",
+                      "number": "7",
                       "libero": false,
                       "captain": false
                     }
@@ -43647,16 +43647,16 @@
                 ]
               }
             ],
-            "at": "2026-12-26T17:49:15.968000+00:00",
-            "finished": false,
+            "at": "2026-12-26T18:41:59.352000+00:00",
+            "finished": true,
             "sets": [
-              0,
+              3,
               2
             ],
-            "setNumber": 3,
+            "setNumber": 5,
             "points": [
-              22,
-              23
+              15,
+              13
             ]
           }
         },
