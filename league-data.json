@@ -44363,7 +44363,9 @@
           "venue": "Cyberport Arena (01277 Dresden)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10945&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781910397&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "2552b36e-1075-4487-8aae-a99e6d734aa6"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -58596,26 +58598,12 @@
           ],
           "report": null,
           "season": "2026/27",
-          "liveStatus": "SAMS meldete Spielbeginn",
-          "liveChecked": "2026-12-27T17:37:04.514000+00:00",
+          "liveStatus": "SAMS meldete Spielende",
+          "liveChecked": "2026-12-27T19:01:01.193000+00:00",
           "lineup": {
             "teams": [
               {
                 "court": [
-                  {
-                    "name": "Elliot Collard",
-                    "number": "3",
-                    "libero": false,
-                    "captain": false,
-                    "server": true
-                  },
-                  {
-                    "name": "Andrei Druta",
-                    "number": "1",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  },
                   {
                     "name": "Cole Ketrzynski",
                     "number": "15",
@@ -58643,12 +58631,32 @@
                     "libero": false,
                     "captain": false,
                     "server": false
+                  },
+                  {
+                    "name": "Jacob Reilly",
+                    "number": "6",
+                    "libero": true,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Andrei Druta",
+                    "number": "1",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
                   }
                 ],
                 "bench": [
                   {
                     "name": "Tom Borchert",
                     "number": "4",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Elliot Collard",
+                    "number": "3",
                     "libero": false,
                     "captain": false
                   },
@@ -58677,12 +58685,6 @@
                     "captain": false
                   },
                   {
-                    "name": "Jacob Reilly",
-                    "number": "6",
-                    "libero": true,
-                    "captain": false
-                  },
-                  {
                     "name": "Sebastian Lucas Rösler",
                     "number": "10",
                     "libero": false,
@@ -58691,11 +58693,11 @@
                 ],
                 "swaps": [
                   {
-                    "id": "2e3a35ee-7557-40fa-8621-05d27f520bf0",
-                    "at": 1798391867193,
+                    "id": "542d488d-c3ff-4ac1-85b5-c00cd462de3a",
+                    "at": 1798397025025,
                     "incoming": {
-                      "name": "Jacob Harris",
-                      "number": "8",
+                      "name": "Jesse Delancy",
+                      "number": "18",
                       "libero": false,
                       "captain": false
                     },
@@ -58707,24 +58709,8 @@
                     }
                   },
                   {
-                    "id": "e98c9f03-bb0d-4402-9f66-21172b4c4df3",
-                    "at": 1798391705074,
-                    "incoming": {
-                      "name": "Andrei Druta",
-                      "number": "1",
-                      "libero": false,
-                      "captain": false
-                    },
-                    "outgoing": {
-                      "name": "Jesse Delancy",
-                      "number": "18",
-                      "libero": false,
-                      "captain": false
-                    }
-                  },
-                  {
-                    "id": "cae17167-110d-4d8c-a297-e0b5a0521df1",
-                    "at": 1798391410586,
+                    "id": "5593d4af-4974-460a-b928-6ddbfaa0f018",
+                    "at": 1798396928945,
                     "incoming": {
                       "name": "Elliot Collard",
                       "number": "3",
@@ -58737,9 +58723,25 @@
                       "libero": false,
                       "captain": false
                     }
+                  },
+                  {
+                    "id": "6e4d52e9-c175-4bc6-9a30-24098ea447ae",
+                    "at": 1798396872364,
+                    "incoming": {
+                      "name": "Lukas Pockrandt",
+                      "number": "9",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Elliot Collard",
+                      "number": "3",
+                      "libero": false,
+                      "captain": false
+                    }
                   }
                 ],
-                "timeouts": 0,
+                "timeouts": 1,
                 "staff": [
                   "Bradley Hudson",
                   "Jack Payne",
@@ -58748,20 +58750,6 @@
               },
               {
                 "court": [
-                  {
-                    "name": "Corey Mayotte",
-                    "number": "25",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Thom van der Ent",
-                    "number": "5",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  },
                   {
                     "name": "Niklas Uhl",
                     "number": "13",
@@ -58777,9 +58765,9 @@
                     "server": false
                   },
                   {
-                    "name": "Damir Cebotar",
-                    "number": "2",
-                    "libero": true,
+                    "name": "Samuel Peters",
+                    "number": "23",
+                    "libero": false,
                     "captain": false,
                     "server": false
                   },
@@ -58787,6 +58775,20 @@
                     "name": "Paul Klimm",
                     "number": "12",
                     "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Corey Mayotte",
+                    "number": "25",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Damir Cebotar",
+                    "number": "2",
+                    "libero": true,
                     "captain": false,
                     "server": false
                   }
@@ -58817,12 +58819,6 @@
                     "captain": true
                   },
                   {
-                    "name": "Samuel Peters",
-                    "number": "23",
-                    "libero": false,
-                    "captain": false
-                  },
-                  {
                     "name": "Jakob Schwarz",
                     "number": "14",
                     "libero": false,
@@ -58833,26 +58829,81 @@
                     "number": "11",
                     "libero": false,
                     "captain": false
+                  },
+                  {
+                    "name": "Thom van der Ent",
+                    "number": "5",
+                    "libero": false,
+                    "captain": false
                   }
                 ],
-                "swaps": [],
-                "timeouts": 0,
+                "swaps": [
+                  {
+                    "id": "16c8935d-e42d-477b-84e3-6cbbe751c999",
+                    "at": 1798397768392,
+                    "incoming": {
+                      "name": "Ky Landers",
+                      "number": "1",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Jakob Schwarz",
+                      "number": "14",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "842a6665-96ee-4b3c-9dbb-ed3e2fcd1711",
+                    "at": 1798397640829,
+                    "incoming": {
+                      "name": "Jakob Schwarz",
+                      "number": "14",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Ky Landers",
+                      "number": "1",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "6bb6b8f5-5ec1-46f4-9311-2225cc85238e",
+                    "at": 1798397475277,
+                    "incoming": {
+                      "name": "Samuel Peters",
+                      "number": "23",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Denir Hadzic",
+                      "number": "3",
+                      "libero": false,
+                      "captain": false
+                    }
+                  }
+                ],
+                "timeouts": 2,
                 "staff": [
                   "Guido Görtzen",
                   "Sophie Martin"
                 ]
               }
             ],
-            "at": "2026-12-27T17:37:04.514000+00:00",
-            "finished": false,
+            "at": "2026-12-27T19:01:01.193000+00:00",
+            "finished": true,
             "sets": [
-              0,
-              2
+              2,
+              3
             ],
-            "setNumber": 3,
+            "setNumber": 5,
             "points": [
-              15,
-              14
+              18,
+              20
             ]
           }
         },
