@@ -65,11 +65,17 @@ header small:has(~ button[hidden]) { margin-left: auto; }
 #currentMatch { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 14px; }
 
 /* Start page */
-.start { display: grid; place-items: start center; flex: 1; min-height: 0; overflow: auto; padding: 16px; }
-.start section { width: min(100%, 600px); padding: 24px; margin: auto; }
+.start { display: grid; grid-template-columns: repeat(2, minmax(0, 600px)); gap: 16px; align-items: start; justify-content: center; flex: 1; min-height: 0; overflow: auto; padding: 16px; }
+.start section { padding: 24px; margin: 0; }
 .start h2 { margin-top: 18px; }
 .start button { width: 100%; margin: 6px 0; }
 #todayFixtureLinks button, #openNext { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+#overview { position: sticky; top: 0; max-height: 100%; overflow: auto; }
+#overview h2 { margin-top: 0; }
+#overview h3 { margin: 16px 0 4px; }
+#overview button { height: auto; padding: 10px 14px; display: grid; gap: 2px; text-align: left; }
+#overview button.running { border-color: var(--accent); box-shadow: inset 4px 0 var(--accent); }
+#overview small { color: var(--muted); font-size: 13px; font-weight: 400; }
 
 /* Match view */
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 10px; padding: 10px; overflow: hidden; }
@@ -203,6 +209,8 @@ main.fieldOnly .fieldHeading { width: min(100%, 640px); align-self: center; }
 }
 /* Phones and narrow Split View: one page, the score stays on top */
 @media (max-width: 700px) {
+  .start { grid-template-columns: minmax(0, 1fr); }
+  #overview { position: static; max-height: none; overflow: visible; }
   body:has(main:not([hidden])) { height: auto; min-height: 100dvh; overflow: visible; }
   header { flex-wrap: wrap; }
   #currentMatch { order: 6; flex-basis: 100%; }

@@ -248,6 +248,48 @@ def check_today_fixture(browser, url):
     context.close()
 
 
+def check_overview_list(browser, url):
+    """All of today's matches are listed beside the selection, grouped by their last reported state."""
+    data = json.loads((ROOT / 'league-data.json').read_text())
+    chosen = [('frauen-1', 'Läuft'), ('maenner-1', 'Müsste laufen'), ('sued', 'Heute später'), ('nord', 'Beendet')]
+    for league in data['leagues'].values():
+        league['games'] = [game for game in league['games'] if (game['date'] or '')[:10] != '2026-12-29']
+    games = {}
+    for division, group in chosen:
+        game = next(game for game in data['leagues'][division]['games'] if game['date'] and not game['result'])
+        game.update(date='2026-12-29T21:00' if group == 'Heute später' else '2026-12-29T19:00',
+                    lineup=None, setScores=[], liveStatus=None, liveChecked=None, conflicts=[])
+        games[group] = game
+    games['Läuft'].update(liveStatus='SAMS meldete Spielbeginn', liveChecked='2026-12-29T18:20:00+00:00')
+    games['Beendet'].update(result=[3, 1])
+    context = browser.new_context(viewport={'width': 1180, 'height': 820}, service_workers='block')
+    context.route('https://**/*', lambda route: route.abort())
+    context.route('**/league-data.json?*', lambda route: route.fulfill(json=data))
+    context.route('**/sued-fallback.json', lambda route: route.abort())
+    context.route('**/match-squads.json?*', lambda route: route.fulfill(json={'matches': {}}))
+    page = context.new_page()
+    page.clock.set_fixed_time(datetime(2026, 12, 29, 19, 30, tzinfo=ZoneInfo('Europe/Berlin')))
+    page.goto(url)
+    expect(page.locator('#overview h3')).to_have_text([f'{group} (1)' for _, group in chosen])
+    buttons = page.locator('#overview button')
+    assert buttons.evaluate_all('items => items.map(item => item.dataset.fixture)') == [games[group]['id'] for _, group in chosen]
+    expect(buttons.nth(0)).to_contain_text('Stand 19:20 Uhr')
+    expect(buttons.nth(3)).to_contain_text('3:1')
+    left, right = (page.locator(part).bounding_box() for part in ('.start section >> nth=0', '#overview'))
+    assert left['x'] + left['width'] <= right['x'] and abs(left['y'] - right['y']) < 2
+    buttons.nth(1).click()
+    expect(page.locator('#matchInfo')).to_contain_text(f"Spiel {games['Müsste laufen']['number']}")
+    page.locator('#changeGame').click()
+    page.set_viewport_size({'width': 390, 'height': 844})
+    assert page.locator('#overview').bounding_box()['x'] < 30
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.clock.set_fixed_time(datetime(2026, 12, 30, 9, tzinfo=ZoneInfo('Europe/Berlin')))
+    page.reload()
+    expect(page.locator('#overviewStatus')).to_contain_text('Heute stehen')
+    expect(buttons).to_have_count(0)
+    context.close()
+
+
 def verify_briefing(page, league, number):
     game = next(game for game in league['games'] if game['number'] == number)
     expect(page.locator('#compareTable tbody tr')).to_have_count(8)
@@ -829,6 +871,7 @@ CHECKS = {
     'crop-ipad': lambda browser, url, data: check_bench_crop(browser, url, IPADS),
     'crop-other': lambda browser, url, data: check_bench_crop(browser, url, OTHER_SCREENS),
     'requested-ticker': lambda browser, url, data: check_requested_ticker_and_stream_choice(browser, url),
+    'overview-list': lambda browser, url, data: check_overview_list(browser, url),
     'today': lambda browser, url, data: check_today_fixture(browser, url),
     'squad': check_matchday_squad,
     'outage': check_final_and_outage,

@@ -10,7 +10,7 @@
 </head>
 <body>
   <header>
-    <small id="siteVersion">Version 46</small>
+    <small id="siteVersion">Version 47</small>
     <h1><span>VBL</span> Match Center</h1>
     <time id="todayDate" class="muted" hidden></time>
     <p id="currentMatch" hidden></p>
@@ -52,6 +52,11 @@
         </form>
       </details>
       <p id="startError" role="status"></p>
+    </section>
+    <section id="overview" aria-labelledby="overviewTitle">
+      <h2 id="overviewTitle">Alle Spiele heute</h2>
+      <p id="overviewStatus" class="muted" role="status">Spielplan wird geladen …</p>
+      <div id="overviewGroups"></div>
     </section>
   </div>
   <main id="dashboard" hidden>

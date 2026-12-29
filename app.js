@@ -108,6 +108,64 @@ function updateTeamOptions() {
   updateFixtureList();
 }
 
+function startConfirmation({ league, game }) {
+  const entry = game.tickerIds.length === 1 ? squadEntries[game.tickerIds[0]] : null;
+  return matchConfirmation(game, league.fetched, entry, read(`sge-confirmed-v1-${game.id}`));
+}
+
+// A match that runs past midnight still belongs to the day it started on.
+function playsToday(item, day, now) {
+  const matchday = item.game.date.slice(0, 10);
+  if (matchday >= day) return matchday === day;
+  const state = startConfirmation(item);
+  return !state.endedAt && tickerLiveConfirmed(item.game, state, now.getTime());
+}
+
+/** Our own reports lag behind the ticker, so a running match is always shown with the time of its report. */
+function overviewEntry(item) {
+  const { game } = item;
+  const { final, endedAt, reported, lineup, score } = startConfirmation(item);
+  const kickoff = `${game.date.slice(11)} Uhr`;
+  if (final || endedAt) return { ...item, group: 'Beendet', kickoff, status: final ? final.value.join(':') : 'Ergebnis folgt' };
+  const begun = game.liveStatus === 'SAMS meldete Spielbeginn' ? game.liveChecked : null;
+  const seen = [score?.at, lineup?.at, reported?.started && reported.at, begun]
+    .filter(at => Number.isFinite(Date.parse(at))).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+  if (seen) return { ...item, group: 'Läuft', kickoff, status: `Stand ${formatter.format(new Date(seen)).slice(-5)} Uhr` };
+  return kickoffPassed(game) ? { ...item, group: 'Müsste laufen', kickoff, status: 'Beginn noch nicht gemeldet' }
+    : { ...item, group: 'Heute später', kickoff, status: '' };
+}
+
+function updateOverview(day, now) {
+  const leagues = Object.values(snapshot.leagues);
+  const entries = leagues.flatMap(league => league.games.filter(game => game.date).map(game => ({ league, game })))
+    .filter(item => playsToday(item, day, now)).map(overviewEntry)
+    .sort((a, b) => a.game.date.localeCompare(b.game.date) || a.league.name.localeCompare(b.league.name));
+  el('overviewStatus').textContent = !leagues.length ? 'Spielplan wird geladen …'
+    : entries.length ? 'Antippen öffnet das Spiel. Erscheint das Feld dort nicht von selbst, auf „Ticker laden“ tippen.' : 'Heute stehen keine Bundesliga-Spiele im Spielplan.';
+  const target = el('overviewGroups');
+  const focused = target.contains(document.activeElement) ? document.activeElement.dataset.fixture : null;
+  target.replaceChildren(...['Läuft', 'Müsste laufen', 'Heute später', 'Beendet'].flatMap(group => {
+    const members = entries.filter(entry => entry.group === group);
+    if (!members.length) return [];
+    const heading = document.createElement('h3');
+    heading.textContent = `${group} (${members.length})`;
+    return [heading, ...members.map(({ league, game, kickoff, status }) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.fixture = game.id;
+      button.classList.toggle('running', group === 'Läuft');
+      const teams = document.createElement('strong');
+      teams.textContent = `${league.teams[game.home].name} – ${league.teams[game.away].name}`;
+      const details = document.createElement('small');
+      details.textContent = [kickoff, league.name, status].filter(Boolean).join(' · ');
+      button.append(teams, details);
+      button.onclick = () => open({ fixture: game.id });
+      return button;
+    })];
+  }));
+  if (focused) [...target.querySelectorAll('button')].find(button => button.dataset.fixture === focused)?.focus();
+}
+
 function updateFixtureList() {
   const now = new Date();
   const label = el('todayDate');
@@ -120,13 +178,8 @@ function updateFixtureList() {
   const day = berlinDay.format(now);
   const name = ({ league, game }) => `${league.teams[game.home].name} – ${league.teams[game.away].name} · ${dateLabel(game.date)}`;
   const byDate = (a, b) => a.game.date.localeCompare(b.game.date);
-  const today = fixtures.filter(({ game, league }) => {
-    if (game.date.slice(0, 10) === day) return true;
-    if (game.date.slice(0, 10) > day) return false;
-    const entry = game.tickerIds.length === 1 ? squadEntries[game.tickerIds[0]] : null;
-    const state = matchConfirmation(game, league.fetched, entry, read(`sge-confirmed-v1-${game.id}`));
-    return !state.endedAt && tickerLiveConfirmed(game, state, now.getTime());
-  }).sort(byDate);
+  const today = fixtures.filter(item => playsToday(item, day, now)).sort(byDate);
+  updateOverview(day, now);
   const todayIds = new Set(today.map(({ game }) => game.id));
   const todaySection = el('todayFixtures');
   todaySection.hidden = !today.length;
