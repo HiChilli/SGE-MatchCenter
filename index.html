@@ -2,16 +2,18 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e2133">
   <title>VBL Match Center</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <header>
-    <small id="siteVersion">Version 45</small>
-    <h1>VBL Match Center</h1>
+    <small id="siteVersion">Version 46</small>
+    <h1><span>VBL</span> Match Center</h1>
     <time id="todayDate" class="muted" hidden></time>
+    <p id="currentMatch" hidden></p>
     <button id="changeGame" hidden>Spiel wechseln</button>
   </header>
   <div id="start" class="start">
@@ -56,9 +58,17 @@
     <section class="fieldPanel" aria-label="Spielaufstellung">
       <div class="fieldHeading">
         <h2 id="fieldTitle">Live-Aufstellung</h2>
+        <div id="setPicker" class="setPicker" role="group" aria-label="Laufender Satz zum Ausrichten des Spielfelds" hidden>
+          <span aria-hidden="true">Satz</span>
+          <button type="button" data-set="1" aria-label="Satz 1">1</button>
+          <button type="button" data-set="2" aria-label="Satz 2">2</button>
+          <button type="button" data-set="3" aria-label="Satz 3">3</button>
+          <button type="button" data-set="4" aria-label="Satz 4">4</button>
+          <button type="button" data-set="5" aria-label="Satz 5">5</button>
+        </div>
         <button id="fieldOnly" type="button" aria-controls="tickerViewport savedLineup" aria-pressed="false" hidden>Vollbild</button>
-        <button id="tickerFallback" type="button" hidden>Gesicherter Stand</button>
-        <a id="fieldTicker" target="_blank" rel="noopener noreferrer" hidden>Offizieller Ticker ↗</a>
+        <button id="tickerFallback" type="button" hidden>Sicherung</button>
+        <a id="fieldTicker" target="_blank" rel="noopener noreferrer" aria-label="Offizieller Ticker in neuem Fenster" hidden>Ticker ↗</a>
       </div>
       <div id="tickerViewport" hidden>
         <div id="courtStage">
@@ -74,7 +84,7 @@
       <p id="fieldSource" role="status" hidden></p>
       <div id="savedLineup" class="savedLineup" hidden></div>
     </section>
-    <div class="ticker" tabindex="0" aria-label="Kommentatoren-Briefing">
+    <div class="sidebar">
       <section id="scoreCard" hidden aria-labelledby="scoreHeading">
         <h2 id="scoreHeading" role="status">Spielstand</h2>
         <div id="scoreViewport" hidden>
@@ -84,47 +94,72 @@
         <p id="scoreFixtureMeta" class="muted" hidden></p>
         <p id="scoreFinal" hidden></p>
         <ol id="finalSetRows" aria-label="Offizielle Satzstände" hidden></ol>
-        <p id="confirmedScore" class="muted"></p>
-        <p id="streamPanel" class="streamPanel" hidden>
+        <div id="streamPanel" class="streamPanel" hidden>
           <a id="streamLink" target="_blank" rel="noopener noreferrer"></a>
-          <span id="streamStatus" class="muted"></span>
-        </p>
-      </section>
-      <section id="rosterPanel" aria-labelledby="rosterHeading" hidden>
-        <div class="rosterHeading">
-          <h2 id="rosterHeading">Spieltagskader</h2>
-          <a id="rosterTickerLink" target="_blank" rel="noopener noreferrer" hidden>Offizieller Ticker ↗</a>
+          <div id="streamOptions" class="links" hidden></div>
         </div>
-        <p id="rosterSource" class="muted"></p>
-        <div id="matchRosters" class="matchRosters">
-          <div role="group" aria-labelledby="homeRosterTitle">
-            <h3 id="homeRosterTitle">Heim</h3>
-            <ul id="homeBench" class="bench"></ul>
-          </div>
-          <div role="group" aria-labelledby="awayRosterTitle">
-            <h3 id="awayRosterTitle">Gast</h3>
-            <ul id="awayBench" class="bench"></ul>
-          </div>
+        <p id="confirmedScore" class="muted"></p>
+      </section>
+      <p id="dataConflict" class="dataWarning" role="status" hidden></p>
+      <div id="tabs" class="tabs" role="tablist" aria-label="Informationen zum Spiel">
+        <button type="button" role="tab" id="tab-squad" data-tab="squad" aria-controls="panel-squad">Kader</button>
+        <button type="button" role="tab" id="tab-form" data-tab="form" aria-controls="panel-form">Form</button>
+        <button type="button" role="tab" id="tab-briefing" data-tab="briefing" aria-controls="panel-briefing">Briefing</button>
+        <button type="button" role="tab" id="tab-notes" data-tab="notes" aria-controls="panel-notes">Notizen</button>
+      </div>
+      <div class="ticker">
+        <div id="panel-squad" role="tabpanel" aria-labelledby="tab-squad" tabindex="0">
+          <section id="rosterPanel" aria-labelledby="rosterHeading" hidden>
+            <div class="rosterHeading">
+              <h2 id="rosterHeading">Spieltagskader</h2>
+              <a id="rosterTickerLink" target="_blank" rel="noopener noreferrer" hidden>Offizieller Ticker ↗</a>
+            </div>
+            <div id="matchRosters" class="matchRosters">
+              <div role="group" aria-labelledby="homeRosterTitle">
+                <h3 id="homeRosterTitle">Heim</h3>
+                <ul id="homeBench" class="bench"></ul>
+              </div>
+              <div role="group" aria-labelledby="awayRosterTitle">
+                <h3 id="awayRosterTitle">Gast</h3>
+                <ul id="awayBench" class="bench"></ul>
+              </div>
+            </div>
+            <p id="rosterSource" class="muted"></p>
+          </section>
         </div>
-      </section>
-      <section>
-        <h2 id="matchTitle">Kommentatoren-Briefing</h2>
-        <p id="matchInfo" role="status"></p>
-        <p id="resultSource" class="muted" hidden></p>
-        <p id="venue"></p>
-        <p id="dataStatus" class="muted"></p>
-        <p id="dataConflict" class="dataWarning" role="status" hidden></p>
-        <div id="compareTable"></div>
-        <div id="facts"></div>
-        <div id="sources" class="links"></div>
-        <button id="refresh">Daten aktualisieren</button>
-      </section>
-      <section id="notesSection" hidden>
-        <h2>Persönliche Notizen</h2>
-        <label for="notes">Notizen zu dieser Begegnung</label>
-        <textarea id="notes"></textarea>
-        <p id="notesStatus" class="muted" role="status"></p>
-      </section>
+        <div id="panel-form" role="tabpanel" aria-labelledby="tab-form" tabindex="0" hidden>
+          <section>
+            <h2>Form und Tabelle</h2>
+            <div id="formTable"></div>
+            <p id="formSource" class="muted"></p>
+          </section>
+        </div>
+        <div id="panel-briefing" role="tabpanel" aria-labelledby="tab-briefing" tabindex="0" hidden>
+          <section>
+            <h2 id="matchTitle">Kommentatoren-Briefing</h2>
+            <p id="matchInfo" role="status"></p>
+            <p id="resultSource" class="muted" hidden></p>
+            <p id="venue"></p>
+            <p id="streamStatus" class="muted"></p>
+            <p id="dataStatus" class="muted"></p>
+            <button id="refresh" type="button">Daten aktualisieren</button>
+          </section>
+          <section id="compareTable"></section>
+          <section id="facts"></section>
+          <section class="sourceSection">
+            <h3>Quellen</h3>
+            <div id="sources" class="links"></div>
+          </section>
+        </div>
+        <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" tabindex="0" hidden>
+          <section id="notesSection" hidden>
+            <h2>Persönliche Notizen</h2>
+            <label for="notes">Notizen zu dieser Begegnung</label>
+            <textarea id="notes"></textarea>
+            <p id="notesStatus" class="muted" role="status"></p>
+          </section>
+        </div>
+      </div>
     </div>
   </main>
 </body>

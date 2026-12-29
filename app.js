@@ -1,5 +1,5 @@
 import { teamBriefing } from './team-briefing.js';
-import { airDistance, applySouthFallback, applyStreamData, confirmedStreamId, courtAndBench, defaultTeam, findFixture, matchConfirmation, newestSnapshots, parseMatchLink, teamFixtures, teamSchedule } from './match-data.js';
+import { airDistance, applySouthFallback, applyStreamData, confirmedStreamId, confirmedSet, courtAndBench, courtWidth, defaultTeam, findFixture, matchConfirmation, newestSnapshots, parseMatchLink, teamFixtures, teamSchedule, tickerLayout } from './match-data.js';
 
 const el = id => document.getElementById(id);
 const read = (key, fallback = null) => {
@@ -46,10 +46,12 @@ function refreshSnapshot() {
   }
   const fallback = southFallback || download('./sued-fallback.json').catch(() => null);
   const feeds = Promise.allSettled(urls.map(url => download(`${url}?ts=${Date.now()}`)));
-  const streams = download(`./stream-data.json?ts=${Date.now()}`).catch(() => null);
-  request = Promise.all([feeds, fallback, streams]).then(([results, alternate, freshStreams]) => {
-    streamUnavailable = freshStreams?.version !== 1 || !freshStreams.matches
-      || !Number.isFinite(Date.parse(freshStreams.checked));
+  const streams = Promise.allSettled(urls.map(url => download(`${url.replace('league-data', 'stream-data')}?ts=${Date.now()}`)));
+  request = Promise.all([feeds, fallback, streams]).then(([results, alternate, streamResults]) => {
+    const [freshStreams] = streamResults.map(result => result.value)
+      .filter(value => value?.version === 1 && value.matches && Number.isFinite(Date.parse(value.checked)))
+      .sort((a, b) => Date.parse(b.checked) - Date.parse(a.checked));
+    streamUnavailable = !freshStreams;
     if (!streamUnavailable && (!streamData || Date.parse(freshStreams.checked) >= Date.parse(streamData.checked))) {
       streamData = freshStreams;
       save(streamStore, streamData);
@@ -254,6 +256,7 @@ function listCell(cell, values) {
         score.className = value.won ? 'formWin' : 'formLoss';
         score.textContent = value.result;
         item.append(' · ', score);
+        if (value.fromTicker) item.append(' *');
       }
     }
     list.append(item);
@@ -327,49 +330,48 @@ const scoreViewport = el('scoreViewport');
 const scoreFrame = el('scoreTicker');
 const tickerBenches = el('tickerBenches');
 const benchFrames = [el('homeBenchTicker'), el('awayBenchTicker')];
-// Original field crop from 938567824, in the ticker's desktop coordinates.
-const courtWidth = 380;
-const courtHeight = 562;
-const benchRowHeight = 93;
-const setRowHeight = 28;
 let tickerCrop;
 let failedTickerAddress;
+let requestedTickerAddress;
 let tickerRetry;
 const tickerRetryDelay = 5000;
 
-function setTickerCrop(game, { lineup, reported, score }) {
-  const started = Boolean(reported?.started || score || lineup || game?.liveStatus === 'SAMS meldete Spielbeginn');
-  const sets = Math.max(1, score?.setNumber || 0, score?.rows?.length || 0, lineup?.setNumber || 0);
-  const benches = [0, 1].map(side => {
-    const squad = lineup?.teams?.[side];
-    const roster = reported?.teams?.[side]?.players;
-    if (started && squad) return courtAndBench(squad)?.bench.length;
-    return roster?.length ? Math.max(0, roster.length - (started ? 6 : 0)) : undefined;
+const pickedSetKey = game => `sge-set-v1-${game.id}`;
+const kickoffPassed = game => Boolean(game?.date) && localKickoff(Date.now()) >= game.date;
+
+function setTickerCrop(game, confirmation) {
+  const picked = game ? read(pickedSetKey(game)) : null;
+  tickerCrop = tickerLayout(game, confirmation, {
+    pickedSet: picked?.set, pickedAt: picked?.at,
+    now: Date.now(), kickoff: kickoffPassed(game) ? 0 : Infinity,
   });
-  // Offsets are relative to the official detail page, whose header adds one row per set.
-  const updated = Math.max(...[lineup?.at, score?.at, reported?.at].map(Date.parse).filter(Number.isFinite));
-  // The host page cannot read the cross-origin frame's current geometry.
-  // Leave the whole lineup in view until the crop can use a recent, coherent snapshot.
-  if (benches.some(count => !Number.isInteger(count))
-    || (started && (Date.now() - updated > 90_000 || (lineup?.setNumber && lineup.setNumber !== sets)))) {
-    tickerCrop = { courtTop: 350, height: 1404, benches: [{ height: 0 }, { height: 0 }] };
-    return;
+}
+
+function updateSetPicker(game, confirmation) {
+  const picker = el('setPicker');
+  picker.hidden = tickerViewport.hidden || !tickerCrop?.exact || !(kickoffPassed(game) || confirmation.reported?.started);
+  if (picker.hidden) return;
+  const known = confirmedSet(confirmation);
+  const picked = read(pickedSetKey(game))?.set;
+  for (const button of picker.querySelectorAll('button')) {
+    const set = Number(button.dataset.set);
+    button.disabled = set < known;
+    button.setAttribute('aria-pressed', String(set === tickerCrop.set));
+    button.onclick = () => {
+      save(pickedSetKey(game), picked === set ? null : { set, at: Date.now() });
+      repaintField();
+    };
   }
-  const benchTop = started ? 404 + sets * setRowHeight : 363;
-  const heights = [0, 1].map(side => Math.ceil((benches?.[side] ?? 0) / 6) * benchRowHeight);
-  const courtTop = benchTop + heights[0] + 21;
-  tickerCrop = { courtTop, height: courtHeight, benches: [
-    { top: benchTop, height: heights[0] },
-    { top: courtTop + courtHeight, height: heights[1] },
-  ] };
 }
 
 function fitTicker() {
   const { clientWidth: width, clientHeight: height } = tickerViewport;
   if (!width || !height || !tickerCrop) return;
   const { courtTop, height: fieldHeight, benches } = tickerCrop;
-  const benchScale = Math.min(1, Math.max(0, width - 8) / 2 / courtWidth);
-  const bankHeight = Math.max(...benches.map(bench => bench.height)) * benchScale;
+  const tallestBench = Math.max(...benches.map(bench => bench.height));
+  // Bench rows never take the space the court needs.
+  const benchScale = Math.min(1, Math.max(0, width - 8) / 2 / courtWidth, tallestBench ? height * 0.28 / tallestBench : 1);
+  const bankHeight = tallestBench * benchScale;
   const availableHeight = height - (bankHeight ? bankHeight + 8 : 0);
   const scale = Math.min(width / courtWidth, Math.max(0, availableHeight) / fieldHeight);
   tickerViewport.style.setProperty('--ticker-scale', scale);
@@ -459,9 +461,12 @@ function renderSavedLineup(teams, lineup, message) {
         : (side ? [3, 2, 1, 4, 5, 0] : [0, 5, 4, 1, 2, 3]).map(i => squad.court[i]);
       for (const player of order) {
         const card = document.createElement('span');
-        card.textContent = [player.number, player.name].filter(value => value != null && value !== '').join(' ');
+        const number = document.createElement('b');
+        number.textContent = player.number ?? '–';
+        card.append(number, ' ', player.name);
         positions.append(card);
       }
+      positions.classList.toggle('empty', !order.length);
       if (!order.length) positions.textContent = squad ? 'Bank leer' : 'Nicht bestätigt';
       group.append(positions);
       target.append(group);
@@ -481,14 +486,21 @@ function renderField(teams = [], game, confirmation = {}) {
   // A mapped UUID alone can still return the provider's overview before it opens the detail page.
   const detailConfirmed = Boolean(reported || lineup || score
     || (game?.liveStatus === 'SAMS meldete Spielbeginn' && Number.isFinite(Date.parse(game.liveChecked))));
+  const requested = Boolean(tickerAddress) && requestedTickerAddress === tickerAddress;
   setTickerCrop(game, confirmation);
-  showTickerFrames(endedAt, detailConfirmed);
+  showTickerFrames(endedAt, detailConfirmed || requested);
   fitTicker();
-  el('tickerFallback').hidden = tickerViewport.hidden;
+  updateSetPicker(game, confirmation);
+  const matchday = game?.date?.slice(0, 10) === berlinDay.format(new Date());
+  const toggle = el('tickerFallback');
+  toggle.hidden = tickerViewport.hidden && (!tickerAddress || Boolean(endedAt) || !navigator.onLine || !(detailConfirmed || matchday));
+  toggle.textContent = tickerViewport.hidden ? 'Ticker laden' : 'Sicherung';
   const live = tickerLiveConfirmed(game, confirmation);
   const latest = [lineup?.at, score?.at, reported?.at, game?.liveChecked]
     .filter(at => Number.isFinite(Date.parse(at))).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
-  const status = endedAt ? 'Partie beendet.' : live ? '' : 'Nicht live bestätigt.';
+  const status = live ? '' : detailConfirmed
+    ? 'Der Ausschnitt kommt direkt aus dem VBL-Ticker.'
+    : 'Auf Wunsch geladen. Bitte prüfe, ob der Ticker diese Partie zeigt.';
   if (tickerViewport.hidden) {
     const message = endedAt ? 'Partie beendet.' : !tickerAddress || !detailConfirmed
       ? 'Für diese Partie ist keine Ticker-Detailansicht bestätigt.'
@@ -499,7 +511,7 @@ function renderField(teams = [], game, confirmation = {}) {
     el('fieldTitle').textContent = 'Aufstellung im VBL-Ticker';
     el('fieldSource').hidden = !status;
     el('fieldSource').textContent = status && latest
-      ? `${status} Letzter bestätigter Stand: ${formatter.format(new Date(latest))} Uhr.` : status;
+      ? `${status} Eigene Bestätigung zuletzt: ${formatter.format(new Date(latest))} Uhr.` : status;
   }
   el('scoreCard').hidden = !game && !tickerAddress;
   if (!game) {
@@ -538,8 +550,15 @@ function renderField(teams = [], game, confirmation = {}) {
       const number = document.createElement('span');
       number.className = 'number';
       number.textContent = player.number || '–';
-      if (player.captain) number.textContent += ' (K)';
-      card.append(number, `${player.name}${player.libero ? ' (L)' : ''}`);
+      const name = document.createElement('span');
+      name.textContent = player.name;
+      const role = [player.captain && '(K)', player.libero && '(L)'].filter(Boolean).join(' ');
+      if (role) {
+        const note = document.createElement('small');
+        note.textContent = ` ${role}`;
+        name.append(note);
+      }
+      card.append(number, name);
       target.append(card);
     }
   }
@@ -562,7 +581,7 @@ function showScoreState(game, league, teams, { final, endedAt, reported, score }
   el('scoreHeading').textContent = endedAt ? 'Spielstand beendet'
     : tickerVisible && started ? 'Spielstand live'
       : scheduled ? 'Spielbeginn'
-      : 'Nicht live bestätigt';
+      : tickerVisible ? 'VBL-Ticker' : 'Nicht live bestätigt';
   const display = el('scoreFinal');
   const fixture = el('scoreFixture');
   const meta = el('scoreFixtureMeta');
@@ -575,7 +594,11 @@ function showScoreState(game, league, teams, { final, endedAt, reported, score }
       : score?.points ? score.points.join(':') : score?.sets ? `Sätze ${score.sets.join(':')}` : '';
   display.hidden = tickerVisible || !headline;
   display.textContent = headline;
-  el('confirmedScore').textContent = score
+  display.classList.toggle('words', !/^[\d:]+$/.test(headline));
+  // Next to the live frame an older score of our own would contradict the running one.
+  el('confirmedScore').textContent = tickerVisible ? score
+    ? `Punkte direkt aus dem VBL-Ticker · Sicherung ${formatter.format(new Date(score.at))} Uhr`
+    : 'Punkte direkt aus dem VBL-Ticker.' : score
     ? `Letzter bestätigter Stand · ${score.finished && score.rows?.length ? '' : scoreText(score) + ' · '}${score.source} · ${formatter.format(new Date(score.at))} Uhr`
     : scheduled ? 'Termin laut offiziellem Spielplan. Ein Spielstand folgt nach der ersten bestätigten Meldung.'
       : 'Für diese Begegnung wurden noch keine bestätigten Satzstände geladen.';
@@ -623,6 +646,11 @@ function render() {
   const found = findFixture(snapshot, selection);
   el('compareTable').replaceChildren();
   el('facts').replaceChildren();
+  el('formTable').replaceChildren();
+  el('formSource').textContent = '';
+  el('currentMatch').hidden = !found;
+  el('tabs').hidden = !found;
+  showTab(found ? activeTab : 'briefing');
   el('sources').replaceChildren();
   el('venue').textContent = '';
   el('dataStatus').textContent = '';
@@ -630,6 +658,7 @@ function render() {
   el('resultSource').hidden = true;
   el('notesSection').hidden = !found;
   el('streamPanel').hidden = !found;
+  el('streamStatus').textContent = '';
   notesKey = null;
   if (!found) {
     renderField();
@@ -651,7 +680,19 @@ function render() {
   const announced = !stream && announcement?.id && findFixture(snapshot, { videoId: announcement.id })?.game === game;
   const streamLink = el('streamLink');
   const official = game.source || league.sources?.[0];
-  streamLink.hidden = !stream && !announced && !official;
+  const options = (game.streamOptions || []).filter(option => /^[A-Za-z0-9_-]{11}$/.test(option?.id || '')
+    && Number.isFinite(Date.parse(option.start)));
+  const choices = el('streamOptions');
+  choices.hidden = !options.length;
+  choices.replaceChildren(...options.map(option => {
+    const choice = document.createElement('a');
+    choice.href = `https://www.youtube.com/watch?v=${option.id}`;
+    choice.target = '_blank';
+    choice.rel = 'noopener noreferrer';
+    choice.textContent = `${option.title} · ${formatter.format(new Date(option.start))} Uhr ↗`;
+    return choice;
+  }));
+  streamLink.hidden = !stream && !announced && (Boolean(options.length) || !official);
   if (stream || announced || official) streamLink.href = stream || announced
     ? `https://www.youtube.com/watch?v=${stream ? videoId : announcement.id}` : official;
   else streamLink.removeAttribute('href');
@@ -662,12 +703,13 @@ function render() {
       ? `Dyn-Zuordnung bestätigt am ${formatter.format(new Date(game.youtube.checked))} Uhr`
       : 'Dyn-Zuordnung aus dem gesicherten Spielplan.'
     : announced ? `Laut Streamprogramm ab ${announcement.start.slice(11, 16)} Uhr.`
+      : options.length ? 'Mehrere passende Streams gefunden. Bitte selbst auswählen.'
       : game.streamConflict ? 'Widersprüchliche Stream-Zuordnung.' : 'Konkreter Dyn-Stream noch nicht im Datenstand.';
   const streamChecked = Date.parse(streamData?.checked);
   el('streamStatus').textContent = Number.isFinite(streamChecked)
     ? `${streamStatus} ${streamUnavailable ? 'Gesicherter Programmstand' : 'Letzter erfolgreicher Programmabruf'} vom ${formatter.format(new Date(streamChecked))} Uhr.`
     : `${streamStatus} Kein gesicherter Programmstand vorhanden.`;
-  el('matchTitle').textContent = teams.map(team => team.name).join(' – ');
+  el('matchTitle').textContent = el('currentMatch').textContent = teams.map(team => team.name).join(' – ');
   el('venue').textContent = game.venue || 'Spielstätte offiziell nicht bestätigt';
   const age = Date.now() - Date.parse(league.fetched);
   const outdated = league.sourceOutage || feedUnavailable || !navigator.onLine || age > 8 * 3600000;
@@ -685,10 +727,10 @@ function render() {
     const score = results ? (home ? fixture.result : [...fixture.result].reverse()) : null;
     const date = dateLabel(fixture.date);
     return { label: `${results ? date.split(' · ')[0] : date} · ${other} (${home ? 'H' : 'A'})`,
-      result: score?.join(':'), won: score?.[0] === 3 };
+      result: score?.join(':'), won: score?.[0] === 3, fromTicker: fixture.resultFromTicker };
   }) : ['Keine weiteren Begegnungen im offiziellen Spielplan'];
   const sportsHeading = document.createElement('h3');
-  sportsHeading.textContent = 'Tabelle und Saisonbilanz';
+  sportsHeading.textContent = 'Mannschaften und Saisonbilanz';
   el('compareTable').append(sportsHeading);
   const distance = drawTable(teams, [
     ['Heimatort', ...teams.map(team => team.city)],
@@ -708,12 +750,38 @@ function render() {
     distanceLabel(team, league.locations[game.venueSource], distance.cells[i + 1], selection);
   }
   const heading = document.createElement('h3');
-  heading.textContent = 'Spielplan und Gesprächsstoff';
+  heading.textContent = 'Gesprächsstoff';
   el('facts').append(heading);
+  const history = schedules.map((item, i) => item.past.length
+    ? gameLabels(item.past, i, true) : 'Noch kein abgeschlossenes Ligaspiel vor diesem Termin');
+  const formRow = drawTable(teams, [
+    ['Form', null, null],
+    ['Letzte fünf Ligaspiele', ...history],
+    ['Nächste zwei Begegnungen', ...schedules.map((item, i) => gameLabels(item.next, i, false))],
+    ['Tabelle', ...teams.map(team => Number.isInteger(team.rank)
+      ? `Platz ${team.rank} · ${team.points} Punkte · ${team.played} Spiele` : null)],
+  ], 'formTable').parentElement.rows[0];
+  for (const [i, results] of history.entries()) {
+    const cell = formRow.cells[i + 1];
+    if (!Array.isArray(results)) { cell.textContent = '–'; continue; }
+    const strip = document.createElement('div');
+    strip.className = 'formStrip';
+    strip.setAttribute('role', 'img');
+    strip.setAttribute('aria-label', `Neuestes Spiel zuerst: ${results.map(item => item.won ? 'Sieg' : 'Niederlage').join(', ')}`);
+    for (const item of results) {
+      const mark = document.createElement('i');
+      mark.textContent = item.won ? 'S' : 'N';
+      if (!item.won) mark.className = 'lost';
+      strip.append(mark);
+    }
+    cell.replaceChildren(strip);
+  }
+  const tickerResults = schedules.some(item => item.past.some(entry => entry.resultFromTicker));
+  el('formSource').textContent = [`Neuestes Spiel zuerst. Tabellenstand vom ${formatter.format(new Date(league.fetched))} Uhr.`,
+    league.sourceOutage ? 'Die VBL-Tabelle ist derzeit nicht abrufbar und kann neuere Spiele noch nicht enthalten.' : '',
+    tickerResults ? '* Endstand aus dem offiziellen Ticker, in der VBL-Tabelle noch nicht bestätigt.' : ''].filter(Boolean).join(' ');
   const dossier = ids.map(id => teamBriefing[league.season]?.[id]);
   drawTable(teams, [
-    ['Letzte drei Ligaspiele', ...schedules.map((item, i) => gameLabels(item.past, i, true))],
-    ['Nächste zwei Begegnungen', ...schedules.map((item, i) => gameLabels(item.next, i, false))],
     ['MVP-Spitze', ...teams.map(team => team.mvp?.[0])],
     ['Erster Zweitliga-Aufstieg oder Einstieg', ...teams.map((team, i) => {
       if (dossier[i]?.promotion) return [dossier[i].promotion];
@@ -753,6 +821,38 @@ function render() {
     el('notesStatus').textContent = 'Notizen werden in diesem Browser gespeichert.';
   }
   notesKey = nextNotesKey;
+}
+
+const tabKey = 'sge-tab-v1';
+const tabs = [...el('tabs').children];
+let activeTab = tabs.some(tab => tab.dataset.tab === read(tabKey)) ? read(tabKey) : 'squad';
+
+function showTab(name) {
+  for (const tab of tabs) {
+    const active = tab.dataset.tab === name;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    el(`panel-${tab.dataset.tab}`).hidden = !active;
+  }
+}
+
+function chooseTab(tab) {
+  activeTab = tab.dataset.tab;
+  save(tabKey, activeTab);
+  showTab(activeTab);
+  document.querySelector('.ticker').scrollTop = 0;
+}
+
+for (const [index, tab] of tabs.entries()) {
+  tab.onclick = () => chooseTab(tab);
+  tab.onkeydown = event => {
+    const target = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    const next = tabs[(target + tabs.length) % tabs.length];
+    next.focus();
+    chooseTab(next);
+  };
 }
 
 function rememberMatch(value) {
@@ -830,7 +930,9 @@ window.addEventListener('online', () => {
 });
 el('tickerFallback').onclick = () => {
   clearTimeout(tickerRetry);
-  failedTickerAddress = tickerAddress;
+  const loading = tickerViewport.hidden;
+  requestedTickerAddress = loading ? tickerAddress : null;
+  failedTickerAddress = loading ? null : tickerAddress;
   repaintField();
 };
 for (const frame of [tickerFrame, ...benchFrames, scoreFrame]) {
@@ -855,10 +957,12 @@ el('changeGame').onclick = () => {
   clearTimeout(tickerRetry);
   tickerAddress = null;
   failedTickerAddress = null;
+  requestedTickerAddress = null;
   fieldOnly = false;
   showTickerFrames();
   updateFieldMode();
   selection = null;
+  el('currentMatch').hidden = true;
   rememberMatch(null);
   notesKey = null;
   el('dashboard').hidden = true;

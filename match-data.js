@@ -167,12 +167,12 @@ export function confirmedStreamId(game) {
 export function applyStreamData(snapshot, streamData) {
   const leagues = Object.fromEntries(Object.entries(snapshot.leagues).map(([division, league]) => [
     division, { ...league, games: league.games.map(game => {
-      const { youtube, videoAnnouncement, streamConflict, ...fixture } = game;
+      const { youtube, videoAnnouncement, streamConflict, streamOptions, ...fixture } = game;
       const record = streamData?.matches?.[game.id];
       const identity = { division, season: league.season, home: game.home, away: game.away, date: game.date };
       if (!record?.fixture || Object.keys(identity).some(key => identity[key] !== record.fixture[key])) return fixture;
       return { ...fixture, youtube: record.youtube, videoAnnouncement: record.videoAnnouncement,
-        streamConflict: record.streamConflict };
+        streamConflict: record.streamConflict, streamOptions: record.streamOptions };
     }) },
   ]));
   return { ...snapshot, leagues };
@@ -209,11 +209,18 @@ export function applySouthFallback(snapshot, fallback) {
   } } };
 }
 
+// While the league source is down, a finished SAMS report still proves the result of a league fixture.
+function completedGame(game) {
+  if (isFinal(game.result)) return game;
+  return game.lineup?.finished && isFinal(game.lineup.sets)
+    ? { ...game, result: game.lineup.sets, resultFromTicker: true } : null;
+}
+
 export function teamSchedule(league, game, team) {
   const matches = league.games.filter(item => item.home === team || item.away === team);
-  const completed = matches.filter(item => isFinal(item.result));
+  const completed = matches.map(completedGame).filter(Boolean);
   return {
-    past: completed.filter(item => item.date && item.date < game.date).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3),
+    past: completed.filter(item => item.date && item.date < game.date).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5),
     next: matches.filter(item => item.date && game.date && item.date > game.date).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 2),
   };
 }
@@ -360,4 +367,80 @@ export function courtAndBench(team) {
     return true;
   });
   return { court, bench };
+}
+
+// Geometry of the official detail page, in its own desktop pixels.
+export const courtWidth = 380;
+const courtHeight = 562;
+const benchRowHeight = 93;
+const setRowHeight = 28;
+const courtOffset = 21;
+// Two measured releases differ by 18px in the live header and by one gap below the court.
+const headerSlack = 21;
+const shortestSet = 15 * 60_000;
+
+// The official bench wraps by name width: usually five or six cards share a row, long names fewer.
+function benchRows(count, players = []) {
+  let rows = count ? 1 : 0;
+  let used = 0;
+  for (const { number, name } of players) {
+    // The ticker prints the surname only, including particles such as "van der".
+    const words = (name || '').split(' ');
+    const particle = words.findIndex((word, i) => i && word && word[0] !== word[0].toUpperCase());
+    const surname = words.slice(particle > 0 ? particle : -1).join(' ');
+    const card = Math.max(30, `${number} ${surname}`.length * 5.5) + 10;
+    if (used && used + card > 350) { rows += 1; used = 0; }
+    used += card;
+  }
+  return { fewest: Math.ceil(count / 6), most: Math.max(rows, Math.ceil(count / 5)) };
+}
+
+export function confirmedSet({ lineup, score } = {}) {
+  return Math.min(5, Math.max(1, score?.setNumber || 0, score?.rows?.length || 0, lineup?.setNumber || 0));
+}
+
+/**
+ * Crops for a cross-origin page whose current geometry cannot be read. Each new set moves the
+ * court down by one row, and so does a bench row that wraps early. The crop covers every set that
+ * can have started since the last confirmation, with the fewest and the most bench rows. A set picked by the user counts as a confirmation made at that moment.
+ */
+export function tickerLayout(game, confirmation, { pickedSet, now = Date.now(), pickedAt = now, kickoff } = {}) {
+  const { lineup, reported, score } = confirmation;
+  const known = confirmedSet(confirmation);
+  const picked = pickedSet >= known ? pickedSet : null;
+  const started = Boolean(picked || reported?.started || score || lineup || game?.liveStatus === 'SAMS meldete Spielbeginn');
+  const squads = [0, 1].map(side => {
+    const field = courtAndBench(lineup?.teams?.[side]);
+    return field ? 6 + field.bench.length : reported?.teams?.[side]?.players?.length || 0;
+  });
+  if (squads.some(size => size < 6)) {
+    return { set: known, exact: false, courtTop: 350, height: 1404, benches: [{ height: 0 }, { height: 0 }] };
+  }
+  const rows = (playing, limit) => squads.map((size, side) => benchRows(size - (playing ? 6 : 0), playing
+    ? courtAndBench(lineup?.teams?.[side])?.bench : reported?.teams?.[side]?.players)[limit]);
+  const state = (benchTop, [home, away]) => {
+    const courtTop = benchTop + home * benchRowHeight + courtOffset;
+    const awayTop = courtTop + courtHeight;
+    return { home: [benchTop, benchTop + home * benchRowHeight], court: [courtTop, awayTop],
+      away: [awayTop, awayTop + away * benchRowHeight] };
+  };
+  const states = [];
+  if (!started) states.push(state(363, rows(false, 'fewest')), state(363, rows(false, 'most')));
+  const live = started || now >= kickoff;
+  if (live) {
+    // Only these reports carry a set number. Without one, any set may be running.
+    const seen = picked ? pickedAt : Math.max(...[lineup?.at, score?.at].map(Date.parse).filter(Number.isFinite));
+    const elapsed = Number.isFinite(seen) ? Math.max(0, now - seen) : Infinity;
+    const first = picked || known;
+    const last = Math.min(5, started ? first + 1 + Math.floor(elapsed / shortestSet) : 5);
+    states.push(state(404 + first * setRowHeight, rows(true, 'fewest')),
+      state(404 + last * setRowHeight, rows(true, 'most')));
+  }
+  const cover = part => {
+    const top = Math.min(...states.map(item => item[part][0]));
+    return { top, height: Math.max(...states.map(item => item[part][1])) - top + (live ? headerSlack : 0) };
+  };
+  const court = cover('court');
+  const benches = ['home', 'away'].map((part, side) => (rows(started, 'most')[side] ? cover(part) : { height: 0 }));
+  return { set: picked || known, exact: true, courtTop: court.top, height: court.height, benches };
 }

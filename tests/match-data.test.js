@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { applySouthFallback, applyStreamData, defaultTeam, findFixture, matchConfirmation, newestSnapshots, parseTickerLink, teamFixtures, teamSchedule } from '../match-data.js';
+import { applySouthFallback, applyStreamData, defaultTeam, findFixture, matchConfirmation, newestSnapshots, parseTickerLink, teamFixtures, teamSchedule, tickerLayout } from '../match-data.js';
 
 const schedule = JSON.parse(readFileSync(new URL('../league-data.json', import.meta.url)));
 const streams = JSON.parse(readFileSync(new URL('../stream-data.json', import.meta.url)));
@@ -203,4 +203,122 @@ test('a new stream works from data alone and is discarded after rescheduling', (
   const moved = structuredClone(schedule);
   findFixture(moved, { fixture: match }).game.date = '2026-12-20T18:00';
   assert.equal(findFixture(applyStreamData(moved, data), { videoId }), null);
+});
+
+const players = count => Array.from({ length: count }, (_, i) => ({ number: i + 1, name: `Spielerin ${i + 1}` }));
+const squadOf = (total = 14) => ({ court: players(6), bench: players(total).slice(6) });
+const minutes = value => value * 60_000;
+const officialTop = (set, homeRows, header = 404) => header + set * 28 + homeRows * 93 + 21;
+
+test('form uses five finished league matches and fills outages from the ticker', () => {
+  const league = structuredClone(snapshot.leagues.sued);
+  const next = league.games.find(game => game.id === '781913352');
+  const altdorf = league.games.find(game => game.id === '781913345');
+  Object.assign(altdorf, { result: null, setScores: [], lineup: { ...altdorf.lineup, finished: true, sets: [1, 3] } });
+  const past = teamSchedule(league, next, '781346192').past;
+  assert.equal(past.length, 5);
+  assert.deepEqual(past.map(game => game.id).slice(0, 2), ['781913345', '781913278']);
+  assert.deepEqual(past[0].result, [1, 3]);
+  assert.equal(past[0].resultFromTicker, true);
+  assert.equal(past[1].resultFromTicker, undefined);
+  altdorf.lineup.finished = false;
+  assert.ok(!teamSchedule(league, next, '781346192').past.some(game => game.id === altdorf.id));
+  Object.assign(altdorf, { result: [3, 0], lineup: { ...altdorf.lineup, finished: true } });
+  assert.deepEqual(teamSchedule(league, next, '781346192').past[0].result, [3, 0]);
+});
+
+test('an old confirmation keeps the large court inside the crop for every later set', () => {
+  const at = '2026-12-19T17:30:00Z';
+  const confirmation = { lineup: { at, setNumber: 1, teams: [squadOf(), squadOf()] },
+    score: { at, setNumber: 1, points: [3, 2] } };
+  for (const [age, lastSet] of [[1, 2], [35, 4], [90, 5]]) {
+    const layout = tickerLayout({}, confirmation, { now: Date.parse(at) + minutes(age), kickoff: 0 });
+    assert.ok(layout.exact);
+    assert.ok(layout.height < 740, `${layout.height}px`);
+    for (let set = 1; set <= lastSet; set++) {
+      for (const header of [404, 422]) {
+        const top = officialTop(set, 2, header);
+        assert.ok(layout.courtTop <= top && layout.courtTop + layout.height >= top + 562, `Satz ${set} nach ${age} Minuten`);
+        const [home, away] = layout.benches;
+        assert.ok(home.top <= top - 207 && home.top + home.height >= top - 21);
+        assert.ok(away.top <= top + 562 && away.top + away.height >= top + 562 + 186);
+      }
+    }
+  }
+});
+
+test('the picked set narrows the crop until a newer set is confirmed', () => {
+  const at = '2026-12-19T17:30:00Z';
+  const now = Date.parse(at) + minutes(60);
+  const confirmation = { lineup: { at, setNumber: 2, teams: [squadOf(), squadOf()] } };
+  const automatic = tickerLayout({}, confirmation, { now, kickoff: 0 });
+  const picked = tickerLayout({}, confirmation, { now, kickoff: 0, pickedSet: 4 });
+  assert.equal(picked.set, 4);
+  assert.ok(picked.height < automatic.height);
+  for (const set of [4, 5]) {
+    assert.ok(picked.courtTop <= officialTop(set, 2) && picked.courtTop + picked.height >= officialTop(set, 2) + 562);
+  }
+  assert.equal(tickerLayout({}, confirmation, { now, kickoff: 0, pickedSet: 1 }).set, 2);
+  confirmation.lineup.setNumber = 5;
+  assert.equal(tickerLayout({}, confirmation, { now, kickoff: 0, pickedSet: 4 }).set, 5);
+});
+
+test('reported squads place the court before and after kickoff, missing squads show the whole field', () => {
+  const reported = { at: '2026-12-19T16:30:00Z', started: false, teams: [{ players: players(14) }, { players: players(14) }] };
+  const now = Date.parse('2026-12-19T17:10:00Z');
+  const before = tickerLayout({}, { reported }, { now, kickoff: Infinity });
+  assert.deepEqual([before.courtTop, before.height], [363 + 3 * 93 + 21, 562]);
+  assert.deepEqual(before.benches.map(bench => bench.height), [279, 279]);
+  const after = tickerLayout({}, { reported }, { now, kickoff: 0 });
+  for (const top of [before.courtTop, officialTop(1, 2), officialTop(5, 2)]) {
+    assert.ok(after.courtTop <= top && after.courtTop + after.height >= top + 562);
+  }
+  const unknown = tickerLayout({}, { score: { at: reported.at, setNumber: 1 } }, { now, kickoff: 0 });
+  assert.deepEqual([unknown.exact, unknown.courtTop, unknown.height], [false, 350, 1404]);
+});
+
+test('several matching streams are offered and never chosen automatically', () => {
+  const match = '781913345';
+  const fixture = streams.matches[match].fixture;
+  const streamOptions = ['newStream27', 'newStream28'].map(id => ({ id, title: id, start: '2026-12-19T17:50+01:00' }));
+  const joined = applyStreamData(schedule, { ...streams, matches: { [match]: { fixture, streamConflict: true, streamOptions } } });
+  const { game } = findFixture(joined, { fixture: match });
+  assert.deepEqual(game.streamOptions, streamOptions);
+  assert.equal(game.youtube, undefined);
+  assert.equal(findFixture(joined, { videoId: 'newStream27' }), null);
+});
+
+test('a forgotten set button keeps making room for the sets that follow', () => {
+  const players = Array.from({ length: 13 }, (_, i) => ({ number: i + 1, name: `Test ${i}` }));
+  const confirmation = { reported: { started: true, teams: [{ players }, { players }] } };
+  const now = Date.parse('2026-12-29T19:00:00Z');
+  const layout = minutes => tickerLayout({}, confirmation,
+    { pickedSet: 2, pickedAt: now, now: now + minutes * 60_000, kickoff: 0 });
+  const bottom = crop => crop.courtTop + crop.height;
+  const courtEnd = set => 404 + set * 28 + 186 + 21 + 562;
+  assert.ok(bottom(layout(0)) >= courtEnd(3));
+  assert.ok(bottom(layout(0)) < courtEnd(5));
+  assert.ok(bottom(layout(20)) >= courtEnd(4));
+  assert.ok(bottom(layout(50)) >= courtEnd(5));
+  assert.equal(layout(50).courtTop, layout(0).courtTop);
+});
+
+test('bench rows that wrap after five names stay inside every crop', () => {
+  const squad = (count, name = 'Vorname Mustermann') => ({
+    players: Array.from({ length: count }, (_, i) => ({ number: 10 + i, name })) });
+  // Measured on the official page on 2026-12-29: twelve players filled three rows, nine filled two.
+  const before = tickerLayout({}, { reported: { started: false, teams: [squad(12), squad(9)] } },
+    { now: 0, kickoff: Infinity });
+  const court = 363 + 3 * 93 + 21;
+  assert.ok(before.benches[0].top <= 363 && before.benches[0].top + before.benches[0].height >= 363 + 3 * 93);
+  assert.ok(before.courtTop <= 363 + 2 * 93 + 21 && before.courtTop + before.height >= court + 562);
+  assert.ok(before.benches[1].top + before.benches[1].height >= court + 562 + 2 * 93);
+  // Six on the bench may fill one row or two while the match is running.
+  const live = tickerLayout({}, { reported: { started: true, teams: [squad(12), squad(13)] } },
+    { now: 0, pickedSet: 1, kickoff: 0 });
+  assert.ok(live.courtTop <= 432 + 93 + 21 && live.courtTop + live.height >= 460 + 186 + 21 + 562);
+  // Very long names leave room for only four in a row.
+  const long = tickerLayout({}, { reported: { started: false, teams: [squad(9, 'A Mavrommatis-Schoenherr'), squad(9)] } },
+    { now: 0, kickoff: Infinity });
+  assert.ok(long.benches[0].height >= 3 * 93);
 });

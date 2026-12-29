@@ -1,29 +1,77 @@
 import unittest
 from datetime import datetime
+from unittest.mock import patch
 
-from scripts.youtube_streams import BERLIN, CHANNEL, assign_announcements, stream_snapshot, update_announcements, update_streams
+from scripts import youtube_streams as streams
+from scripts.youtube_streams import BERLIN, CHANNEL, api_snapshot, assign_announcements, stream_snapshot, update_announcements
 
 
 class YouTubeStreamTests(unittest.TestCase):
-    def test_strict_fixture_matching_and_live_counts(self):
-        league = {
-            'teams': {'a': {'name': 'SG Erfurt electronic'}, 'b': {'name': 'Sparda BSP Stuttgart'}},
-            'games': [
-                {'id': 'right', 'home': 'a', 'away': 'b', 'date': '2026-12-06T15:00', 'result': None},
-                {'id': 'wrong-day', 'home': 'a', 'away': 'b', 'date': '2026-12-13T15:00', 'result': None},
-            ],
-        }
+    LEAGUES = {'sued': {'season': '2026/27', 'teams': {
+        'a': {'name': 'SG Erfurt electronic'}, 'b': {'name': 'Sparda BSP Stuttgart'}}, 'games': [
+        {'id': 'right', 'home': 'a', 'away': 'b', 'date': '2026-12-06T15:00', 'result': None},
+        {'id': 'wrong-day', 'home': 'a', 'away': 'b', 'date': '2026-12-13T15:00', 'result': None}]}}
+    TITLE = 'SG Erfurt electronic - Sparda BSP Stuttgart (2. Volleyball Bundesliga Süd F 26/27)'
+
+    def fetcher(self, *videos):
+        """Videos are (id, title, start, channel)."""
         def fetch(resource, key, **params):
             if resource == 'search':
-                return {'items': [{'id': {'videoId': '_5rl0EwCoak'}}]}
-            snippet = {'title': 'SG Erfurt electronic - Sparda BSP Stuttgart (2. Volleyball Bundesliga Süd F 26/27)',
-                       'channelId': CHANNEL, 'liveBroadcastContent': 'live'}
-            details = {'scheduledStartTime': '2026-12-06T13:50:00Z', 'concurrentViewers': '42'}
-            return {'items': [{'id': '_5rl0EwCoak', 'snippet': snippet, 'liveStreamingDetails': details}]}
+                return {'items': [{'id': {'videoId': video[0]}} for video in videos]
+                        if params['eventType'] == 'upcoming' else []}
+            wanted = params['id'].split(',')
+            return {'items': [{'id': video, 'snippet': {'title': title, 'channelId': channel},
+                               'liveStreamingDetails': {'scheduledStartTime': start}}
+                              for video, title, start, channel in videos if video in wanted]}
+        return fetch
 
-        self.assertEqual(update_streams({'sued': league}, 'test', '2026-12-06T14:10:00+00:00', fetch), 1)
-        self.assertNotIn('viewers', league['games'][0]['youtube'])
-        self.assertNotIn('youtube', league['games'][1])
+    def test_api_matches_competition_teams_and_kickoff(self):
+        good = ('_5rl0EwCoak', self.TITLE, '2026-12-06T13:50:00Z', CHANNEL)
+        others = [
+            ('wrongLeague', self.TITLE.replace('Süd F', 'Süd M'), '2026-12-06T13:50:00Z', CHANNEL),
+            ('wrongStart1', self.TITLE, '2026-12-06T10:00:00Z', CHANNEL),
+            ('wrongChanne', self.TITLE, '2026-12-06T13:50:00Z', 'someone-else'),
+            ('reversedTea', 'Sparda BSP Stuttgart - SG Erfurt electronic (2. Volleyball Bundesliga Süd F 26/27)',
+             '2026-12-06T13:50:00Z', CHANNEL)]
+        first = api_snapshot(self.LEAGUES, {}, 'test', 'one', self.fetcher(good, *others))
+        self.assertEqual(first['matches'], {'right': {
+            'fixture': dict(division='sued', season='2026/27', home='a', away='b', date='2026-12-06T15:00'),
+            'youtube': {'id': '_5rl0EwCoak', 'checked': 'one'}}})
+        again = api_snapshot(self.LEAGUES, first, 'test', 'two', self.fetcher(good))
+        self.assertEqual(again['matches'], first['matches'])
+
+    def test_api_offers_several_streams_and_recovers(self):
+        one = ('newStream27', self.TITLE, '2026-12-06T13:50:00Z', CHANNEL)
+        two = ('newStream28', self.TITLE, '2026-12-06T13:55:00Z', CHANNEL)
+        both = api_snapshot(self.LEAGUES, {}, 'test', 'one', self.fetcher(one, two))['matches']['right']
+        self.assertTrue(both['streamConflict'])
+        self.assertEqual([option['id'] for option in both['streamOptions']], ['newStream27', 'newStream28'])
+        self.assertNotIn('youtube', both)
+        saved = {'matches': {'right': both}}
+        recovered = api_snapshot(self.LEAGUES, saved, 'test', 'two', self.fetcher(two))['matches']['right']
+        self.assertEqual(recovered['youtube']['id'], 'newStream28')
+        self.assertNotIn('streamConflict', recovered)
+
+    def test_api_keeps_the_archive_but_drops_deleted_videos(self):
+        fixture = dict(division='sued', season='2026/27', home='a', away='b', date='2026-12-06T15:00')
+        saved = {'matches': {'right': {'fixture': fixture, 'youtube': {'id': 'archived001'}}}}
+        renamed = ('archived001', 'Highlights', '2026-12-06T13:50:00Z', CHANNEL)
+        unrelated = ('newStream27', 'Anderes', '2026-12-20T13:50:00Z', CHANNEL)
+        self.assertEqual(api_snapshot(self.LEAGUES, saved, 'test', 'now', self.fetcher(renamed))['matches'], saved['matches'])
+        self.assertEqual(api_snapshot(self.LEAGUES, saved, 'test', 'now', self.fetcher(unrelated))['matches'], {})
+        with self.assertRaises(ValueError):
+            api_snapshot(self.LEAGUES, saved, 'test', 'now', self.fetcher())
+
+    def test_api_without_key_or_connection_leaves_the_file_alone(self):
+        before = (streams.Path(streams.__file__).resolve().parents[1] / 'stream-data.json').read_bytes()
+        with patch('sys.argv', ['youtube_streams.py', '--api']):
+            with patch.dict('os.environ', {'YOUTUBE_API_KEY': ''}):
+                streams.main()
+            with patch.dict('os.environ', {'YOUTUBE_API_KEY': 'test'}), \
+                    patch.object(streams, 'urlopen', side_effect=OSError('offline')), self.assertRaises(SystemExit):
+                streams.main()
+        after = (streams.Path(streams.__file__).resolve().parents[1] / 'stream-data.json').read_bytes()
+        self.assertEqual(before, after)
 
     def test_public_programme_matches_ordered_teams_and_rejects_competing_videos(self):
         game = dict(id='fixture', home='a', away='b', date='2026-12-19T18:00')

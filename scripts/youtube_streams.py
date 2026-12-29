@@ -1,6 +1,7 @@
 """Collect Dyn stream assignments separately from the VBL schedule."""
 import argparse
 import json
+import os
 import re
 import unicodedata
 from copy import deepcopy
@@ -26,53 +27,6 @@ def normalize(name):
     return ''.join(character for character in name if character.isascii() and character.isalnum())
 
 
-def update_streams(leagues, key, stamp, fetch=youtube_json):
-    """Match exact home/away names and the broadcast start, allowing a pregame lead-in."""
-    video_ids = set()
-    for event_type in ('live', 'upcoming'):
-        search = fetch('search', key, part='snippet', channelId=CHANNEL, type='video',
-                       eventType=event_type, maxResults=50, order='date')
-        video_ids.update(item['id']['videoId'] for item in search['items'] if 'videoId' in item.get('id', {}))
-    ids = sorted(video for video in video_ids if VIDEO_ID.fullmatch(video))
-    if not ids:
-        return 0
-    fixtures = {}
-    for league in leagues.values():
-        for game in league['games']:
-            if game['date'] and not game['result']:
-                pair = tuple(normalize(league['teams'][game[side]]['name']) for side in ('home', 'away'))
-                start = datetime.fromisoformat(game['date']).replace(tzinfo=ZoneInfo('Europe/Berlin'))
-                fixtures.setdefault(pair, []).append((game, start))
-    matches = {}
-    for offset in range(0, len(ids), 50):
-        videos = fetch('videos', key, part='snippet,liveStreamingDetails', id=','.join(ids[offset:offset + 50]))
-        for video in videos['items']:
-            snippet = video['snippet']
-            detail = video.get('liveStreamingDetails', {})
-            start = detail.get('scheduledStartTime')
-            status = snippet.get('liveBroadcastContent')
-            if (snippet.get('channelId') != CHANNEL or status not in ('live', 'upcoming') or not start
-                    or not VIDEO_ID.fullmatch(video['id'])):
-                continue
-            title = re.fullmatch(r'(.+?)\s+[-–—]\s+(.+?)\s+\((.*Bundesliga.*|Sparda 2\. Liga Pro.*)\)', snippet['title'], re.I)
-            if not title:
-                continue
-            pair = tuple(normalize(name) for name in title.groups()[:2])
-            start = datetime.fromisoformat(start.replace('Z', '+00:00'))
-            candidates = [game for game, kickoff in fixtures.get(pair, ())
-                          if abs((kickoff - start).total_seconds()) <= 60 * 60]
-            if len(candidates) != 1:
-                continue
-            stream = dict(id=video['id'], checked=stamp)
-            game = candidates[0]
-            matches.setdefault(game['id'], []).append((game, stream))
-    for candidates in matches.values():
-        if len(candidates) == 1:
-            game, stream = candidates[0]
-            game['youtube'] = stream
-    return sum(len(items) == 1 for items in matches.values())
-
-
 STREAM_PROGRAM = 'https://kickscope.org/amp?path=%2Flivestreams'
 PROGRAM_LEAGUES = {
     'sued': '2. Volleyball Bundesliga Süd F',
@@ -86,7 +40,9 @@ PROGRAM_LEAGUES = {
 
 
 BERLIN = ZoneInfo('Europe/Berlin')
-STREAM_FIELDS = ('youtube', 'videoAnnouncement', 'streamConflict')
+STREAM_FIELDS = ('youtube', 'videoAnnouncement', 'streamConflict', 'streamOptions')
+CHANNEL_URL = f'https://www.youtube.com/channel/{CHANNEL}'
+TITLE = re.compile(r'(.+?)\s+[-–—]\s+(.+?)\s+\((.+?) \d{2}(?:\d{2})?/\d{2}\)')
 TEAM_VARIANTS = {normalize('SG Erfurt electronic Damen 1'): normalize('SG Erfurt electronic')}
 
 
@@ -110,7 +66,7 @@ def program_entries(page):
         meta = ' '.join(article.xpath('.//p[contains(concat(" ", normalize-space(@class), " "), " meta ")]/text()')).strip()
         time = re.fullmatch(r'(\d{2}\.\d{2}\.\d{4}, \d{2}:\d{2}) Uhr · Dyn Volleyball', meta)
         video = re.fullmatch(r'https://www\.youtube\.com/watch\?v=([\w-]{11})', anchor.get('href', ''), re.ASCII)
-        title = re.fullmatch(r'(.+?)\s+[-–—]\s+(.+?)\s+\((.+?) \d{2}(?:\d{2})?/\d{2}\)', ' '.join(anchor.text_content().split()))
+        title = TITLE.fullmatch(' '.join(anchor.text_content().split()))
         if time and video and title:
             start = datetime.strptime(time[1], '%d.%m.%Y, %H:%M').replace(tzinfo=BERLIN)
             yield dict(video=video[1], home=title[1], away=title[2], competition=title[3], start=start)
@@ -238,16 +194,100 @@ def stream_snapshot(leagues, page, previous, checked):
     return dict(version=1, source=STREAM_PROGRAM, checked=checked, matches=matches)
 
 
+def channel_videos(known, key, fetch=youtube_json):
+    """Return the channel's current broadcasts and the known videos that still exist."""
+    ids = set(known)
+    for event_type in ('live', 'upcoming', 'completed'):
+        token = None
+        for _ in range(3 if event_type == 'upcoming' else 1):
+            params = dict(part='id', channelId=CHANNEL, type='video', eventType=event_type, maxResults=50, order='date')
+            search = fetch('search', key, **params, **({'pageToken': token} if token else {}))
+            ids.update(item['id']['videoId'] for item in search['items'] if 'videoId' in item.get('id', {}))
+            token = search.get('nextPageToken')
+            if not token:
+                break
+    ids = sorted(video for video in ids if VIDEO_ID.fullmatch(video))
+    videos = {}
+    for offset in range(0, len(ids), 50):
+        page = fetch('videos', key, part='snippet,liveStreamingDetails', id=','.join(ids[offset:offset + 50]), maxResults=50)
+        videos.update((video['id'], video) for video in page['items'])
+    return videos
+
+
+def api_snapshot(leagues, previous, key, checked, fetch=youtube_json):
+    """Match official channel videos by competition, ordered teams and kickoff. Never pick between several."""
+    saved = {game: record for game, record in previous.get('matches', {}).items() if record.get('fixture')}
+    known = {record[field]['id'] for record in saved.values()
+             for field in ('youtube', 'videoAnnouncement') if (record.get(field) or {}).get('id')}
+    videos = channel_videos(known, key, fetch)
+    if not any(video['snippet'].get('channelId') == CHANNEL for video in videos.values()):
+        raise ValueError('keine Videos des Dyn-Kanals in der API-Antwort')
+
+    fixtures = {}
+    games = {}
+    for division, league in leagues.items():
+        competition = normalize(PROGRAM_LEAGUES.get(division, ''))
+        for game in league['games']:
+            games[game['id']] = (division, league, game)
+            if game.get('date') and competition:
+                pair = tuple(team_name(league['teams'][game[side]]['name']) for side in ('home', 'away'))
+                fixtures.setdefault((competition, *pair), []).append(game)
+
+    found = {}
+    for video in videos.values():
+        snippet = video['snippet']
+        start = video.get('liveStreamingDetails', {}).get('scheduledStartTime')
+        title = TITLE.fullmatch(' '.join(snippet['title'].split()))
+        if snippet.get('channelId') != CHANNEL or not start or not title:
+            continue
+        start = datetime.fromisoformat(start.replace('Z', '+00:00')).astimezone(BERLIN)
+        identity = (normalize(title[3]), team_name(title[1]), team_name(title[2]))
+        candidates = [game for game in fixtures.get(identity, ())
+                      if abs((berlin_time(game['date']) - start).total_seconds()) <= 3600]
+        if len(candidates) == 1:
+            found.setdefault(candidates[0]['id'], []).append(dict(
+                id=video['id'], title=snippet['title'], start=start.isoformat(timespec='minutes')))
+
+    matches = {}
+    for game_id, (division, league, game) in games.items():
+        fixture = fixture_identity(division, league, game)
+        record = saved.get(game_id, {})
+        old = record if record.get('fixture') == fixture else {}
+        options = sorted(found.get(game_id, []), key=lambda option: (option['start'], option['id']))
+        if len(options) > 1:
+            matches[game_id] = dict(fixture=fixture, streamConflict=True, streamOptions=options)
+        elif options:
+            stream = old.get('youtube') or {}
+            if stream.get('id') != options[0]['id']:
+                stream = dict(id=options[0]['id'], checked=checked)
+            matches[game_id] = dict(fixture=fixture, youtube=stream)
+        else:
+            # Keep earlier assignments while their video still exists on YouTube.
+            fields = {field: old[field] for field in ('youtube', 'videoAnnouncement')
+                      if (old.get(field) or {}).get('id') in videos}
+            if fields:
+                matches[game_id] = dict(fixture=fixture, **fields)
+    return dict(version=1, source=CHANNEL_URL, checked=checked, matches=matches)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--capture', type=Path, help='Previously downloaded public programme HTML')
+    parser.add_argument('--api', action='store_true', help='Use the official YouTube Data API with YOUTUBE_API_KEY')
     args = parser.parse_args()
+    key = os.getenv('YOUTUBE_API_KEY', '').strip()
+    if args.api and not key:
+        print('::notice::Streamdaten unverändert: YOUTUBE_API_KEY ist nicht hinterlegt')
+        return
     root = Path(__file__).resolve().parents[1]
     path = root / 'stream-data.json'
     previous = json.loads(path.read_text()) if path.exists() else {}
     leagues = json.loads((root / 'league-data.json').read_text())['leagues']
     try:
-        if args.capture:
+        page = None
+        if args.api:
+            checked = datetime.now(timezone.utc)
+        elif args.capture:
             page = args.capture.read_bytes()
             checked = datetime.fromtimestamp(args.capture.stat().st_mtime, timezone.utc)
         else:
@@ -256,7 +296,8 @@ def main():
             checked = datetime.now(timezone.utc)
         if previous.get('checked') and checked < datetime.fromisoformat(previous['checked']):
             raise SystemExit('Streamdaten unverändert: der Programmstand ist älter als der gespeicherte Stand')
-        snapshot = stream_snapshot(leagues, page, previous, checked.isoformat())
+        snapshot = (api_snapshot(leagues, previous, key, checked.isoformat()) if args.api
+                    else stream_snapshot(leagues, page, previous, checked.isoformat()))
     except (OSError, ValueError, KeyError) as error:
         raise SystemExit(f'Streamdaten unverändert: {error}') from error
     if snapshot is previous:
