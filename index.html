@@ -10,7 +10,7 @@
 </head>
 <body>
   <header>
-    <small id="siteVersion">Version 48</small>
+    <small id="siteVersion">Version 49</small>
     <h1><span>VBL</span> Match Center</h1>
     <time id="todayDate" class="muted" hidden></time>
     <p id="currentMatch" hidden></p>
@@ -18,10 +18,16 @@
   </header>
   <div id="start" class="start">
     <section>
-      <label for="favoriteLeague">Meine Liga</label>
-      <select id="favoriteLeague" disabled><option value="">Ligen werden geladen …</option></select>
-      <label for="favoriteTeam">Meine Mannschaft</label>
-      <select id="favoriteTeam" disabled><option value="">Bitte zuerst eine Liga wählen</option></select>
+      <div class="pair">
+        <div>
+          <label for="favoriteLeague">Meine Liga</label>
+          <select id="favoriteLeague" disabled><option value="">Ligen werden geladen …</option></select>
+        </div>
+        <div>
+          <label for="favoriteTeam">Meine Mannschaft</label>
+          <select id="favoriteTeam" disabled><option value="">Bitte zuerst eine Liga wählen</option></select>
+        </div>
+      </div>
       <div id="todayFixtures" hidden>
         <h2>Heutiges Spiel</h2>
         <div id="todayFixtureLinks"></div>
@@ -30,12 +36,16 @@
       <p id="nextFixture" role="status">Spielplan wird geladen …</p>
       <button id="openNext" type="button" disabled>Vorgeschlagenes Spiel öffnen</button>
       <label for="upcomingFixture">Kommende Spiele meiner Mannschaft</label>
-      <select id="upcomingFixture" disabled><option value="">Spielplan wird geladen …</option></select>
-      <button id="openUpcomingFixture" type="button" disabled>Kommendes Spiel öffnen</button>
+      <div class="pickRow">
+        <select id="upcomingFixture" disabled><option value="">Spielplan wird geladen …</option></select>
+        <button id="openUpcomingFixture" type="button" aria-label="Kommendes Spiel öffnen" disabled>Öffnen</button>
+      </div>
       <label for="fixture">Vergangene Spiele meiner Mannschaft</label>
-      <select id="fixture" disabled><option value="">Spielplan wird geladen …</option></select>
-      <button id="openFixture" disabled>Begegnung öffnen</button>
-      <details>
+      <div class="pickRow">
+        <select id="fixture" disabled><option value="">Spielplan wird geladen …</option></select>
+        <button id="openFixture" aria-label="Vergangenes Spiel öffnen" disabled>Öffnen</button>
+      </div>
+      <details name="otherMatches">
         <summary>Alle Bundesliga-Spiele</summary>
         <label for="league">Liga</label>
         <select id="league"><option value="">Liga wählen</option></select>
@@ -43,7 +53,7 @@
         <select id="leagueFixture" disabled><option value="">Bitte zuerst eine Liga wählen</option></select>
         <button id="openLeagueFixture" disabled>Bundesliga-Spiel öffnen</button>
       </details>
-      <details>
+      <details name="otherMatches">
         <summary>Mit Spiel-ID oder Link öffnen</summary>
         <form id="startForm">
           <label for="startInput">MatchCenter-Spiel-ID, offizieller Ticker oder zugeordneter YouTube-Link</label>
@@ -91,13 +101,7 @@
     </section>
     <div class="sidebar">
       <section id="scoreCard" hidden aria-labelledby="scoreHeading">
-        <div class="scoreHead">
-          <h2 id="scoreHeading" role="status">Spielstand</h2>
-          <div id="streamPanel" class="streamPanel" hidden>
-            <a id="streamLink" target="_blank" rel="noopener noreferrer"></a>
-            <div id="streamOptions" class="links" hidden></div>
-          </div>
-        </div>
+        <h2 id="scoreHeading" role="status">Spielstand</h2>
         <div id="scoreViewport" hidden>
           <iframe id="scoreTicker" title="Offizieller VBL-Spielstand mit Punkten und Sätzen" scrolling="no" tabindex="-1" inert></iframe>
         </div>
@@ -111,16 +115,15 @@
       <div id="tabs" class="tabs" role="tablist" aria-label="Informationen zum Spiel">
         <button type="button" role="tab" id="tab-squad" data-tab="squad" aria-controls="panel-squad">Kader</button>
         <button type="button" role="tab" id="tab-form" data-tab="form" aria-controls="panel-form">Form</button>
-        <button type="button" role="tab" id="tab-briefing" data-tab="briefing" aria-controls="panel-briefing">Briefing</button>
+        <button type="button" role="tab" id="tab-teams" data-tab="teams" aria-controls="panel-teams">Teams</button>
+        <button type="button" role="tab" id="tab-facts" data-tab="facts" aria-controls="panel-facts">Fakten</button>
+        <button type="button" role="tab" id="tab-briefing" data-tab="briefing" aria-controls="panel-briefing">Spiel</button>
         <button type="button" role="tab" id="tab-notes" data-tab="notes" aria-controls="panel-notes">Notizen</button>
       </div>
       <div class="ticker">
         <div id="panel-squad" role="tabpanel" aria-labelledby="tab-squad" tabindex="0">
           <section id="rosterPanel" aria-labelledby="rosterHeading" hidden>
-            <div class="rosterHeading">
-              <h2 id="rosterHeading">Spieltagskader</h2>
-              <a id="rosterTickerLink" target="_blank" rel="noopener noreferrer" hidden>Offizieller Ticker ↗</a>
-            </div>
+            <h2 id="rosterHeading" class="srOnly">Spieltagskader</h2>
             <div id="matchRosters" class="matchRosters">
               <div role="group" aria-labelledby="homeRosterTitle">
                 <h3 id="homeRosterTitle">Heim</h3>
@@ -136,10 +139,16 @@
         </div>
         <div id="panel-form" role="tabpanel" aria-labelledby="tab-form" tabindex="0" hidden>
           <section>
-            <h2>Form und Tabelle</h2>
+            <h2 class="srOnly">Form und Tabelle</h2>
             <div id="formTable"></div>
             <p id="formSource" class="muted"></p>
           </section>
+        </div>
+        <div id="panel-teams" role="tabpanel" aria-labelledby="tab-teams" tabindex="0" hidden>
+          <section id="compareTable"></section>
+        </div>
+        <div id="panel-facts" role="tabpanel" aria-labelledby="tab-facts" tabindex="0" hidden>
+          <section id="facts"></section>
         </div>
         <div id="panel-briefing" role="tabpanel" aria-labelledby="tab-briefing" tabindex="0" hidden>
           <section>
@@ -149,18 +158,22 @@
             <p id="venue"></p>
             <p id="streamStatus" class="muted"></p>
             <p id="dataStatus" class="muted"></p>
-            <button id="refresh" type="button">Daten aktualisieren</button>
+            <div class="actions">
+              <div id="streamPanel" class="streamPanel" hidden>
+                <a id="streamLink" target="_blank" rel="noopener noreferrer"></a>
+                <div id="streamOptions" class="links" hidden></div>
+              </div>
+              <button id="refresh" type="button">Daten aktualisieren</button>
+            </div>
           </section>
-          <section id="compareTable"></section>
-          <section id="facts"></section>
-          <section class="sourceSection">
-            <h3>Quellen</h3>
+          <details class="sourceSection">
+            <summary>Quellen</summary>
             <div id="sources" class="links"></div>
-          </section>
+          </details>
         </div>
         <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" tabindex="0" hidden>
           <section id="notesSection" hidden>
-            <h2>Persönliche Notizen</h2>
+            <h2 class="srOnly">Persönliche Notizen</h2>
             <label for="notes">Notizen zu dieser Begegnung</label>
             <textarea id="notes"></textarea>
             <p id="notesStatus" class="muted" role="status"></p>

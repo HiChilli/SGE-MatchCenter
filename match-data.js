@@ -425,6 +425,7 @@ export function tickerLayout(game, confirmation, { pickedSet, now = Date.now(), 
       away: [awayTop, awayTop + away * benchRowHeight] };
   };
   const states = [];
+  let recent = false;
   if (!started) states.push(state(363, rows(false, 'fewest')), state(363, rows(false, 'most')));
   const live = started || now >= kickoff;
   if (live) {
@@ -433,14 +434,23 @@ export function tickerLayout(game, confirmation, { pickedSet, now = Date.now(), 
     const seen = picked ? pickedAt : reports.length ? Math.max(...reports) : kickoff;
     const first = picked || known;
     const last = Math.min(5, first + 1 + Math.floor(Math.max(0, now - seen) / shortestSet));
+    // Within a few minutes of a report at most one more set row can appear. Showing exactly that row keeps
+    // everything complete across the change, but ends before the next players' heads.
+    recent = Boolean(score) && known === first && now - Date.parse(score.at) < 5 * 60_000;
+    // Between sets the ticker moves everyone to the bench until the next lineup is entered.
+    const pause = score?.points?.every(points => points === 0) && !(Date.parse(lineup?.at) >= Date.parse(score.at));
+    if (pause) states.push(state(404 + first * setRowHeight, rows(false, 'most')));
     states.push(state(404 + first * setRowHeight, rows(true, 'fewest')),
+      state(404 + first * setRowHeight, rows(true, 'most')),
       state(404 + last * setRowHeight, rows(true, 'most')));
   }
   const cover = part => {
     const top = Math.min(...states.map(item => item[part][0]));
-    return { top, height: Math.max(...states.map(item => item[part][1])) - top + (live ? headerSlack : 0) };
+    const reach = list => Math.max(...list.map(item => item[part][1])) - top;
+    const height = reach(states) + (live ? headerSlack : 0);
+    return { top, height, visible: recent ? Math.min(height, reach(states.slice(0, -1)) + setRowHeight) : height };
   };
   const court = cover('court');
-  const benches = ['home', 'away'].map((part, side) => (rows(started, 'most')[side] ? cover(part) : { height: 0 }));
-  return { set: picked || known, courtTop: court.top, height: court.height, benches };
+  const benches = ['home', 'away'].map((part, side) => (rows(started, 'most')[side] ? cover(part) : { height: 0, visible: 0 }));
+  return { set: picked || known, courtTop: court.top, height: court.height, visible: court.visible, benches };
 }
