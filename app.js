@@ -326,6 +326,8 @@ function listCell(cell, values) {
   cell.append(list);
 }
 
+const shortLeague = title => title.replace(' - ', ' · ').replace('Bundesliga', 'BL').replace(/ (Frauen|Männer)/, '');
+
 function drawTable(teams, rows, target = 'compareTable') {
   const table = document.createElement('table');
   const head = table.createTHead().insertRow();
@@ -434,7 +436,7 @@ function updateSetPicker(game, confirmation) {
 function fitTicker() {
   const { clientWidth: width, clientHeight: height } = tickerViewport;
   if (!width || !height || !tickerCrop) return;
-  const { courtTop, height: fieldHeight, benches } = tickerCrop;
+  const { courtTop, height: fieldHeight, visible, benches } = tickerCrop;
   const tallestBench = Math.max(...benches.map(bench => bench.height));
   // Bench rows never take the space the court needs.
   const benchScale = Math.min(1, Math.max(0, width - 8) / 2 / courtWidth, tallestBench ? height * 0.28 / tallestBench : 1);
@@ -444,13 +446,16 @@ function fitTicker() {
   tickerViewport.style.setProperty('--ticker-scale', scale);
   tickerViewport.style.setProperty('--court-top', `${courtTop}px`);
   tickerViewport.style.setProperty('--crop-width', `${courtWidth * scale}px`);
-  tickerViewport.style.setProperty('--crop-height', `${fieldHeight * scale}px`);
+  // The reserve for the next set keeps its place, so the court never jumps or changes its size.
+  tickerViewport.style.setProperty('--crop-height', `${visible * scale}px`);
+  tickerViewport.style.setProperty('--crop-reserve', `${(fieldHeight - visible) * scale}px`);
   for (const [side, bench] of benches.entries()) {
     const crop = benchFrames[side].parentElement;
     crop.style.setProperty('--bench-scale', benchScale);
     crop.style.setProperty('--bench-top', `${bench.top}px`);
     crop.style.width = `${courtWidth * benchScale}px`;
-    crop.style.height = `${bench.height * benchScale}px`;
+    crop.style.height = `${bench.visible * benchScale}px`;
+    crop.style.marginBottom = `${(bench.height - bench.visible) * benchScale}px`;
   }
 }
 
@@ -588,13 +593,9 @@ function renderField(teams = [], game, confirmation = {}) {
   updateFieldMode();
 
   el('rosterPanel').hidden = !game;
-  const rosterLink = el('rosterTickerLink');
-  rosterLink.hidden = !tickerAddress;
-  if (tickerAddress) rosterLink.href = tickerAddress;
-  else rosterLink.removeAttribute('href');
   const timestamps = [...new Set((squads || []).filter(Boolean).map(squad => squad.at))];
   el('rosterSource').textContent = timestamps.length
-    ? `Letzter bestätigter Stand · Offizieller VBL-Ticker / SAMS Score · ${timestamps.map(at => formatter.format(new Date(at)) + ' Uhr').join(' / ')}`
+    ? `Stand ${timestamps.map(at => formatter.format(new Date(at)) + ' Uhr').join(' / ')} · Offizieller VBL-Ticker / SAMS Score`
     : tickerViewport.hidden ? 'Für diese Begegnung wurde noch kein bestätigter Spieltagskader geladen.'
       : 'Der Kader wird automatisch nachgeladen. Bis dahin stehen alle Spieler links auf Feld und Bänken.';
   for (const [i, side] of ['home', 'away'].entries()) {
@@ -791,11 +792,12 @@ function render() {
     const home = fixture.home === ids[i];
     const other = league.teams[home ? fixture.away : fixture.home].name;
     const score = results ? (home ? fixture.result : [...fixture.result].reverse()) : null;
-    const date = dateLabel(fixture.date);
+    const date = dateLabel(fixture.date).replace(/\.\d{4}/, '.');
     return { label: `${results ? date.split(' · ')[0] : date} · ${other} (${home ? 'H' : 'A'})`,
       result: score?.join(':'), won: score?.[0] === 3, fromTicker: fixture.resultFromTicker };
   }) : ['Keine weiteren Begegnungen im offiziellen Spielplan'];
   const sportsHeading = document.createElement('h3');
+  sportsHeading.className = 'srOnly';
   sportsHeading.textContent = 'Mannschaften und Saisonbilanz';
   el('compareTable').append(sportsHeading);
   const distance = drawTable(teams, [
@@ -816,17 +818,19 @@ function render() {
     distanceLabel(team, league.locations[game.venueSource], distance.cells[i + 1], selection);
   }
   const heading = document.createElement('h3');
+  heading.className = 'srOnly';
   heading.textContent = 'Gesprächsstoff';
   el('facts').append(heading);
   const history = schedules.map((item, i) => item.past.length
     ? gameLabels(item.past, i, true) : 'Noch kein abgeschlossenes Ligaspiel vor diesem Termin');
   const formRow = drawTable(teams, [
     ['Form', null, null],
-    ['Letzte fünf Ligaspiele', ...history],
+    ['Letzte fünf Ligaspiele, neuestes zuerst', ...history],
     ['Nächste zwei Begegnungen', ...schedules.map((item, i) => gameLabels(item.next, i, false))],
     ['Tabelle', ...teams.map(team => Number.isInteger(team.rank)
       ? `Platz ${team.rank} · ${team.points} Punkte · ${team.played} Spiele` : null)],
   ], 'formTable').parentElement.rows[0];
+  formRow.cells[0].className = 'srOnly';
   for (const [i, results] of history.entries()) {
     const cell = formRow.cells[i + 1];
     if (!Array.isArray(results)) { cell.textContent = '–'; continue; }
@@ -843,9 +847,9 @@ function render() {
     cell.replaceChildren(strip);
   }
   const tickerResults = schedules.some(item => item.past.some(entry => entry.resultFromTicker));
-  el('formSource').textContent = [`Neuestes Spiel zuerst. Tabellenstand vom ${formatter.format(new Date(league.fetched))} Uhr.`,
-    league.sourceOutage ? 'Die VBL-Tabelle ist derzeit nicht abrufbar und kann neuere Spiele noch nicht enthalten.' : '',
-    tickerResults ? '* Endstand aus dem offiziellen Ticker, in der VBL-Tabelle noch nicht bestätigt.' : ''].filter(Boolean).join(' ');
+  el('formSource').textContent = [`Tabelle vom ${formatter.format(new Date(league.fetched))} Uhr.`,
+    league.sourceOutage ? 'Neuere Tabelle derzeit nicht abrufbar.' : '',
+    tickerResults ? '* Endstand aus dem Ticker, noch nicht in der Tabelle.' : ''].filter(Boolean).join(' ');
   const dossier = ids.map(id => teamBriefing[league.season]?.[id]);
   drawTable(teams, [
     ['MVP-Spitze', ...teams.map(team => team.mvp?.[0])],
@@ -857,7 +861,7 @@ function render() {
         : 'Erster Aufstieg bisher ohne belegtes Jahr';
     })],
     ['Zweitliga-Abschlussplätze im Archiv', ...teams.map(team => team.history?.length
-      ? team.history.map(item => `${item.title} · Platz ${item.rank}`) : null)],
+      ? team.history.map(item => `${shortLeague(item.title)} · Platz ${item.rank}`) : null)],
   ], 'facts');
   link('VBL-Spielplan', league.sources[0]);
   link('VBL-Tabelle', league.sources[1]);
@@ -900,13 +904,31 @@ function showTab(name) {
     tab.tabIndex = active ? 0 : -1;
     el(`panel-${tab.dataset.tab}`).hidden = !active;
   }
+  fitPanel();
 }
+
+// Each tab is sized to the space below the score, so that nothing has to be scrolled during a match.
+const panelArea = document.querySelector('.ticker');
+function fitPanel() {
+  const panel = panelArea.querySelector('[role="tabpanel"]:not([hidden])');
+  if (!panel || !panelArea.clientHeight) return;
+  panel.style.zoom = '';
+  // Phones scroll the page, and iPadOS enlarges the page when a scaled text field gets the focus.
+  if (panel.id === 'panel-notes' || getComputedStyle(panelArea).overflowY === 'visible') return;
+  for (let percent = 115; percent >= 80; percent -= 5) {
+    panel.style.zoom = percent / 100;
+    if (panelArea.scrollHeight <= panelArea.clientHeight) return;
+  }
+}
+const panelObserver = new ResizeObserver(fitPanel);
+panelObserver.observe(panelArea);
+for (const panel of panelArea.children) panelObserver.observe(panel.firstElementChild);
 
 function chooseTab(tab) {
   activeTab = tab.dataset.tab;
   save(tabKey, activeTab);
   showTab(activeTab);
-  document.querySelector('.ticker').scrollTop = 0;
+  panelArea.scrollTop = 0;
 }
 
 for (const [index, tab] of tabs.entries()) {
@@ -960,7 +982,7 @@ async function open(value, fullscreen = false) {
   el('start').hidden = true;
   el('changeGame').hidden = false;
   el('dashboard').hidden = false;
-  document.querySelector('.ticker').scrollTop = 0;
+  panelArea.scrollTop = 0;
   render();
   refreshSnapshot();
   refreshMatchSquads();

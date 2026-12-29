@@ -272,6 +272,22 @@ test('reported squads place the court before and after kickoff, missing squads k
   for (const top of [before.courtTop, officialTop(1, 2), officialTop(5, 2)]) {
     assert.ok(after.courtTop <= top && after.courtTop + after.height >= top + 562);
   }
+  // Shortly after a report the crop covers this set and the next one, but not the heads below the court.
+  const squad = Array.from({ length: 14 }, (_, i) => ({ number: i + 1, name: `Name ${i}` }));
+  const fresh = tickerLayout({}, { reported: { started: true, teams: [{ players: squad }, { players: squad }] },
+    score: { at: new Date(now - 60_000).toISOString(), setNumber: 2, points: [24, 23] } }, { now, kickoff: now - 40 * 60_000 });
+  const bottom = fresh.courtTop + fresh.visible;
+  assert.equal(bottom, officialTop(3, 2) + 562);
+  assert.ok(fresh.height > fresh.visible);
+  // Between sets the ticker moves everyone to the bench until the next lineup is entered.
+  const pause = at => tickerLayout({}, { reported: { started: true, teams: [{ players: squad }, { players: squad }] },
+    lineup: { at, teams: [0, 1].map(() => ({ court: squad.slice(0, 6), bench: squad.slice(6) })) },
+    score: { at: new Date(now - 60_000).toISOString(), setNumber: 3, points: [0, 0] } }, { now, kickoff: now - 60 * 60_000 });
+  const resting = pause(new Date(now - 120_000).toISOString());
+  assert.ok(resting.courtTop + resting.visible >= officialTop(3, 3) + 562);
+  assert.ok(resting.benches[0].top + resting.benches[0].visible >= 404 + 3 * 28 + 3 * 93);
+  const lined = pause(new Date(now - 60_000).toISOString());
+  assert.ok(lined.courtTop + lined.visible < officialTop(3, 3) + 562);
   // Without any squad of our own the court stays large and complete, including both benches.
   const unknown = tickerLayout({}, {}, { now, kickoff: now - 40 * 60_000 });
   for (const set of [1, 2, 3]) {

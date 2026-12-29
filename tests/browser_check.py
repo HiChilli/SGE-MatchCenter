@@ -318,7 +318,7 @@ def verify_briefing(page, league, number):
                 entry = row.locator('td').nth(i).locator('li').nth(j)
                 expect(entry).to_contain_text(league['teams'][opponent]['name'])
                 year, month, day = item['date'][:10].split('-')
-                expect(entry).to_contain_text(f'{day}.{month}.{year}')
+                expect(entry).to_contain_text(f'{day}.{month}. · ')
                 if upcoming:
                     expect(entry).to_contain_text(item['date'][11:])
                 else:
@@ -396,10 +396,18 @@ def check(browser, url, snapshot):
     expect(page.locator('#scoreFinal')).to_have_text('3:1')
     expect(page.locator('#scoreViewport')).to_be_hidden()
     assert page.locator('#scoreCard').bounding_box()['y'] < roster.bounding_box()['y']
+    for width, height in [*IPADS, (1133, 660), (1024, 680)]:
+        page.set_viewport_size(dict(width=width, height=height))
+        for name in ('squad', 'form', 'teams', 'facts', 'briefing', 'notes'):
+            tab(page, name)
+            page.wait_for_function("(() => { const e = document.querySelector('.ticker'); return e.scrollHeight <= e.clientHeight; })()")
+        page.locator('#changeGame').click()
+        page.locator('#start details').evaluate_all('all => all.forEach(item => { item.open = false; })')
+        for part in ('#start', '#start > section:first-child', '#overview'):
+            assert page.locator(part).evaluate('el => el.scrollHeight <= el.clientHeight'), (width, height, part)
+        open_match(page, FREISEN)
+    page.set_viewport_size(dict(width=1180, height=820))
     tab(page, 'briefing')
-    before = page.locator('#scoreCard').bounding_box()
-    assert page.locator('.ticker').evaluate('panel => { panel.scrollTop = 400; return panel.scrollTop; }') > 0
-    assert page.locator('#scoreCard').bounding_box() == before
     page.locator('#tab-briefing').press('ArrowRight')
     expect(page.locator('#tab-notes')).to_have_attribute('aria-selected', 'true')
     expect(page.locator('#panel-briefing')).to_be_hidden()
@@ -461,8 +469,6 @@ def check(browser, url, snapshot):
     open_match(page, FREISEN)
     expect(page.locator('#notes')).to_have_value('Freisen-Notiz')
     assert page.locator('.fieldPanel').evaluate('(panel) => getComputedStyle(panel).overflowY') == 'clip'
-    tab(page, 'briefing')
-    assert page.locator('.ticker').evaluate('(p) => p.scrollHeight > p.clientHeight')
     page.evaluate('navigator.serviceWorker.ready')
     page.reload()
     page.wait_for_function('navigator.serviceWorker.controller !== null')
@@ -519,11 +525,11 @@ def check_matchday_squad(browser, url, snapshot):
     expect(page.locator('#scoreHeading')).to_have_text('Spielstand live')
     expect(page.locator('#scoreViewport')).to_be_visible()
     expect(page.locator('#confirmedScore')).to_contain_text('Punkte direkt aus dem VBL-Ticker · Sicherung')
-    expect(page.locator('#rosterSource')).to_contain_text('Letzter bestätigter Stand')
+    expect(page.locator('#rosterSource')).to_contain_text('Stand ')
     expect(page.locator('#homeBench')).to_contain_text('Christel Fröhlich')
     roster = page.get_by_role('region', name='Spieltagskader')
     expect(roster.get_by_role('group')).to_have_count(2)
-    expect(roster.get_by_role('link', name='Offizieller Ticker')).to_have_attribute(
+    expect(page.locator('#fieldTicker')).to_have_attribute(
         'href', f'https://www.vbl-ticker.de/detail/{FREISEN}')
     original = lineup['teams'][0]
     outgoing, incoming = original['court'][0], original['bench'][0]
@@ -584,8 +590,9 @@ def check_final_and_outage(browser, url, snapshot):
     page.locator('#embeddedTicker').dispatch_event('error')
     expect(page.locator('#fieldSource')).to_contain_text('keine bestätigte Aufstellung')
     expect(page.locator('#confirmedScore')).to_contain_text('noch keine bestätigten Satzstände')
-    tab(page, 'briefing')
+    tab(page, 'teams')
     expect(page.locator('#compareTable table')).to_be_visible()
+    tab(page, 'facts')
     expect(page.locator('#facts table')).to_be_visible()
     outage[0] = False
     payload[match_id] = dict(gameId=game['id'], finished=True, checked=lineup['at'], teams=[])
@@ -610,7 +617,7 @@ def check_final_and_outage(browser, url, snapshot):
     expect(page.locator('#scoreFinal')).to_have_text('3:1')
     expect(page.locator('#rosterSource')).to_contain_text('SAMS Score')
     expect(page.locator('#finalSetRows')).to_contain_text('Satz 4 26:24')
-    tab(page, 'briefing')
+    tab(page, 'teams')
     expect(page.locator('#compareTable table')).to_be_visible()
     expect(page.locator('#notes')).to_have_value('Notiz bleibt beim SAMS-Ausfall')
     open_match(page, BONN)
@@ -722,7 +729,7 @@ def check_package(browser, url, snapshot):
     expect(page.locator('#scoreFinal')).to_have_text('18:00 Uhr')
     assert not wrong_overview_requests
     expect(page.locator('#venue')).to_contain_text('Mittelschule')
-    tab(page, 'briefing')
+    tab(page, 'teams')
     distance = page.get_by_role('row', name=re.compile('Entfernung zum Spielort'))
     expect(distance.locator('td').last).to_have_text('ca. 505 km (ca. 4 Std. 45 Min.)', timeout=15000)
     expect(page.locator('#homeBench')).to_contain_text('Kader noch nicht gemeldet')
@@ -734,6 +741,7 @@ def check_package(browser, url, snapshot):
     expect(page.locator('#streamLink')).to_have_attribute('href', announced_video)
     expect(page.locator('#streamStatus')).to_contain_text('Laut Streamprogramm ab 17:50 Uhr')
     write_note(page, 'Notiz Altdorf')
+    tab(page, 'briefing')
     with page.expect_popup() as opened:
         page.locator('#streamLink').click()
     opened.value.wait_for_url(announced_video)
@@ -754,6 +762,7 @@ def check_package(browser, url, snapshot):
     page.locator('#startForm button').click()
     expect(page.locator('#matchInfo')).to_contain_text('Spiel 4646')
     write_note(page, 'Notiz zum Stream')
+    tab(page, 'briefing')
     with page.expect_popup() as opened:
         page.locator('#streamLink').click()
     opened.value.wait_for_url('https://www.youtube.com/watch?v=_5rl0EwCoak')
@@ -867,7 +876,6 @@ def check_league_source_status(browser, url):
     expect(page.locator('#dataStatus')).to_contain_text('HTTP 403')
     expect(page.locator('#dataStatus')).to_contain_text('Gesicherter VBL-Stand')
     tab(page, 'briefing')
-    expect(page.locator('#compareTable table')).to_be_visible()
     expect(page.locator('#streamLink')).to_have_attribute('href', 'https://www.youtube.com/watch?v=SN9ENJ4qyTM')
     write_note(page, 'Notiz bei VBL-Ausfall')
     browser_online[0] = False
