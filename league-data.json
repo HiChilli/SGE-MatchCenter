@@ -44615,7 +44615,314 @@
           "report": null,
           "season": "2026/27",
           "liveStatus": "SAMS meldete Spielbeginn",
-          "liveChecked": "2026-12-29T18:53:13.344000+00:00"
+          "liveChecked": "2026-12-29T19:56:03.317000+00:00",
+          "lineup": {
+            "teams": [
+              {
+                "court": [
+                  {
+                    "name": "Eleanor Joyce Holthaus",
+                    "number": "8",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Jasmine Gross",
+                    "number": "3",
+                    "libero": false,
+                    "captain": true,
+                    "server": false
+                  },
+                  {
+                    "name": "Lydia Grote",
+                    "number": "5",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Leilani Slacanin",
+                    "number": "2",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Fabiana Mottis",
+                    "number": "7",
+                    "libero": true,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Pia Kästner",
+                    "number": "10",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  }
+                ],
+                "bench": [
+                  {
+                    "name": "Karolina Fričová",
+                    "number": "15",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Alexandra Rose Hadrych",
+                    "number": "11",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Jordan Genevieve Iliff",
+                    "number": "14",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Tea Jerkovic",
+                    "number": "19",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Viktoriia Mostsitska",
+                    "number": "18",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Zoe Neboh",
+                    "number": "17",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Marie Steinhilber",
+                    "number": "20",
+                    "libero": false,
+                    "captain": false
+                  }
+                ],
+                "swaps": [
+                  {
+                    "id": "31a1dda5-9b62-48de-9278-86baa2402419",
+                    "at": 1798574163317,
+                    "incoming": {
+                      "name": "Eleanor Joyce Holthaus",
+                      "number": "8",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Jordan Genevieve Iliff",
+                      "number": "14",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "19b29d30-3735-4d5e-8446-690d16be2aaf",
+                    "at": 1798574114253,
+                    "incoming": {
+                      "name": "Leilani Slacanin",
+                      "number": "2",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Karolina Fričová",
+                      "number": "15",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "cc8894f3-b8aa-4cc2-94d2-4179a601adef",
+                    "at": 1798574109724,
+                    "incoming": {
+                      "name": "Jordan Genevieve Iliff",
+                      "number": "14",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Eleanor Joyce Holthaus",
+                      "number": "8",
+                      "libero": false,
+                      "captain": false
+                    }
+                  }
+                ],
+                "timeouts": 2,
+                "staff": [
+                  "Konstantin Bitter",
+                  "Per-Erik Dalqvist",
+                  "Kiyarash Maleki"
+                ]
+              },
+              {
+                "court": [
+                  {
+                    "name": "Sarah Straube",
+                    "number": "18",
+                    "libero": false,
+                    "captain": true,
+                    "server": true
+                  },
+                  {
+                    "name": "Mackenzie Foley",
+                    "number": "23",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Mette Marleen Pfeffer",
+                    "number": "12",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Maia Dvoracek",
+                    "number": "15",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Jette Kuipers",
+                    "number": "8",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Katerina Georgiadis",
+                    "number": "7",
+                    "libero": true,
+                    "captain": false,
+                    "server": false
+                  }
+                ],
+                "bench": [
+                  {
+                    "name": "Raeven Angela Chase",
+                    "number": "2",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Morgan Geddes",
+                    "number": "16",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Lena Kindermann",
+                    "number": "13",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Lena Olliges",
+                    "number": "3",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Rylen Reid",
+                    "number": "11",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Florentine Rosemann",
+                    "number": "31",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Emilia Schaarschmidt",
+                    "number": "9",
+                    "libero": true,
+                    "captain": false
+                  }
+                ],
+                "swaps": [
+                  {
+                    "id": "0860655d-eaad-48af-a817-8acc29454d2b",
+                    "at": 1798574119518,
+                    "incoming": {
+                      "name": "Raeven Angela Chase",
+                      "number": "2",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Morgan Geddes",
+                      "number": "16",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "80dc8725-fe6a-4f26-a776-494f99813e42",
+                    "at": 1798574046150,
+                    "incoming": {
+                      "name": "Morgan Geddes",
+                      "number": "16",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Raeven Angela Chase",
+                      "number": "2",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "7438e829-6426-44f6-8cee-d36b71465001",
+                    "at": 1798571911619,
+                    "incoming": {
+                      "name": "Raeven Angela Chase",
+                      "number": "2",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Morgan Geddes",
+                      "number": "16",
+                      "libero": false,
+                      "captain": false
+                    }
+                  }
+                ],
+                "timeouts": 1,
+                "staff": [
+                  "Alexander Waibl",
+                  "Lukasz Marciniak",
+                  "Riccardo Lugli"
+                ]
+              }
+            ],
+            "at": "2026-12-29T19:56:03.317000+00:00",
+            "finished": false,
+            "sets": [
+              1,
+              2
+            ],
+            "setNumber": 4,
+            "points": [
+              17,
+              22
+            ]
+          }
         },
         {
           "setScores": [],
@@ -59884,26 +60191,12 @@
           ],
           "report": null,
           "season": "2026/27",
-          "liveStatus": "SAMS meldete Spielbeginn",
-          "liveChecked": "2026-12-29T18:50:45.179000+00:00",
+          "liveStatus": "SAMS meldete Spielende",
+          "liveChecked": "2026-12-29T19:32:10.210000+00:00",
           "lineup": {
             "teams": [
               {
                 "court": [
-                  {
-                    "name": "Shane Holdaway",
-                    "number": "1",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  },
-                  {
-                    "name": "Lovis Homberger",
-                    "number": "6",
-                    "libero": false,
-                    "captain": false,
-                    "server": false
-                  },
                   {
                     "name": "Patrick Kyle Rogers",
                     "number": "20",
@@ -59919,10 +60212,10 @@
                     "server": false
                   },
                   {
-                    "name": "Santeri Välimaa",
-                    "number": "12",
+                    "name": "Axel Valentin Enlund",
+                    "number": "17",
                     "libero": false,
-                    "captain": true,
+                    "captain": false,
                     "server": false
                   },
                   {
@@ -59931,21 +60224,23 @@
                     "libero": false,
                     "captain": false,
                     "server": false
-                  }
-                ],
-                "bench": [
+                  },
                   {
                     "name": "Joris Backhaus",
                     "number": "10",
                     "libero": true,
-                    "captain": false
+                    "captain": false,
+                    "server": false
                   },
                   {
-                    "name": "Axel Valentin Enlund",
-                    "number": "17",
+                    "name": "Anselm Rein",
+                    "number": "19",
                     "libero": false,
-                    "captain": false
-                  },
+                    "captain": false,
+                    "server": false
+                  }
+                ],
+                "bench": [
                   {
                     "name": "Reeve Easton Arpad Gingera",
                     "number": "73",
@@ -59965,8 +60260,14 @@
                     "captain": false
                   },
                   {
-                    "name": "Anselm Rein",
-                    "number": "19",
+                    "name": "Shane Holdaway",
+                    "number": "1",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Lovis Homberger",
+                    "number": "6",
                     "libero": false,
                     "captain": false
                   },
@@ -59975,21 +60276,59 @@
                     "number": "13",
                     "libero": false,
                     "captain": false
+                  },
+                  {
+                    "name": "Santeri Välimaa",
+                    "number": "12",
+                    "libero": false,
+                    "captain": true
                   }
                 ],
                 "swaps": [
                   {
-                    "id": "845f325f-94a7-49d3-a464-6f0c30ed3152",
-                    "at": 1798570245179,
+                    "id": "8a8d036a-a198-40c7-b15c-2951521f9005",
+                    "at": 1798572119659,
                     "incoming": {
-                      "name": "Sebastiano Sani",
-                      "number": "22",
+                      "name": "Anselm Rein",
+                      "number": "19",
                       "libero": false,
                       "captain": false
                     },
                     "outgoing": {
-                      "name": "Reeve Easton Arpad Gingera",
-                      "number": "73",
+                      "name": "Lovis Homberger",
+                      "number": "6",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "c1b70201-ff33-4512-b976-ffe08cec5224",
+                    "at": 1798572117507,
+                    "incoming": {
+                      "name": "Axel Valentin Enlund",
+                      "number": "17",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Santeri Välimaa",
+                      "number": "12",
+                      "libero": false,
+                      "captain": true
+                    }
+                  },
+                  {
+                    "id": "1b681ae8-8a2b-41ad-b6de-31c33be16808",
+                    "at": 1798570589175,
+                    "incoming": {
+                      "name": "Anselm Rein",
+                      "number": "19",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Lovis Homberger",
+                      "number": "6",
                       "libero": false,
                       "captain": false
                     }
@@ -60005,22 +60344,15 @@
               {
                 "court": [
                   {
-                    "name": "Hannes Ulrich Röhrs",
-                    "number": "6",
-                    "libero": false,
-                    "captain": false,
-                    "server": true
-                  },
-                  {
-                    "name": "Henri Laurenz Rahe",
-                    "number": "14",
-                    "libero": false,
-                    "captain": false,
+                    "name": "Mykhaylo Kosyak",
+                    "number": "17",
+                    "libero": true,
+                    "captain": true,
                     "server": false
                   },
                   {
-                    "name": "Christopher Oberglock",
-                    "number": "11",
+                    "name": "Julius Straube",
+                    "number": "29",
                     "libero": false,
                     "captain": false,
                     "server": false
@@ -60033,15 +60365,22 @@
                     "server": false
                   },
                   {
-                    "name": "Mykhaylo Kosyak",
-                    "number": "17",
-                    "libero": true,
-                    "captain": true,
+                    "name": "Leonas Fritsche",
+                    "number": "16",
+                    "libero": false,
+                    "captain": false,
                     "server": false
                   },
                   {
-                    "name": "Julius Roscher",
-                    "number": "2",
+                    "name": "Kilian Schmiedeke",
+                    "number": "13",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Luk Hansen",
+                    "number": "21",
                     "libero": false,
                     "captain": false,
                     "server": false
@@ -60049,21 +60388,9 @@
                 ],
                 "bench": [
                   {
-                    "name": "Leonas Fritsche",
-                    "number": "16",
-                    "libero": false,
-                    "captain": false
-                  },
-                  {
                     "name": "Malte Förster",
                     "number": "1",
                     "libero": true,
-                    "captain": false
-                  },
-                  {
-                    "name": "Luk Hansen",
-                    "number": "21",
-                    "libero": false,
                     "captain": false
                   },
                   {
@@ -60073,20 +60400,32 @@
                     "captain": false
                   },
                   {
+                    "name": "Christopher Oberglock",
+                    "number": "11",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Henri Laurenz Rahe",
+                    "number": "14",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Julius Roscher",
+                    "number": "2",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Hannes Ulrich Röhrs",
+                    "number": "6",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
                     "name": "Laurenz Schlenstedt",
                     "number": "8",
-                    "libero": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Kilian Schmiedeke",
-                    "number": "13",
-                    "libero": false,
-                    "captain": false
-                  },
-                  {
-                    "name": "Julius Straube",
-                    "number": "29",
                     "libero": false,
                     "captain": false
                   },
@@ -60099,27 +60438,27 @@
                 ],
                 "swaps": [
                   {
-                    "id": "e2bee67e-0522-4bf6-95c1-e68524250960",
-                    "at": 1798570232269,
+                    "id": "95312fd5-851e-4c2d-a3af-3c1406f703e1",
+                    "at": 1798572178155,
                     "incoming": {
-                      "name": "Hannes Ulrich Röhrs",
-                      "number": "6",
+                      "name": "Felix Stähle",
+                      "number": "26",
                       "libero": false,
                       "captain": false
                     },
                     "outgoing": {
-                      "name": "Anton Müller",
-                      "number": "15",
+                      "name": "Henri Laurenz Rahe",
+                      "number": "14",
                       "libero": false,
                       "captain": false
                     }
                   },
                   {
-                    "id": "12ae411d-db7d-4a29-a549-244779ecca15",
-                    "at": 1798569946842,
+                    "id": "3e4e0a4f-93b9-4c91-b23b-381bfe182fc6",
+                    "at": 1798572113411,
                     "incoming": {
-                      "name": "Anton Müller",
-                      "number": "15",
+                      "name": "Luk Hansen",
+                      "number": "21",
                       "libero": false,
                       "captain": false
                     },
@@ -60131,23 +60470,23 @@
                     }
                   },
                   {
-                    "id": "b5b4bd5d-21a1-4e8c-9c83-61b22fce957b",
-                    "at": 1798569612005,
+                    "id": "a243ee68-7e58-49e4-9e7c-50a06b4e621d",
+                    "at": 1798571809458,
                     "incoming": {
-                      "name": "Julius Roscher",
-                      "number": "2",
-                      "libero": false,
-                      "captain": false
-                    },
-                    "outgoing": {
                       "name": "Julius Straube",
                       "number": "29",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Christopher Oberglock",
+                      "number": "11",
                       "libero": false,
                       "captain": false
                     }
                   }
                 ],
-                "timeouts": 1,
+                "timeouts": 2,
                 "staff": [
                   "Moreno Traviglia",
                   "Dominic von Känel",
@@ -60155,16 +60494,16 @@
                 ]
               }
             ],
-            "at": "2026-12-29T18:50:45.179000+00:00",
-            "finished": false,
+            "at": "2026-12-29T19:32:10.210000+00:00",
+            "finished": true,
             "sets": [
-              1,
+              3,
               0
             ],
-            "setNumber": 2,
+            "setNumber": 3,
             "points": [
-              20,
-              20
+              25,
+              8
             ]
           }
         },
@@ -60184,8 +60523,314 @@
           ],
           "report": null,
           "season": "2026/27",
-          "liveStatus": "SAMS meldete Spielbeginn",
-          "liveChecked": "2026-12-29T18:53:19.778000+00:00"
+          "liveStatus": "SAMS meldete Spielende",
+          "liveChecked": "2026-12-29T19:32:39.566000+00:00",
+          "lineup": {
+            "teams": [
+              {
+                "court": [
+                  {
+                    "name": "Simon Kohn",
+                    "number": "16",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Oskar Mikkelsen",
+                    "number": "15",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Ruben Lorente Camacho",
+                    "number": "1",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Jonas Van Huizen",
+                    "number": "24",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Mateusz Czunkiewicz",
+                    "number": "8",
+                    "libero": true,
+                    "captain": true,
+                    "server": false
+                  },
+                  {
+                    "name": "Pierre Toledo",
+                    "number": "9",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  }
+                ],
+                "bench": [
+                  {
+                    "name": "Joris Berkhout",
+                    "number": "3",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Sam Flowerday",
+                    "number": "5",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "German Gomez",
+                    "number": "6",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Lucas Huckle",
+                    "number": "10",
+                    "libero": true,
+                    "captain": false
+                  },
+                  {
+                    "name": "Gustavo Antonio Maciel",
+                    "number": "2",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Parker Van Buren",
+                    "number": "14",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Alexis Wilson Velazquez",
+                    "number": "99",
+                    "libero": false,
+                    "captain": false
+                  }
+                ],
+                "swaps": [
+                  {
+                    "id": "21df3a41-3177-49df-8546-c5ee486268fc",
+                    "at": 1798572337322,
+                    "incoming": {
+                      "name": "Ruben Lorente Camacho",
+                      "number": "1",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Parker Van Buren",
+                      "number": "14",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "84170a2f-8727-4f74-a35c-bc73c949e231",
+                    "at": 1798572314106,
+                    "incoming": {
+                      "name": "Parker Van Buren",
+                      "number": "14",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Ruben Lorente Camacho",
+                      "number": "1",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "519e0f35-4eb5-4976-b038-4fc41386549a",
+                    "at": 1798571431702,
+                    "incoming": {
+                      "name": "Oskar Mikkelsen",
+                      "number": "15",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Gustavo Antonio Maciel",
+                      "number": "2",
+                      "libero": false,
+                      "captain": false
+                    }
+                  }
+                ],
+                "timeouts": 1,
+                "staff": [
+                  "Adam Swaczyna",
+                  "Patryk Gosztyla"
+                ]
+              },
+              {
+                "court": [
+                  {
+                    "name": "Daniel Sulista",
+                    "number": "16",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Dominik Marjanovic",
+                    "number": "1",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Anton Välimaa",
+                    "number": "4",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Jonas Enemark",
+                    "number": "10",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Mika Vicent Ahmann",
+                    "number": "18",
+                    "libero": true,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Erik Brand",
+                    "number": "9",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  }
+                ],
+                "bench": [
+                  {
+                    "name": "David Dornauf",
+                    "number": "5",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Philipp Friedrich",
+                    "number": "15",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Robin Leber",
+                    "number": "11",
+                    "libero": true,
+                    "captain": true
+                  },
+                  {
+                    "name": "Niklas Lichtenauer",
+                    "number": "8",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Yannick Menke",
+                    "number": "12",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Aurel Sprenger",
+                    "number": "17",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Luca Wahrlich",
+                    "number": "13",
+                    "libero": false,
+                    "captain": false
+                  }
+                ],
+                "swaps": [
+                  {
+                    "id": "82fcb052-ed7d-4efb-8995-3ff83a9da164",
+                    "at": 1798572118362,
+                    "incoming": {
+                      "name": "Anton Välimaa",
+                      "number": "4",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Niklas Lichtenauer",
+                      "number": "8",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "6e5c2823-b0dd-427c-b746-b9441a8dbdd5",
+                    "at": 1798572112115,
+                    "incoming": {
+                      "name": "Erik Brand",
+                      "number": "9",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Aurel Sprenger",
+                      "number": "17",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "4386d2c9-24d9-4c2e-9b6f-3a115c612d2a",
+                    "at": 1798572045899,
+                    "incoming": {
+                      "name": "David Dornauf",
+                      "number": "5",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Philipp Friedrich",
+                      "number": "15",
+                      "libero": false,
+                      "captain": false
+                    }
+                  }
+                ],
+                "timeouts": 2,
+                "staff": [
+                  "Jan Scheuermann",
+                  "Timon Schippmann",
+                  "Leander Bohl"
+                ]
+              }
+            ],
+            "at": "2026-12-29T19:32:39.566000+00:00",
+            "finished": true,
+            "sets": [
+              3,
+              0
+            ],
+            "setNumber": 3,
+            "points": [
+              25,
+              21
+            ]
+          }
         },
         {
           "setScores": [],
@@ -60202,7 +60847,235 @@
             "6d4e3211-67fe-419d-b4e1-91cc5ac8b2d0"
           ],
           "report": null,
-          "season": "2026/27"
+          "season": "2026/27",
+          "liveStatus": "SAMS meldete Spielbeginn",
+          "liveChecked": "2026-12-29T19:56:05.473000+00:00",
+          "lineup": {
+            "teams": [
+              {
+                "court": [
+                  {
+                    "name": "Jannik Brentel",
+                    "number": "13",
+                    "libero": false,
+                    "captain": false,
+                    "server": true
+                  },
+                  {
+                    "name": "Peer Lindemann",
+                    "number": "79",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Fabian Hosch",
+                    "number": "9",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Takumi Kameyama",
+                    "number": "16",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Jonas Peter",
+                    "number": "21",
+                    "libero": true,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Marco Frohberg",
+                    "number": "10",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  }
+                ],
+                "bench": [
+                  {
+                    "name": "Yannick Harms",
+                    "number": "3",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Luc Hartmann",
+                    "number": "1",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Karl-Lennart Klehm",
+                    "number": "11",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Yvo Lunsing",
+                    "number": "5",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Owen Rose",
+                    "number": "17",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Jonathan Schönhagen",
+                    "number": "15",
+                    "libero": true,
+                    "captain": true
+                  }
+                ],
+                "swaps": [
+                  {
+                    "id": "764a43a5-5fa2-4f6e-b063-bb73130472c5",
+                    "at": 1798573747107,
+                    "incoming": {
+                      "name": "Jannik Brentel",
+                      "number": "13",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Yannick Harms",
+                      "number": "3",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "2935faa7-cf69-44fb-8680-d8c277bc9cc3",
+                    "at": 1798573664908,
+                    "incoming": {
+                      "name": "Marco Frohberg",
+                      "number": "10",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Yvo Lunsing",
+                      "number": "5",
+                      "libero": false,
+                      "captain": false
+                    }
+                  },
+                  {
+                    "id": "6eea5b0d-2bff-49cc-8ae2-d51d436ad776",
+                    "at": 1798573518736,
+                    "incoming": {
+                      "name": "Peer Lindemann",
+                      "number": "79",
+                      "libero": false,
+                      "captain": false
+                    },
+                    "outgoing": {
+                      "name": "Luc Hartmann",
+                      "number": "1",
+                      "libero": false,
+                      "captain": false
+                    }
+                  }
+                ],
+                "timeouts": 2,
+                "staff": [
+                  "Jakob Schönhagen",
+                  "Wolfgang Beck"
+                ]
+              },
+              {
+                "court": [
+                  {
+                    "name": "Kristoffer Bisgaard",
+                    "number": "7",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Thomas Friesen",
+                    "number": "14",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Maximilian König",
+                    "number": "4",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Sean Hüttig",
+                    "number": "1",
+                    "libero": false,
+                    "captain": false,
+                    "server": false
+                  },
+                  {
+                    "name": "Theo Timmermann",
+                    "number": "11",
+                    "libero": false,
+                    "captain": true,
+                    "server": false
+                  },
+                  {
+                    "name": "Jaden Janke",
+                    "number": "3",
+                    "libero": true,
+                    "captain": false,
+                    "server": false
+                  }
+                ],
+                "bench": [
+                  {
+                    "name": "Jonah Keith Dueck",
+                    "number": "18",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Kevin Janzen",
+                    "number": "98",
+                    "libero": false,
+                    "captain": false
+                  },
+                  {
+                    "name": "Tim Schmidt",
+                    "number": "10",
+                    "libero": false,
+                    "captain": false
+                  }
+                ],
+                "swaps": [],
+                "timeouts": 2,
+                "staff": [
+                  "Constant Tchouassi",
+                  "Jonas Faust"
+                ]
+              }
+            ],
+            "at": "2026-12-29T19:56:05.473000+00:00",
+            "finished": false,
+            "sets": [
+              1,
+              0
+            ],
+            "setNumber": 2,
+            "points": [
+              26,
+              25
+            ]
+          }
         },
         {
           "setScores": [],
