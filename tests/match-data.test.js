@@ -233,7 +233,6 @@ test('an old confirmation keeps the large court inside the crop for every later 
     score: { at, setNumber: 1, points: [3, 2] } };
   for (const [age, lastSet] of [[1, 2], [35, 4], [90, 5]]) {
     const layout = tickerLayout({}, confirmation, { now: Date.parse(at) + minutes(age), kickoff: 0 });
-    assert.ok(layout.exact);
     assert.ok(layout.height < 740, `${layout.height}px`);
     for (let set = 1; set <= lastSet; set++) {
       for (const header of [404, 422]) {
@@ -263,7 +262,7 @@ test('the picked set narrows the crop until a newer set is confirmed', () => {
   assert.equal(tickerLayout({}, confirmation, { now, kickoff: 0, pickedSet: 4 }).set, 5);
 });
 
-test('reported squads place the court before and after kickoff, missing squads show the whole field', () => {
+test('reported squads place the court before and after kickoff, missing squads keep it large', () => {
   const reported = { at: '2026-12-19T16:30:00Z', started: false, teams: [{ players: players(14) }, { players: players(14) }] };
   const now = Date.parse('2026-12-19T17:10:00Z');
   const before = tickerLayout({}, { reported }, { now, kickoff: Infinity });
@@ -273,8 +272,17 @@ test('reported squads place the court before and after kickoff, missing squads s
   for (const top of [before.courtTop, officialTop(1, 2), officialTop(5, 2)]) {
     assert.ok(after.courtTop <= top && after.courtTop + after.height >= top + 562);
   }
-  const unknown = tickerLayout({}, { score: { at: reported.at, setNumber: 1 } }, { now, kickoff: 0 });
-  assert.deepEqual([unknown.exact, unknown.courtTop, unknown.height], [false, 350, 1404]);
+  // Without any squad of our own the court stays large and complete, including both benches.
+  const unknown = tickerLayout({}, {}, { now, kickoff: now - 40 * 60_000 });
+  for (const set of [1, 2, 3]) {
+    for (const rows of [1, 2]) {
+      const top = officialTop(set, rows);
+      assert.ok(unknown.courtTop <= top && unknown.courtTop + unknown.height >= top + 562);
+      assert.ok(unknown.benches[0].top <= 404 + set * 28);
+      assert.ok(unknown.benches[1].top + unknown.benches[1].height >= top + 562 + rows * 93);
+    }
+  }
+  assert.ok(unknown.height < 900);
 });
 
 test('several matching streams are offered and never chosen automatically', () => {

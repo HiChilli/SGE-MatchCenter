@@ -413,11 +413,11 @@ export function tickerLayout(game, confirmation, { pickedSet, now = Date.now(), 
     const field = courtAndBench(lineup?.teams?.[side]);
     return field ? 6 + field.bench.length : reported?.teams?.[side]?.players?.length || 0;
   });
-  if (squads.some(size => size < 6)) {
-    return { set: known, exact: false, courtTop: 350, height: 1404, benches: [{ height: 0 }, { height: 0 }] };
-  }
-  const rows = (playing, limit) => squads.map((size, side) => benchRows(size - (playing ? 6 : 0), playing
-    ? courtAndBench(lineup?.teams?.[side])?.bench : reported?.teams?.[side]?.players)[limit]);
+  // An unreported squad has between 7 and 14 players: one or two bench rows during play, two or three before.
+  const unreported = playing => ({ fewest: playing ? 1 : 2, most: playing ? 2 : 3 });
+  const rows = (playing, limit) => squads.map((size, side) => (size < 6 ? unreported(playing)
+    : benchRows(size - (playing ? 6 : 0), playing
+      ? courtAndBench(lineup?.teams?.[side])?.bench : reported?.teams?.[side]?.players))[limit]);
   const state = (benchTop, [home, away]) => {
     const courtTop = benchTop + home * benchRowHeight + courtOffset;
     const awayTop = courtTop + courtHeight;
@@ -428,11 +428,11 @@ export function tickerLayout(game, confirmation, { pickedSet, now = Date.now(), 
   if (!started) states.push(state(363, rows(false, 'fewest')), state(363, rows(false, 'most')));
   const live = started || now >= kickoff;
   if (live) {
-    // Only these reports carry a set number. Without one, any set may be running.
-    const seen = picked ? pickedAt : Math.max(...[lineup?.at, score?.at].map(Date.parse).filter(Number.isFinite));
-    const elapsed = Number.isFinite(seen) ? Math.max(0, now - seen) : Infinity;
+    // Only these reports carry a set number. Without one, the kickoff limits how many sets fit in.
+    const reports = [lineup?.at, score?.at].map(Date.parse).filter(Number.isFinite);
+    const seen = picked ? pickedAt : reports.length ? Math.max(...reports) : kickoff;
     const first = picked || known;
-    const last = Math.min(5, started ? first + 1 + Math.floor(elapsed / shortestSet) : 5);
+    const last = Math.min(5, first + 1 + Math.floor(Math.max(0, now - seen) / shortestSet));
     states.push(state(404 + first * setRowHeight, rows(true, 'fewest')),
       state(404 + last * setRowHeight, rows(true, 'most')));
   }
@@ -442,5 +442,5 @@ export function tickerLayout(game, confirmation, { pickedSet, now = Date.now(), 
   };
   const court = cover('court');
   const benches = ['home', 'away'].map((part, side) => (rows(started, 'most')[side] ? cover(part) : { height: 0 }));
-  return { set: picked || known, exact: true, courtTop: court.top, height: court.height, benches };
+  return { set: picked || known, courtTop: court.top, height: court.height, benches };
 }

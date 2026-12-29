@@ -136,19 +136,21 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .sidebar { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
 #scoreCard { flex: none; margin: 0; padding: 10px 12px; border-color: transparent; background: linear-gradient(160deg, var(--score), var(--score-deep)); }
 #scoreCard .muted { color: #d3e4fb; }
-#scoreCard h2 { font-size: 13px; margin: 0 0 6px; }
+#scoreCard h2 { font-size: 13px; margin: 0; }
+.scoreHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-bottom: 4px; }
 #scoreCard p { margin-bottom: 4px; }
 #scoreViewport {
   position: relative;
   overflow: hidden;
-  width: min(100%, calc(32vh * 550 / 370));
-  width: min(100%, calc(32dvh * 550 / 370));
-  aspect-ratio: 550 / 370;
+  /* Teams, points and up to five set rows of the official header, without its navigation. */
+  width: min(100%, calc(24vh * 550 / 240));
+  width: min(100%, calc(24dvh * 550 / 240));
+  aspect-ratio: 550 / 240;
   margin: 0 auto 6px;
   border-radius: 8px;
   background: var(--score-deep);
 }
-#scoreTicker { width: 550px; height: 480px; transform: scale(var(--score-scale, 1)); }
+#scoreTicker { width: 550px; height: 480px; transform: scale(var(--score-scale, 1)) translateY(-136px); }
 .scoreFixture { font-size: 16px; font-weight: 700; }
 #scoreFinal { font-size: 40px; line-height: 1.05; font-weight: 800; font-variant-numeric: tabular-nums; }
 #scoreFinal.words { font-size: 22px; }
@@ -156,8 +158,11 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 #finalSetRows li { padding: 4px; border-radius: 7px; background: #ffffff1c; text-align: center; font-size: 12px; }
 #finalSetRows strong { display: block; font-size: 16px; font-variant-numeric: tabular-nums; }
 #scoreCard #confirmedScore { margin: 0; font-size: 12px; }
-.streamPanel { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
-.streamPanel > a, .streamPanel .links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 9px; background: #ffffff24; color: white; font-weight: 600; font-size: 14px; text-decoration: none; }
+.streamPanel { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.streamPanel > a, .streamPanel .links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 9px; background: #ffffff24; color: white; font-weight: 600; font-size: 13px; text-decoration: none; }
+.streamPanel:has(#streamOptions:not([hidden])) { flex: 1 1 100%; }
+#streamOptions:not([hidden]) { flex: 1; min-width: 0; margin: 4px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+#streamOptions a { display: block; line-height: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dataWarning { flex: none; margin: 0; padding: 8px 12px; border-radius: 9px; background: #3b2f10; color: #ffe3a3; font-size: 13px; }
 .tabs { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; padding: 5px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
 .tabs button { border-color: transparent; padding: 0 4px; background: transparent; color: var(--muted); font-weight: 700; }
@@ -218,6 +223,5 @@ main.fieldOnly .fieldHeading { width: min(100%, 640px); align-self: center; }
   main:not(.fieldOnly) .fieldPanel { height: max(540px, 88dvh); }
   main:not(.fieldOnly) .ticker { overflow: visible; }
   #scoreCard { position: sticky; top: 0; z-index: 2; }
-  #scoreViewport { width: min(100%, calc(26vh * 550 / 370)); width: min(100%, calc(26dvh * 550 / 370)); }
 }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }

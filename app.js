@@ -28,11 +28,11 @@ let selection;
 let notesKey;
 let routes = Promise.resolve();
 
-async function download(url) {
+async function download(url, headers) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 6500);
   try {
-    const response = await fetch(url, { cache: 'no-store', signal: controller.signal });
+    const response = await fetch(url, { cache: 'no-store', headers, signal: controller.signal });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return await response.json();
   } finally { clearTimeout(timer); }
@@ -73,15 +73,23 @@ function refreshSnapshot() {
 
 let squadEntries = {};
 let squadRequest;
+let liveRequested = 0;
+const liveSquads = 'https://api.github.com/repos/HiChilli/SGE-MatchCenter/contents/match-squads.json?ref=live-data';
 
 function refreshMatchSquads() {
   if (squadRequest) return;
   const paths = ['./match-squads.json'];
   if (location.origin === 'https://hichilli.github.io') {
-    paths.push('https://raw.githubusercontent.com/HiChilli/SGE-MatchCenter/main/match-squads.json');
+    paths.push('https://raw.githubusercontent.com/HiChilli/SGE-MatchCenter/live-data/match-squads.json');
   }
   const query = `?ts=${Date.now()}`;
-  squadRequest = Promise.allSettled(paths.map(path => download(path + query))).then(results => {
+  const downloads = paths.map(path => download(path + query));
+  // The raw host caches for five minutes, the API for one. Its limit is 60 anonymous requests an hour.
+  if (location.origin === 'https://hichilli.github.io' && Date.now() - liveRequested > 85_000) {
+    liveRequested = Date.now();
+    downloads.push(download(liveSquads, { Accept: 'application/vnd.github.raw+json' }));
+  }
+  squadRequest = Promise.allSettled(downloads).then(results => {
     for (const result of results) {
       for (const [id, entry] of Object.entries(result.value?.matches || {})) {
         const previous = squadEntries[id];
@@ -122,7 +130,7 @@ function playsToday(item, day, now) {
 }
 
 /** Our own reports lag behind the ticker, so a running match is always shown with the time of its report. */
-function overviewEntry(item) {
+function overviewEntry(item, now) {
   const { game } = item;
   const { final, endedAt, reported, lineup, score } = startConfirmation(item);
   const kickoff = `${game.date.slice(11)} Uhr`;
@@ -130,18 +138,19 @@ function overviewEntry(item) {
   const begun = game.liveStatus === 'SAMS meldete Spielbeginn' ? game.liveChecked : null;
   const seen = [score?.at, lineup?.at, reported?.started && reported.at, begun]
     .filter(at => Number.isFinite(Date.parse(at))).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
-  if (seen) return { ...item, group: 'Läuft', kickoff, status: `Stand ${formatter.format(new Date(seen)).slice(-5)} Uhr` };
-  return kickoffPassed(game) ? { ...item, group: 'Müsste laufen', kickoff, status: 'Beginn noch nicht gemeldet' }
+  const report = seen && `Letzte Meldung ${formatter.format(new Date(seen)).slice(-5)} Uhr`;
+  if (seen && now - Date.parse(seen) < 20 * 60_000) return { ...item, group: 'Läuft', kickoff, status: report };
+  return kickoffPassed(game) ? { ...item, group: 'Müsste laufen', kickoff, status: report || 'Beginn noch nicht gemeldet' }
     : { ...item, group: 'Heute später', kickoff, status: '' };
 }
 
 function updateOverview(day, now) {
   const leagues = Object.values(snapshot.leagues);
   const entries = leagues.flatMap(league => league.games.filter(game => game.date).map(game => ({ league, game })))
-    .filter(item => playsToday(item, day, now)).map(overviewEntry)
+    .filter(item => playsToday(item, day, now)).map(item => overviewEntry(item, now.getTime()))
     .sort((a, b) => a.game.date.localeCompare(b.game.date) || a.league.name.localeCompare(b.league.name));
   el('overviewStatus').textContent = !leagues.length ? 'Spielplan wird geladen …'
-    : entries.length ? 'Antippen öffnet das Spiel. Erscheint das Feld dort nicht von selbst, auf „Ticker laden“ tippen.' : 'Heute stehen keine Bundesliga-Spiele im Spielplan.';
+    : entries.length ? 'Antippen öffnet das Spiel mit dem Live-Ticker.' : 'Heute stehen keine Bundesliga-Spiele im Spielplan.';
   const target = el('overviewGroups');
   const focused = target.contains(document.activeElement) ? document.activeElement.dataset.fixture : null;
   target.replaceChildren(...['Läuft', 'Müsste laufen', 'Heute später', 'Beendet'].flatMap(group => {
@@ -390,26 +399,31 @@ let tickerRetry;
 const tickerRetryDelay = 5000;
 
 const pickedSetKey = game => `sge-set-v1-${game.id}`;
-const kickoffPassed = game => Boolean(game?.date) && localKickoff(Date.now()) >= game.date;
+const sinceKickoff = game => (game?.date
+  ? Date.parse(`${localKickoff(Date.now())}Z`) - Date.parse(`${game.date}Z`) : -Infinity);
+const kickoffPassed = game => sinceKickoff(game) >= 0;
+// The provider opens the detail page well before the start; a long match ends within this window.
+const tickerExpected = game => sinceKickoff(game) >= -75 * 60_000 && sinceKickoff(game) <= 4 * 3600_000;
 
 function setTickerCrop(game, confirmation) {
   const picked = game ? read(pickedSetKey(game)) : null;
   tickerCrop = tickerLayout(game, confirmation, {
     pickedSet: picked?.set, pickedAt: picked?.at,
-    now: Date.now(), kickoff: kickoffPassed(game) ? 0 : Infinity,
+    now: Date.now(), kickoff: Date.now() - sinceKickoff(game),
   });
 }
 
 function updateSetPicker(game, confirmation) {
   const picker = el('setPicker');
-  picker.hidden = tickerViewport.hidden || !tickerCrop?.exact || !(kickoffPassed(game) || confirmation.reported?.started);
+  picker.hidden = tickerViewport.hidden || !(kickoffPassed(game) || confirmation.reported?.started);
   if (picker.hidden) return;
   const known = confirmedSet(confirmation);
   const picked = read(pickedSetKey(game))?.set;
+  const setKnown = Boolean(picked || confirmation.score || confirmation.lineup);
   for (const button of picker.querySelectorAll('button')) {
     const set = Number(button.dataset.set);
     button.disabled = set < known;
-    button.setAttribute('aria-pressed', String(set === tickerCrop.set));
+    button.setAttribute('aria-pressed', String(set === tickerCrop.set && setKnown));
     button.onclick = () => {
       save(pickedSetKey(game), picked === set ? null : { set, at: Date.now() });
       repaintField();
@@ -541,19 +555,16 @@ function renderField(teams = [], game, confirmation = {}) {
     || (game?.liveStatus === 'SAMS meldete Spielbeginn' && Number.isFinite(Date.parse(game.liveChecked))));
   const requested = Boolean(tickerAddress) && requestedTickerAddress === tickerAddress;
   setTickerCrop(game, confirmation);
-  showTickerFrames(endedAt, detailConfirmed || requested);
+  showTickerFrames(endedAt, detailConfirmed || requested || tickerExpected(game));
   fitTicker();
   updateSetPicker(game, confirmation);
   const matchday = game?.date?.slice(0, 10) === berlinDay.format(new Date());
   const toggle = el('tickerFallback');
   toggle.hidden = tickerViewport.hidden && (!tickerAddress || Boolean(endedAt) || !navigator.onLine || !(detailConfirmed || matchday));
   toggle.textContent = tickerViewport.hidden ? 'Ticker laden' : 'Sicherung';
-  const live = tickerLiveConfirmed(game, confirmation);
-  const latest = [lineup?.at, score?.at, reported?.at, game?.liveChecked]
-    .filter(at => Number.isFinite(Date.parse(at))).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
-  const status = live ? '' : detailConfirmed
-    ? 'Der Ausschnitt kommt direkt aus dem VBL-Ticker.'
-    : 'Auf Wunsch geladen. Bitte prüfe, ob der Ticker diese Partie zeigt.';
+  const status = [detailConfirmed ? '' : 'Bitte prüfe kurz, ob der Ticker diese Partie zeigt.',
+    game && kickoffPassed(game) && !lineup && !score && !read(pickedSetKey(game))
+      ? 'Tippe oben den laufenden Satz an, dann wird das Feld größer.' : ''].filter(Boolean).join(' ');
   if (tickerViewport.hidden) {
     const message = endedAt ? 'Partie beendet.' : !tickerAddress || !detailConfirmed
       ? 'Für diese Partie ist keine Ticker-Detailansicht bestätigt.'
@@ -563,8 +574,7 @@ function renderField(teams = [], game, confirmation = {}) {
     renderSavedLineup(teams);
     el('fieldTitle').textContent = 'Aufstellung im VBL-Ticker';
     el('fieldSource').hidden = !status;
-    el('fieldSource').textContent = status && latest
-      ? `${status} Eigene Bestätigung zuletzt: ${formatter.format(new Date(latest))} Uhr.` : status;
+    el('fieldSource').textContent = status;
   }
   el('scoreCard').hidden = !game && !tickerAddress;
   if (!game) {
@@ -585,7 +595,8 @@ function renderField(teams = [], game, confirmation = {}) {
   const timestamps = [...new Set((squads || []).filter(Boolean).map(squad => squad.at))];
   el('rosterSource').textContent = timestamps.length
     ? `Letzter bestätigter Stand · Offizieller VBL-Ticker / SAMS Score · ${timestamps.map(at => formatter.format(new Date(at)) + ' Uhr').join(' / ')}`
-    : 'Für diese Begegnung wurde noch kein bestätigter Spieltagskader geladen.';
+    : tickerViewport.hidden ? 'Für diese Begegnung wurde noch kein bestätigter Spieltagskader geladen.'
+      : 'Der Kader wird automatisch nachgeladen. Bis dahin stehen alle Spieler links auf Feld und Bänken.';
   for (const [i, side] of ['home', 'away'].entries()) {
     const teamName = teams[i]?.name || (i ? 'Gast' : 'Heim');
     el(side + 'RosterTitle').textContent = teamName;
@@ -594,7 +605,7 @@ function renderField(teams = [], game, confirmation = {}) {
     target.replaceChildren();
     if (!players.length) {
       const empty = document.createElement('li');
-      empty.textContent = 'Kader noch nicht gemeldet';
+      empty.textContent = tickerViewport.hidden ? 'Kader noch nicht gemeldet' : 'Wird nachgeladen …';
       target.append(empty);
     }
     for (const player of [...players].sort((a, b) => Number(a.number) - Number(b.number))) {
@@ -649,6 +660,7 @@ function showScoreState(game, league, teams, { final, endedAt, reported, score }
   display.textContent = headline;
   display.classList.toggle('words', !/^[\d:]+$/.test(headline));
   // Next to the live frame an older score of our own would contradict the running one.
+  el('confirmedScore').hidden = tickerVisible;
   el('confirmedScore').textContent = tickerVisible ? score
     ? `Punkte direkt aus dem VBL-Ticker · Sicherung ${formatter.format(new Date(score.at))} Uhr`
     : 'Punkte direkt aus dem VBL-Ticker.' : score
@@ -683,6 +695,7 @@ function renderFixtureField(league, game) {
     ? 'Beendet – Ergebnis noch nicht verfügbar'
     : game.liveStatus === 'SAMS meldete Spielbeginn' && Number.isFinite(Date.parse(game.liveChecked))
       ? `SAMS meldete Spielbeginn (${formatter.format(new Date(game.liveChecked))} Uhr)`
+      : confirmation.reported?.started || confirmation.score ? 'Läuft laut VBL-Ticker'
       : game.date && game.date > localKickoff(Date.now()) ? 'Angesetzt' : 'Kein offizielles Endergebnis';
   el('matchInfo').textContent = [league.name, league.season, `Spiel ${game.number}`, dateLabel(game.date), status].join(' · ');
   const source = el('resultSource');

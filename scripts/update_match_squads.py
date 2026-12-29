@@ -67,28 +67,36 @@ def collect_squads(games, feed, previous, now):
     return result
 
 
-def fixtures(leagues, now, hours):
+def fixtures(leagues, now, hours, ahead=1.25):
     local = now.astimezone(BERLIN).replace(tzinfo=None)
     lower = (local - timedelta(hours=hours)).isoformat(timespec='minutes')
-    upper = (local + timedelta(hours=1)).isoformat(timespec='minutes')
+    upper = (local + timedelta(hours=ahead)).isoformat(timespec='minutes')
     return [game for league in leagues.values() for game in league['games']
             if game.get('date') and lower <= game['date'] <= upper and len(game['tickerIds']) == 1]
 
 
+def phase(leagues, previous, now):
+    """'live' while an unfinished match is near, 'wait' if one follows within hours, otherwise 'false'."""
+    def pending(ahead):
+        return any(not previous.get(game['tickerIds'][0], {}).get('finished')
+                   for game in fixtures(leagues, now, 4, ahead))
+    return 'live' if pending(1.25) else 'wait' if pending(5) else 'false'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', action='store_true', help='Print whether there are fixtures to check now')
+    parser.add_argument('--check', action='store_true', help='Print live, wait or false for the fixtures around now')
     parser.add_argument('--ticker-capture', type=Path, help='Use a saved official ticker response for verification')
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     leagues = json.loads((ROOT / 'league-data.json').read_text(encoding='utf-8'))['leagues']
+    path = ROOT / 'match-squads.json'
+    previous = json.loads(path.read_text(encoding='utf-8'))['matches']
     if args.check:
-        print('true' if fixtures(leagues, now, 5) else 'false')
+        print(phase(leagues, previous, now))
         return
     from update_league import browser_feed
 
-    path = ROOT / 'match-squads.json'
-    previous = json.loads(path.read_text(encoding='utf-8'))['matches']
     feed = json.loads(args.ticker_capture.read_text(encoding='utf-8')) if args.ticker_capture else browser_feed()
     matches = collect_squads(fixtures(leagues, now, 24), feed, previous, now)
     entries = [f'    {json.dumps(key)}: {json.dumps(entry, ensure_ascii=False, separators=(",", ":"), sort_keys=True)}'

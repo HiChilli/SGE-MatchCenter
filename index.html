@@ -10,7 +10,7 @@
 </head>
 <body>
   <header>
-    <small id="siteVersion">Version 47</small>
+    <small id="siteVersion">Version 48</small>
     <h1><span>VBL</span> Match Center</h1>
     <time id="todayDate" class="muted" hidden></time>
     <p id="currentMatch" hidden></p>
@@ -91,18 +91,20 @@
     </section>
     <div class="sidebar">
       <section id="scoreCard" hidden aria-labelledby="scoreHeading">
-        <h2 id="scoreHeading" role="status">Spielstand</h2>
+        <div class="scoreHead">
+          <h2 id="scoreHeading" role="status">Spielstand</h2>
+          <div id="streamPanel" class="streamPanel" hidden>
+            <a id="streamLink" target="_blank" rel="noopener noreferrer"></a>
+            <div id="streamOptions" class="links" hidden></div>
+          </div>
+        </div>
         <div id="scoreViewport" hidden>
-          <iframe id="scoreTicker" title="Offizieller VBL-Spielstand mit Punkten und Sätzen" tabindex="-1"></iframe>
+          <iframe id="scoreTicker" title="Offizieller VBL-Spielstand mit Punkten und Sätzen" scrolling="no" tabindex="-1" inert></iframe>
         </div>
         <p id="scoreFixture" class="scoreFixture" hidden></p>
         <p id="scoreFixtureMeta" class="muted" hidden></p>
         <p id="scoreFinal" hidden></p>
         <ol id="finalSetRows" aria-label="Offizielle Satzstände" hidden></ol>
-        <div id="streamPanel" class="streamPanel" hidden>
-          <a id="streamLink" target="_blank" rel="noopener noreferrer"></a>
-          <div id="streamOptions" class="links" hidden></div>
-        </div>
         <p id="confirmedScore" class="muted"></p>
       </section>
       <p id="dataConflict" class="dataWarning" role="status" hidden></p>

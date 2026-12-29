@@ -273,7 +273,7 @@ def check_overview_list(browser, url):
     expect(page.locator('#overview h3')).to_have_text([f'{group} (1)' for _, group in chosen])
     buttons = page.locator('#overview button')
     assert buttons.evaluate_all('items => items.map(item => item.dataset.fixture)') == [games[group]['id'] for _, group in chosen]
-    expect(buttons.nth(0)).to_contain_text('Stand 19:20 Uhr')
+    expect(buttons.nth(0)).to_contain_text('Letzte Meldung 19:20 Uhr')
     expect(buttons.nth(3)).to_contain_text('3:1')
     left, right = (page.locator(part).bounding_box() for part in ('.start section >> nth=0', '#overview'))
     assert left['x'] + left['width'] <= right['x'] and abs(left['y'] - right['y']) < 2
@@ -283,6 +283,10 @@ def check_overview_list(browser, url):
     page.set_viewport_size({'width': 390, 'height': 844})
     assert page.locator('#overview').bounding_box()['x'] < 30
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    # An old report no longer proves that a match is still running.
+    page.clock.set_fixed_time(datetime(2026, 12, 29, 20, 30, tzinfo=ZoneInfo('Europe/Berlin')))
+    page.reload()
+    expect(page.locator('#overview h3').first).to_have_text('Müsste laufen (2)')
     page.clock.set_fixed_time(datetime(2026, 12, 30, 9, tzinfo=ZoneInfo('Europe/Berlin')))
     page.reload()
     expect(page.locator('#overviewStatus')).to_contain_text('Heute stehen')
@@ -576,7 +580,7 @@ def check_final_and_outage(browser, url, snapshot):
     open_match(page, match_id)
     expect(page.locator('#matchInfo')).to_contain_text('SAMS meldete Spielbeginn')
     expect(page.locator('#scoreHeading')).to_have_text('VBL-Ticker')
-    expect(page.locator('#rosterSource')).to_contain_text('noch kein bestätigter Spieltagskader')
+    expect(page.locator('#rosterSource')).to_contain_text('Der Kader wird automatisch nachgeladen')
     page.locator('#embeddedTicker').dispatch_event('error')
     expect(page.locator('#fieldSource')).to_contain_text('keine bestätigte Aufstellung')
     expect(page.locator('#confirmedScore')).to_contain_text('noch keine bestätigten Satzstände')
@@ -792,7 +796,7 @@ def check_stream_data(browser, url):
 
 
 def check_requested_ticker_and_stream_choice(browser, url):
-    """On matchday the ticker opens on request, before our own data confirms the match."""
+    """On matchday the ticker opens by itself around kickoff and earlier on request, without any data of our own."""
     data = json.loads((ROOT / 'league-data.json').read_text())
     game = next(game for game in data['leagues']['sued']['games'] if game['id'] == '781913345')
     game.update(result=None, lineup=None, setScores=[], liveStatus=None)
@@ -814,18 +818,32 @@ def check_requested_ticker_and_stream_choice(browser, url):
     page.goto(url + '?begegnung=781913345')
     expect(page.locator('#currentMatch')).to_contain_text('SG Erfurt electronic')
     expect(toggle).to_be_hidden()
-    page.clock.set_fixed_time(datetime(2026, 12, 19, 18, 5, tzinfo=ZoneInfo('Europe/Berlin')))
+    page.clock.set_fixed_time(datetime(2026, 12, 19, 14, tzinfo=ZoneInfo('Europe/Berlin')))
     page.reload()
     expect(page.locator('#tickerViewport')).to_be_hidden()
     expect(toggle).to_have_text('Ticker laden')
     toggle.click()
     expect(page.frame_locator('#embeddedTicker').locator('#official')).to_be_attached()
-    expect(page.locator('#fieldSource')).to_contain_text('Bitte prüfe, ob der Ticker diese Partie zeigt')
-    expect(page.locator('#scoreHeading')).to_have_text('VBL-Ticker')
+    expect(page.locator('#fieldSource')).to_contain_text('ob der Ticker diese Partie zeigt')
+    expect(page.locator('#scoreHeading')).to_have_text('Spielbeginn')
     expect(toggle).to_have_text('Sicherung')
     toggle.click()
     expect(page.locator('#savedLineup')).to_be_visible()
     expect(toggle).to_have_text('Ticker laden')
+    page.clock.set_fixed_time(datetime(2026, 12, 19, 18, 40, tzinfo=ZoneInfo('Europe/Berlin')))
+    page.reload()
+    expect(page.frame_locator('#embeddedTicker').locator('#official')).to_be_attached()
+    expect(page.locator('#tickerBenches')).to_be_visible()
+    expect(page.locator('#setPicker')).to_be_visible()
+    expect(page.locator('#scoreHeading')).to_have_text('VBL-Ticker')
+    # The whole field used to shrink to a third of this without a reported squad.
+    court = page.locator('#courtWindow').bounding_box()
+    before = court['width'] * 342 / 380
+    page.locator('#setPicker [data-set="2"]').click()
+    picked = page.locator('#courtWindow').bounding_box()
+    assert before > 150 and picked['width'] >= court['width'], (before, court, picked)
+    card = page.locator('#scoreCard').bounding_box()['height']
+    assert card < 820 * 0.4, card
     expect(page.locator('#streamOptions a')).to_have_count(2)
     expect(page.locator('#streamLink')).to_be_hidden()
     expect(page.locator('#streamStatus')).to_contain_text('Bitte selbst auswählen')
