@@ -44986,7 +44986,9 @@
           "venue": "Sporthalle Wolfsgrube (98527 Suhl)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=12020&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781910372&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "9e7206d4-2d94-4fb8-a2f5-df0d9251015d"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -61222,7 +61224,9 @@
           "venue": "Sportforum Berlin (13053 Berlin)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10109&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781909770&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "82f7ba2f-d172-4a8a-be10-8b7669573c48"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -61237,7 +61241,9 @@
           "venue": "Volksbank Arena (72108 Rottenburg am Neckar)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=759801876&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781909302&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "4eada6d3-97bc-48bc-8ed1-1fe527774f2c"
+          ],
           "report": null,
           "season": "2026/27"
         },
