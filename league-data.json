@@ -9525,7 +9525,9 @@
           "venue": "Clermont-Ferrand-Turnhalle (93049 Regensburg)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=781900334&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913370&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "44a79135-90ef-4cca-af53-ac624fb045d3"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -9540,7 +9542,9 @@
           "venue": "Geothermie Arena (82008 Unterhaching)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=11329&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913376&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "8a765c3b-a4af-4c8d-a5bf-197ad920b343"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -9555,7 +9559,9 @@
           "venue": "Bruchwaldhalle (66629 Freisen)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=749180418&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913364&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "b1289b42-520f-4da7-9265-c8f6b99735d2"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -9570,7 +9576,9 @@
           "venue": "Schulsporthalle Grund-und Mittelschule a. d. Führichstraße (81671 München)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=43659357&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913880&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "fa18cdbd-6283-47a3-8c15-86a49b3534f5"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -9585,7 +9593,9 @@
           "venue": "Sporthalle Pierre de Coubertin-Gymnasium (99096 Erfurt)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10404&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781913352&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "46d1e9d4-8c71-4d01-8b47-46adaeed04eb"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -22702,7 +22712,9 @@
           "venue": "Sporthalle Berg Fidel (48153 Münster)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9832&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781912168&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "fec2f2cd-f8d8-43b5-a878-eca83ccc4297"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -22717,7 +22729,9 @@
           "venue": "Volleyballhalle Am Lambrechtsgrund (19059 Schwerin)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10187&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781912775&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "766a6468-6804-4b29-a293-249cbfdb3f8a"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -22732,7 +22746,9 @@
           "venue": "Ballsporthalle Pascal-Gymnasium (48147 Münster)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=766608621&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781912660&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "27dfa574-dbb0-42e6-b39b-1d070f394e6d"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -22747,7 +22763,9 @@
           "venue": "DH Brinckmannstraße, Hulda Pankok (40225 Düsseldorf)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=777177034&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781912186&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "5853c34e-a2de-4af5-b569-eb0df4f218b0"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -22762,7 +22780,9 @@
           "venue": "Sporthalle am Schlosswall (49080 Osnabrück)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10879&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781912198&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "6353cabd-044c-4c8f-8f52-11a72eb786d8"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -34013,7 +34033,9 @@
           "venue": "Diesterweg-Sporthalle (18435 Stralsund)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=12048&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911134&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "41765d50-23ae-48ff-8c54-b55b424190c2"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -34028,7 +34050,9 @@
           "venue": "Neuseenlandhalle (04416 Markkleeberg)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=762010222&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911128&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "8bc18a39-582a-4aa4-ac04-0497cf6be515"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -34043,7 +34067,9 @@
           "venue": "SH Gymnasium Antonianum Vechta (49377 Vechta)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9981&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911122&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "6f8e366c-8caf-437c-9386-14d4f3cda65b"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -34058,7 +34084,9 @@
           "venue": "Deutsche Sporthochschule Köln, Halle 22 (50933 Köln)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=12180&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911116&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "fbaadaf8-a939-471d-8b4c-bcb8addc095e"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -34073,7 +34101,9 @@
           "venue": "turmair Volleyballarena (94315 Straubing)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=12233&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911140&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "ce00edd5-94f2-4dd8-8954-99d5947c5c2e"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -34088,7 +34118,9 @@
           "venue": "Sporthalle der FOS/BOS Unterschleißheim (85716 Unterschleißheim)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9646350&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781911146&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "de0dbcf7-5870-43dc-8f26-454ca666171e"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -45003,7 +45035,9 @@
           "venue": "Cyberport Arena (01277 Dresden)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10945&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781910384&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "24a12971-016e-48f0-9063-72f5623308b8"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -45018,7 +45052,9 @@
           "venue": "Riethsporthalle (99089 Erfurt)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9844&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781910366&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "6f48c5ab-fd64-4bc3-9070-d23f25d88062"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -45033,7 +45069,9 @@
           "venue": "Bertha-Benz-Halle Pforzheim (75172 Pforzheim)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=785186853&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781910360&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "1df1b2c1-78d6-40b3-90ad-7dcfd308d22e"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -61258,7 +61296,9 @@
           "venue": "Sportforum Berlin (13053 Berlin)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=10109&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781909758&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "96ba60b6-a263-4655-84e4-48d2d2fa11a7"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -61273,7 +61313,9 @@
           "venue": "Max-Schmeling-Halle (10437 Berlin)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=11811&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781909296&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "27ea4f2c-d052-456a-abdf-8a8a6b707989"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -61288,7 +61330,9 @@
           "venue": "Lina-Radke-Halle (1BLM) (76135 Karlsruhe)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=762123877&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781909284&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "b0fb04ce-a7f6-4780-81ab-64c2d6d2c867"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -73585,7 +73629,9 @@
           "venue": "Dreifelderhalle (16775 Gransee)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=11923&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781914461&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "2b0e7bef-5586-455d-94c5-ff18ad9d9093"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -73600,7 +73646,9 @@
           "venue": "Strelitzhalle (17235 Neustrelitz)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=679640768&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781914455&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "3b1bd840-db05-492d-8dce-0b55c3d205a9"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -73615,7 +73663,9 @@
           "venue": "Sporthalle Gymnasium Wolfskuhle (45276 Essen)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9501&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781914479&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "831c243f-461e-41c4-bb85-78b06b3cd4e4"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -87179,7 +87229,9 @@
           "venue": "SPACETECH ARENA (88046 Friedrichshafen)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=760348054&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781915790&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "4b32f662-bf56-46f3-96c5-02b7a09454e4"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -87194,7 +87246,9 @@
           "venue": "Clermont-Ferrand-Turnhalle (93049 Regensburg)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=781900334&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781915433&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "e005f9f3-6ad2-456d-be69-e292c665e786"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -87209,7 +87263,9 @@
           "venue": "Ernestiner Sporthalle (99867 Gotha)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=11299&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781915457&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "be17bb5f-bae9-4073-a27a-3636304603b2"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -87224,7 +87280,9 @@
           "venue": "Georg-Schäfer-Sporthalle (97483 Eltmann)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=12323&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781915451&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "07ccce98-1297-4274-a792-8e302919d9c3"
+          ],
           "report": null,
           "season": "2026/27"
         },
@@ -87239,7 +87297,9 @@
           "venue": "Hans-Simon-Halle (90571 Schwaig)",
           "venueSource": "https://www.volleyball-bundesliga.de/popup/location/locationDetails.xhtml?locationId=9660&showVolleyballFields=true&hideHistoryBackButton=true",
           "source": "https://www.volleyball-bundesliga.de/popup/matchSeries/matchDetails.xhtml?matchId=781915427&hideHistoryBackButton=true",
-          "tickerIds": [],
+          "tickerIds": [
+            "c25cd773-406f-4695-99b1-a56c3d13855f"
+          ],
           "report": null,
           "season": "2026/27"
         },
